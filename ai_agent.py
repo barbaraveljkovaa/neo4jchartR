@@ -977,7 +977,7 @@ def _call_llm(question: str, context_for_llm: str) -> str:
                     ),
                 },
             ],
-            max_tokens=900,
+            max_tokens=1400,
             temperature=_LLM_TEMPERATURE,
         )
         return (response.choices[0].message.content or "").strip()
@@ -1088,7 +1088,8 @@ def ask_agent(question: str) -> dict[str, Any]:
     patient_to_doctors_map: dict[str, list[str]] = {}
     compliance_all: list[dict[str, Any]] | None = None
     paths_precomputed: list[dict[str, Any]] | None = None  # set in patients_by_disease branch
-    prebuilt_answer: str | None = None  # e.g. violation-focused answer for "what patients have violations"
+    # Graph-derived draft (e.g. population violations list) fed to the LLM as primary evidence.
+    prebuilt_answer: str | None = None
 
     # -------- Neo4j query step: gather protocol guidelines and relevant data --------
     guidelines = get_protocol_guidelines()
@@ -1372,11 +1373,42 @@ def ask_agent(question: str) -> dict[str, Any]:
     actual_treatment = list(dict.fromkeys(x for x in actual_treatment if x))
 
     # -------- LLM reasoning step --------
-    context_for_llm = "\n".join(context_parts)
+    # Always call the LLM so answers use ## Conclusion / Evidence / Explanation.
+    # When a graph-derived draft exists (e.g. population violation list), inject it as
+    # authoritative evidence rather than returning the raw bullets as the final answer.
     if prebuilt_answer is not None:
-        answer = prebuilt_answer
-    else:
-        answer = _call_llm(question, context_for_llm)
+        context_parts.extend(
+            [
+                "",
+                "=== AUTHORITATIVE GRAPH-DERIVED VIOLATION LIST (PRIMARY EVIDENCE) ===",
+                "Use the following retrieved facts as the basis for Conclusion / Evidence / Explanation.",
+                "Do not invent patients or violations beyond this list and the graph context above.",
+                "Keep Evidence concise: one short bullet per patient (name/id + main violation themes).",
+                "You MUST include all three sections (## Conclusion, ## Evidence, ## Explanation) and finish Explanation.",
+                prebuilt_answer,
+                "=== END AUTHORITATIVE LIST ===",
+            ]
+        )
+    context_for_llm = "\n".join(context_parts)
+    answer = _call_llm(question, context_for_llm)
+    if (
+        prebuilt_answer is not None
+        and answer
+        and (
+            answer.startswith("LLM error:")
+            or answer.startswith("No OPENAI_API_KEY")
+        )
+    ):
+        # Keep structured headings even on LLM failure so UI/benchmark stay consistent.
+        answer = (
+            "## Conclusion\n"
+            "Graph-retrieved patients with protocol or sepsis guideline violations "
+            "(LLM formatting unavailable; showing retrieved list).\n\n"
+            "## Evidence\n"
+            f"{prebuilt_answer}\n\n"
+            "## Explanation\n"
+            "These items come directly from Neo4j / sepsis guideline checks in this system."
+        )
 
     # -------- Graph highlight query generation (skip if already set e.g. patients_by_disease) --------
     if paths_precomputed is None:
