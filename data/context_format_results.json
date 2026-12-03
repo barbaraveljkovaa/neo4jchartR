@@ -1,8 +1,8 @@
 {
  "description": "Same facts, five context formats, exact-answer scoring (F1 of answer sets).",
  "models": [
-  "gpt-4o-mini",
-  "gpt-4.1-mini"
+  "gpt-4.1-mini",
+  "gpt-4o-mini"
  ],
  "formats": [
   "graph",
@@ -37,46 +37,13 @@
   "doctor_view": "Doctor's sickest patients"
  },
  "n_items": 56,
+ "per_type": 8,
  "sample_size": 15,
+ "sizes": [
+  15
+ ],
  "system_prompt": "You are a clinical data assistant. Answer the question using only the patient data provided. Clinical protocols in the data list the recommended drug and procedure for each diagnosis. Reply with a JSON object {\"answer\": [...]} whose list holds only the requested items: patient ids exactly as written (e.g. \"P28\"), or drug, diagnosis, procedure or doctor names exactly as written in the data. Use an empty list if nothing matches. Do not add explanations.",
  "overall": {
-  "gpt-4o-mini": {
-   "graph": {
-    "f1": 0.7359,
-    "exact": 0.3214,
-    "prompt_tokens": 4589.3214,
-    "n": 56,
-    "errors": 0
-   },
-   "json": {
-    "f1": 0.68,
-    "exact": 0.2857,
-    "prompt_tokens": 2053.9286,
-    "n": 56,
-    "errors": 0
-   },
-   "fhir": {
-    "f1": 0.6775,
-    "exact": 0.2143,
-    "prompt_tokens": 11657.1607,
-    "n": 56,
-    "errors": 0
-   },
-   "table": {
-    "f1": 0.6064,
-    "exact": 0.3214,
-    "prompt_tokens": 1947.4464,
-    "n": 56,
-    "errors": 0
-   },
-   "flat": {
-    "f1": 0.5802,
-    "exact": 0.2143,
-    "prompt_tokens": 2411.0357,
-    "n": 56,
-    "errors": 0
-   }
-  },
   "gpt-4.1-mini": {
    "graph": {
     "f1": 0.8005,
@@ -109,6 +76,43 @@
    "flat": {
     "f1": 0.6835,
     "exact": 0.2857,
+    "prompt_tokens": 2411.0357,
+    "n": 56,
+    "errors": 0
+   }
+  },
+  "gpt-4o-mini": {
+   "graph": {
+    "f1": 0.7359,
+    "exact": 0.3214,
+    "prompt_tokens": 4589.3214,
+    "n": 56,
+    "errors": 0
+   },
+   "json": {
+    "f1": 0.68,
+    "exact": 0.2857,
+    "prompt_tokens": 2053.9286,
+    "n": 56,
+    "errors": 0
+   },
+   "fhir": {
+    "f1": 0.6775,
+    "exact": 0.2143,
+    "prompt_tokens": 11657.1607,
+    "n": 56,
+    "errors": 0
+   },
+   "table": {
+    "f1": 0.6064,
+    "exact": 0.3214,
+    "prompt_tokens": 1947.4464,
+    "n": 56,
+    "errors": 0
+   },
+   "flat": {
+    "f1": 0.5802,
+    "exact": 0.2143,
     "prompt_tokens": 2411.0357,
     "n": 56,
     "errors": 0
@@ -249,6 +253,545 @@
    "worse": 57
   }
  },
+ "paired_by_qtype": {
+  "lookup": {
+   "json": {
+    "mean_f1_minus_graph": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "sign_test_p": 1.0,
+    "n_pairs": 16,
+    "better": 0,
+    "worse": 0
+   },
+   "fhir": {
+    "mean_f1_minus_graph": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "sign_test_p": 1.0,
+    "n_pairs": 16,
+    "better": 0,
+    "worse": 0
+   },
+   "table": {
+    "mean_f1_minus_graph": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "sign_test_p": 1.0,
+    "n_pairs": 16,
+    "better": 0,
+    "worse": 0
+   },
+   "flat": {
+    "mean_f1_minus_graph": -0.0646,
+    "ci95": [
+     -0.1458,
+     0.0
+    ],
+    "sign_test_p": 0.25,
+    "n_pairs": 16,
+    "better": 0,
+    "worse": 3
+   }
+  },
+  "protocol_gap": {
+   "json": {
+    "mean_f1_minus_graph": -0.0444,
+    "ci95": [
+     -0.1507,
+     0.0507
+    ],
+    "sign_test_p": 1.0,
+    "n_pairs": 16,
+    "better": 3,
+    "worse": 4
+   },
+   "fhir": {
+    "mean_f1_minus_graph": -0.008,
+    "ci95": [
+     -0.0935,
+     0.0815
+    ],
+    "sign_test_p": 1.0,
+    "n_pairs": 16,
+    "better": 3,
+    "worse": 3
+   },
+   "table": {
+    "mean_f1_minus_graph": -0.0521,
+    "ci95": [
+     -0.125,
+     0.0208
+    ],
+    "sign_test_p": 0.375,
+    "n_pairs": 16,
+    "better": 1,
+    "worse": 4
+   },
+   "flat": {
+    "mean_f1_minus_graph": -0.1271,
+    "ci95": [
+     -0.2437,
+     -0.0021
+    ],
+    "sign_test_p": 0.0703,
+    "n_pairs": 16,
+    "better": 1,
+    "worse": 7
+   }
+  },
+  "cohort_gap": {
+   "json": {
+    "mean_f1_minus_graph": 0.1268,
+    "ci95": [
+     0.0226,
+     0.2292
+    ],
+    "sign_test_p": 0.0391,
+    "n_pairs": 16,
+    "better": 8,
+    "worse": 1
+   },
+   "fhir": {
+    "mean_f1_minus_graph": -0.0735,
+    "ci95": [
+     -0.2869,
+     0.1374
+    ],
+    "sign_test_p": 0.7266,
+    "n_pairs": 16,
+    "better": 3,
+    "worse": 5
+   },
+   "table": {
+    "mean_f1_minus_graph": 0.0348,
+    "ci95": [
+     -0.0583,
+     0.1211
+    ],
+    "sign_test_p": 0.6875,
+    "n_pairs": 16,
+    "better": 4,
+    "worse": 2
+   },
+   "flat": {
+    "mean_f1_minus_graph": -0.0109,
+    "ci95": [
+     -0.1496,
+     0.1312
+    ],
+    "sign_test_p": 0.7266,
+    "n_pairs": 16,
+    "better": 3,
+    "worse": 5
+   }
+  },
+  "cohort_state": {
+   "json": {
+    "mean_f1_minus_graph": -0.0104,
+    "ci95": [
+     -0.1875,
+     0.1458
+    ],
+    "sign_test_p": 1.0,
+    "n_pairs": 16,
+    "better": 4,
+    "worse": 3
+   },
+   "fhir": {
+    "mean_f1_minus_graph": -0.1962,
+    "ci95": [
+     -0.4479,
+     0.033
+    ],
+    "sign_test_p": 0.2266,
+    "n_pairs": 16,
+    "better": 3,
+    "worse": 8
+   },
+   "table": {
+    "mean_f1_minus_graph": -0.1441,
+    "ci95": [
+     -0.2899,
+     -0.0295
+    ],
+    "sign_test_p": 0.0625,
+    "n_pairs": 16,
+    "better": 0,
+    "worse": 5
+   },
+   "flat": {
+    "mean_f1_minus_graph": -0.1701,
+    "ci95": [
+     -0.375,
+     0.0278
+    ],
+    "sign_test_p": 0.2891,
+    "n_pairs": 16,
+    "better": 2,
+    "worse": 6
+   }
+  },
+  "similar": {
+   "json": {
+    "mean_f1_minus_graph": -0.0603,
+    "ci95": [
+     -0.1291,
+     -0.0009
+    ],
+    "sign_test_p": 0.1797,
+    "n_pairs": 16,
+    "better": 2,
+    "worse": 7
+   },
+   "fhir": {
+    "mean_f1_minus_graph": -0.1338,
+    "ci95": [
+     -0.2386,
+     -0.039
+    ],
+    "sign_test_p": 0.1797,
+    "n_pairs": 16,
+    "better": 2,
+    "worse": 7
+   },
+   "table": {
+    "mean_f1_minus_graph": -0.1857,
+    "ci95": [
+     -0.2675,
+     -0.103
+    ],
+    "sign_test_p": 0.0129,
+    "n_pairs": 16,
+    "better": 2,
+    "worse": 12
+   },
+   "flat": {
+    "mean_f1_minus_graph": -0.2063,
+    "ci95": [
+     -0.3039,
+     -0.1081
+    ],
+    "sign_test_p": 0.0129,
+    "n_pairs": 16,
+    "better": 2,
+    "worse": 12
+   }
+  },
+  "links": {
+   "json": {
+    "mean_f1_minus_graph": -0.1918,
+    "ci95": [
+     -0.3981,
+     -0.0216
+    ],
+    "sign_test_p": 1.0,
+    "n_pairs": 16,
+    "better": 6,
+    "worse": 6
+   },
+   "fhir": {
+    "mean_f1_minus_graph": -0.2239,
+    "ci95": [
+     -0.3494,
+     -0.1257
+    ],
+    "sign_test_p": 0.0005,
+    "n_pairs": 16,
+    "better": 1,
+    "worse": 15
+   },
+   "table": {
+    "mean_f1_minus_graph": -0.0928,
+    "ci95": [
+     -0.1779,
+     -0.013
+    ],
+    "sign_test_p": 0.5811,
+    "n_pairs": 16,
+    "better": 5,
+    "worse": 8
+   },
+   "flat": {
+    "mean_f1_minus_graph": -0.167,
+    "ci95": [
+     -0.2492,
+     -0.0782
+    ],
+    "sign_test_p": 0.001,
+    "n_pairs": 16,
+    "better": 1,
+    "worse": 14
+   }
+  },
+  "doctor_view": {
+   "json": {
+    "mean_f1_minus_graph": 0.0322,
+    "ci95": [
+     -0.0722,
+     0.1254
+    ],
+    "sign_test_p": 0.3438,
+    "n_pairs": 16,
+    "better": 7,
+    "worse": 3
+   },
+   "fhir": {
+    "mean_f1_minus_graph": 0.0143,
+    "ci95": [
+     -0.096,
+     0.1245
+    ],
+    "sign_test_p": 1.0,
+    "n_pairs": 16,
+    "better": 5,
+    "worse": 5
+   },
+   "table": {
+    "mean_f1_minus_graph": -0.1154,
+    "ci95": [
+     -0.2972,
+     0.0551
+    ],
+    "sign_test_p": 0.7744,
+    "n_pairs": 16,
+    "better": 5,
+    "worse": 7
+   },
+   "flat": {
+    "mean_f1_minus_graph": -0.2086,
+    "ci95": [
+     -0.3528,
+     -0.0596
+    ],
+    "sign_test_p": 0.0386,
+    "n_pairs": 16,
+    "better": 2,
+    "worse": 10
+   }
+  }
+ },
+ "by_size": {
+  "15": {
+   "n_items": 56,
+   "overall": {
+    "gpt-4.1-mini": {
+     "graph": {
+      "f1": 0.8005,
+      "exact": 0.4107,
+      "prompt_tokens": 4589.3214,
+      "n": 56,
+      "errors": 0
+     },
+     "json": {
+      "f1": 0.8141,
+      "exact": 0.4286,
+      "prompt_tokens": 2053.9286,
+      "n": 56,
+      "errors": 0
+     },
+     "fhir": {
+      "f1": 0.6815,
+      "exact": 0.2857,
+      "prompt_tokens": 11657.1607,
+      "n": 56,
+      "errors": 0
+     },
+     "table": {
+      "f1": 0.7713,
+      "exact": 0.3393,
+      "prompt_tokens": 1947.4464,
+      "n": 56,
+      "errors": 0
+     },
+     "flat": {
+      "f1": 0.6835,
+      "exact": 0.2857,
+      "prompt_tokens": 2411.0357,
+      "n": 56,
+      "errors": 0
+     }
+    },
+    "gpt-4o-mini": {
+     "graph": {
+      "f1": 0.7359,
+      "exact": 0.3214,
+      "prompt_tokens": 4589.3214,
+      "n": 56,
+      "errors": 0
+     },
+     "json": {
+      "f1": 0.68,
+      "exact": 0.2857,
+      "prompt_tokens": 2053.9286,
+      "n": 56,
+      "errors": 0
+     },
+     "fhir": {
+      "f1": 0.6775,
+      "exact": 0.2143,
+      "prompt_tokens": 11657.1607,
+      "n": 56,
+      "errors": 0
+     },
+     "table": {
+      "f1": 0.6064,
+      "exact": 0.3214,
+      "prompt_tokens": 1947.4464,
+      "n": 56,
+      "errors": 0
+     },
+     "flat": {
+      "f1": 0.5802,
+      "exact": 0.2143,
+      "prompt_tokens": 2411.0357,
+      "n": 56,
+      "errors": 0
+     }
+    },
+    "all": {
+     "graph": {
+      "f1": 0.7682,
+      "exact": 0.3661,
+      "prompt_tokens": 4589.3214,
+      "n": 112,
+      "errors": 0
+     },
+     "json": {
+      "f1": 0.7471,
+      "exact": 0.3571,
+      "prompt_tokens": 2053.9286,
+      "n": 112,
+      "errors": 0
+     },
+     "fhir": {
+      "f1": 0.6795,
+      "exact": 0.25,
+      "prompt_tokens": 11657.1607,
+      "n": 112,
+      "errors": 0
+     },
+     "table": {
+      "f1": 0.6889,
+      "exact": 0.3304,
+      "prompt_tokens": 1947.4464,
+      "n": 112,
+      "errors": 0
+     },
+     "flat": {
+      "f1": 0.6318,
+      "exact": 0.25,
+      "prompt_tokens": 2411.0357,
+      "n": 112,
+      "errors": 0
+     }
+    }
+   },
+   "per_qtype_f1": {
+    "lookup": {
+     "graph": 1.0,
+     "json": 1.0,
+     "fhir": 1.0,
+     "table": 1.0,
+     "flat": 0.9354
+    },
+    "protocol_gap": {
+     "graph": 0.6604,
+     "json": 0.616,
+     "fhir": 0.6524,
+     "table": 0.6083,
+     "flat": 0.5333
+    },
+    "cohort_gap": {
+     "graph": 0.7732,
+     "json": 0.9,
+     "fhir": 0.6997,
+     "table": 0.808,
+     "flat": 0.7623
+    },
+    "cohort_state": {
+     "graph": 0.6076,
+     "json": 0.5972,
+     "fhir": 0.4115,
+     "table": 0.4635,
+     "flat": 0.4375
+    },
+    "similar": {
+     "graph": 0.8314,
+     "json": 0.7711,
+     "fhir": 0.6976,
+     "table": 0.6457,
+     "flat": 0.6251
+    },
+    "links": {
+     "graph": 0.8698,
+     "json": 0.678,
+     "fhir": 0.6459,
+     "table": 0.777,
+     "flat": 0.7028
+    },
+    "doctor_view": {
+     "graph": 0.635,
+     "json": 0.6672,
+     "fhir": 0.6493,
+     "table": 0.5196,
+     "flat": 0.4264
+    }
+   },
+   "paired_vs_graph": {
+    "json": {
+     "mean_f1_minus_graph": -0.0211,
+     "ci95": [
+      -0.0698,
+      0.0244
+     ],
+     "sign_test_p": 0.4966,
+     "n_pairs": 112,
+     "better": 30,
+     "worse": 24
+    },
+    "fhir": {
+     "mean_f1_minus_graph": -0.0887,
+     "ci95": [
+      -0.1448,
+      -0.0323
+     ],
+     "sign_test_p": 0.0011,
+     "n_pairs": 112,
+     "better": 17,
+     "worse": 43
+    },
+    "table": {
+     "mean_f1_minus_graph": -0.0793,
+     "ci95": [
+      -0.1207,
+      -0.0398
+     ],
+     "sign_test_p": 0.0065,
+     "n_pairs": 112,
+     "better": 17,
+     "worse": 38
+    },
+    "flat": {
+     "mean_f1_minus_graph": -0.1364,
+     "ci95": [
+      -0.189,
+      -0.0862
+     ],
+     "sign_test_p": 0.0,
+     "n_pairs": 112,
+     "better": 11,
+     "worse": 57
+    }
+   }
+  }
+ },
  "example": {
   "question": "For patient P79: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
   "patient": "P79",
@@ -264,6 +807,7 @@
   {
    "id": "lookup-1",
    "qtype": "lookup",
+   "n_patients": 15,
    "answer_kind": "drug",
    "question": "Which medications is patient P36 receiving?",
    "patients": [
@@ -352,6 +896,7 @@
   {
    "id": "lookup-2",
    "qtype": "lookup",
+   "n_patients": 15,
    "answer_kind": "drug",
    "question": "Which medications is patient P107 receiving?",
    "patients": [
@@ -442,6 +987,7 @@
   {
    "id": "lookup-3",
    "qtype": "lookup",
+   "n_patients": 15,
    "answer_kind": "drug",
    "question": "Which medications is patient P32 receiving?",
    "patients": [
@@ -530,6 +1076,7 @@
   {
    "id": "lookup-4",
    "qtype": "lookup",
+   "n_patients": 15,
    "answer_kind": "drug",
    "question": "Which medications is patient P81 receiving?",
    "patients": [
@@ -651,6 +1198,7 @@
   {
    "id": "lookup-5",
    "qtype": "lookup",
+   "n_patients": 15,
    "answer_kind": "drug",
    "question": "Which medications is patient P104 receiving?",
    "patients": [
@@ -739,6 +1287,7 @@
   {
    "id": "lookup-6",
    "qtype": "lookup",
+   "n_patients": 15,
    "answer_kind": "drug",
    "question": "Which medications is patient P84 receiving?",
    "patients": [
@@ -828,6 +1377,7 @@
   {
    "id": "lookup-7",
    "qtype": "lookup",
+   "n_patients": 15,
    "answer_kind": "drug",
    "question": "Which medications is patient P95 receiving?",
    "patients": [
@@ -916,6 +1466,7 @@
   {
    "id": "lookup-8",
    "qtype": "lookup",
+   "n_patients": 15,
    "answer_kind": "drug",
    "question": "Which medications is patient P34 receiving?",
    "patients": [
@@ -1025,6 +1576,7 @@
   {
    "id": "protocol_gap-1",
    "qtype": "protocol_gap",
+   "n_patients": 15,
    "answer_kind": "diagnosis",
    "question": "For patient P79: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
    "patients": [
@@ -1115,6 +1667,7 @@
   {
    "id": "protocol_gap-2",
    "qtype": "protocol_gap",
+   "n_patients": 15,
    "answer_kind": "diagnosis",
    "question": "For patient P70: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
    "patients": [
@@ -1213,6 +1766,7 @@
   {
    "id": "protocol_gap-3",
    "qtype": "protocol_gap",
+   "n_patients": 15,
    "answer_kind": "diagnosis",
    "question": "For patient P79: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
    "patients": [
@@ -1306,6 +1860,7 @@
   {
    "id": "protocol_gap-4",
    "qtype": "protocol_gap",
+   "n_patients": 15,
    "answer_kind": "diagnosis",
    "question": "For patient P33: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
    "patients": [
@@ -1406,6 +1961,7 @@
   {
    "id": "protocol_gap-5",
    "qtype": "protocol_gap",
+   "n_patients": 15,
    "answer_kind": "diagnosis",
    "question": "For patient P28: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
    "patients": [
@@ -1504,6 +2060,7 @@
   {
    "id": "protocol_gap-6",
    "qtype": "protocol_gap",
+   "n_patients": 15,
    "answer_kind": "diagnosis",
    "question": "For patient P70: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
    "patients": [
@@ -1602,6 +2159,7 @@
   {
    "id": "protocol_gap-7",
    "qtype": "protocol_gap",
+   "n_patients": 15,
    "answer_kind": "diagnosis",
    "question": "For patient P25: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
    "patients": [
@@ -1691,6 +2249,7 @@
   {
    "id": "protocol_gap-8",
    "qtype": "protocol_gap",
+   "n_patients": 15,
    "answer_kind": "diagnosis",
    "question": "For patient P50: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
    "patients": [
@@ -1784,6 +2343,7 @@
   {
    "id": "cohort_gap-1",
    "qtype": "cohort_gap",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Asthma but are not receiving the protocol-recommended drug for it?",
    "patients": [
@@ -1882,6 +2442,7 @@
   {
    "id": "cohort_gap-2",
    "qtype": "cohort_gap",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Anemia but are not receiving the protocol-recommended drug for it?",
    "patients": [
@@ -1991,6 +2552,7 @@
   {
    "id": "cohort_gap-3",
    "qtype": "cohort_gap",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Asthma but are not receiving the protocol-recommended drug for it?",
    "patients": [
@@ -2079,6 +2641,7 @@
   {
    "id": "cohort_gap-4",
    "qtype": "cohort_gap",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Type 2 Diabetes but are not receiving the protocol-recommended drug for it?",
    "patients": [
@@ -2182,6 +2745,7 @@
   {
    "id": "cohort_gap-5",
    "qtype": "cohort_gap",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Pneumonia but are not receiving the protocol-recommended drug for it?",
    "patients": [
@@ -2273,6 +2837,7 @@
   {
    "id": "cohort_gap-6",
    "qtype": "cohort_gap",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Pneumonia but are not receiving the protocol-recommended drug for it?",
    "patients": [
@@ -2367,6 +2932,7 @@
   {
    "id": "cohort_gap-7",
    "qtype": "cohort_gap",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Anxiety but are not receiving the protocol-recommended drug for it?",
    "patients": [
@@ -2466,6 +3032,7 @@
   {
    "id": "cohort_gap-8",
    "qtype": "cohort_gap",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Osteoarthritis but are not receiving the protocol-recommended drug for it?",
    "patients": [
@@ -2556,6 +3123,7 @@
   {
    "id": "cohort_state-1",
    "qtype": "cohort_state",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Anxiety, are receiving Omeprazole, and have a MAP below 65 mmHg?",
    "patients": [
@@ -2639,6 +3207,7 @@
   {
    "id": "cohort_state-2",
    "qtype": "cohort_state",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Hypertension, are receiving Short-acting beta-agonist, and have a MAP below 65 mmHg?",
    "patients": [
@@ -2727,6 +3296,7 @@
   {
    "id": "cohort_state-3",
    "qtype": "cohort_state",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Anemia, are receiving Iron supplement, and have a MAP below 65 mmHg?",
    "patients": [
@@ -2817,6 +3387,7 @@
   {
    "id": "cohort_state-4",
    "qtype": "cohort_state",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Type 2 Diabetes, are receiving Ibuprofen, and have a MAP below 65 mmHg?",
    "patients": [
@@ -2893,6 +3464,7 @@
   {
    "id": "cohort_state-5",
    "qtype": "cohort_state",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Hypertension, are receiving Lisinopril, and have a MAP below 65 mmHg?",
    "patients": [
@@ -2994,6 +3566,7 @@
   {
    "id": "cohort_state-6",
    "qtype": "cohort_state",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Pneumonia, are receiving Azithromycin, and have a MAP below 65 mmHg?",
    "patients": [
@@ -3078,6 +3651,7 @@
   {
    "id": "cohort_state-7",
    "qtype": "cohort_state",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Type 2 Diabetes, are receiving Metformin, and have a MAP below 65 mmHg?",
    "patients": [
@@ -3169,6 +3743,7 @@
   {
    "id": "cohort_state-8",
    "qtype": "cohort_state",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients have Hypertension, are receiving Short-acting beta-agonist, and have a MAP below 65 mmHg?",
    "patients": [
@@ -3263,6 +3838,7 @@
   {
    "id": "similar-1",
    "qtype": "similar",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which other patients share at least two diagnoses with patient P114?",
    "patients": [
@@ -3403,6 +3979,7 @@
   {
    "id": "similar-2",
    "qtype": "similar",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which other patients share at least two diagnoses with patient P103?",
    "patients": [
@@ -3517,6 +4094,7 @@
   {
    "id": "similar-3",
    "qtype": "similar",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which other patients share at least two diagnoses with patient P102?",
    "patients": [
@@ -3637,6 +4215,7 @@
   {
    "id": "similar-4",
    "qtype": "similar",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which other patients share at least two diagnoses with patient P64?",
    "patients": [
@@ -3757,6 +4336,7 @@
   {
    "id": "similar-5",
    "qtype": "similar",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which other patients share at least two diagnoses with patient P94?",
    "patients": [
@@ -3874,6 +4454,7 @@
   {
    "id": "similar-6",
    "qtype": "similar",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which other patients share at least two diagnoses with patient P41?",
    "patients": [
@@ -3996,6 +4577,7 @@
   {
    "id": "similar-7",
    "qtype": "similar",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which other patients share at least two diagnoses with patient P111?",
    "patients": [
@@ -4110,6 +4692,7 @@
   {
    "id": "similar-8",
    "qtype": "similar",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which other patients share at least two diagnoses with patient P34?",
    "patients": [
@@ -4224,6 +4807,7 @@
   {
    "id": "links-1",
    "qtype": "links",
+   "n_patients": 15,
    "answer_kind": "item",
    "question": "List everything patients P112 and P27 have in common: shared diagnoses, medications, procedures and doctor.",
    "patients": [
@@ -4348,6 +4932,7 @@
   {
    "id": "links-2",
    "qtype": "links",
+   "n_patients": 15,
    "answer_kind": "item",
    "question": "List everything patients P80 and P70 have in common: shared diagnoses, medications, procedures and doctor.",
    "patients": [
@@ -4525,6 +5110,7 @@
   {
    "id": "links-3",
    "qtype": "links",
+   "n_patients": 15,
    "answer_kind": "item",
    "question": "List everything patients P45 and P91 have in common: shared diagnoses, medications, procedures and doctor.",
    "patients": [
@@ -4666,6 +5252,7 @@
   {
    "id": "links-4",
    "qtype": "links",
+   "n_patients": 15,
    "answer_kind": "item",
    "question": "List everything patients P60 and P40 have in common: shared diagnoses, medications, procedures and doctor.",
    "patients": [
@@ -4800,6 +5387,7 @@
   {
    "id": "links-5",
    "qtype": "links",
+   "n_patients": 15,
    "answer_kind": "item",
    "question": "List everything patients P46 and P24 have in common: shared diagnoses, medications, procedures and doctor.",
    "patients": [
@@ -4931,6 +5519,7 @@
   {
    "id": "links-6",
    "qtype": "links",
+   "n_patients": 15,
    "answer_kind": "item",
    "question": "List everything patients P92 and P102 have in common: shared diagnoses, medications, procedures and doctor.",
    "patients": [
@@ -5070,6 +5659,7 @@
   {
    "id": "links-7",
    "qtype": "links",
+   "n_patients": 15,
    "answer_kind": "item",
    "question": "List everything patients P52 and P75 have in common: shared diagnoses, medications, procedures and doctor.",
    "patients": [
@@ -5209,6 +5799,7 @@
   {
    "id": "links-8",
    "qtype": "links",
+   "n_patients": 15,
    "answer_kind": "item",
    "question": "List everything patients P46 and P32 have in common: shared diagnoses, medications, procedures and doctor.",
    "patients": [
@@ -5347,6 +5938,7 @@
   {
    "id": "doctor_view-1",
    "qtype": "doctor_view",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
    "patients": [
@@ -5473,6 +6065,7 @@
   {
    "id": "doctor_view-2",
    "qtype": "doctor_view",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients of Dr. Green are on vasopressors or have a lactate of at least 4 mmol/L?",
    "patients": [
@@ -5577,6 +6170,7 @@
   {
    "id": "doctor_view-3",
    "qtype": "doctor_view",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
    "patients": [
@@ -5683,6 +6277,7 @@
   {
    "id": "doctor_view-4",
    "qtype": "doctor_view",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
    "patients": [
@@ -5781,6 +6376,7 @@
   {
    "id": "doctor_view-5",
    "qtype": "doctor_view",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients of Dr. Green are on vasopressors or have a lactate of at least 4 mmol/L?",
    "patients": [
@@ -5874,6 +6470,7 @@
   {
    "id": "doctor_view-6",
    "qtype": "doctor_view",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
    "patients": [
@@ -5973,6 +6570,7 @@
   {
    "id": "doctor_view-7",
    "qtype": "doctor_view",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
    "patients": [
@@ -6072,6 +6670,7 @@
   {
    "id": "doctor_view-8",
    "qtype": "doctor_view",
+   "n_patients": 15,
    "answer_kind": "patient",
    "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
    "patients": [
