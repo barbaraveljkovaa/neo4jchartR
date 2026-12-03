@@ -5605,10 +5605,10 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     if (twoGroups) {
       html += '<div class="ps-group-label">Real patients</div>';
       real.forEach(function(p) { html += row(p); });
-      html += '<div class="ps-group-label">Sample patients (MIMIC)</div>';
+      html += '<div class="ps-group-label">MIMIC patients</div>';
       sample.forEach(function(p) { html += row(p); });
     } else {
-      if (onlySample) html += '<div class="ps-group-label">Sample patients (MIMIC)</div>';
+      if (onlySample) html += '<div class="ps-group-label">MIMIC patients</div>';
       real.forEach(function(p) { html += row(p); });
       sample.forEach(function(p) { html += row(p); });
     }
@@ -7143,7 +7143,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   }
 
   function _patientSourceIsMimic(src) {
-    return src === 'mimic_sample';
+    return typeof src === 'string' && src.indexOf('mimic') === 0;
   }
 
   function _buildPsList(filter) {
@@ -7180,14 +7180,14 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       real.forEach(addRow);
       var hs = document.createElement('div');
       hs.className = 'ps-group-label';
-      hs.textContent = 'Sample patients (MIMIC)';
+      hs.textContent = 'MIMIC patients';
       el.appendChild(hs);
       sample.forEach(addRow);
     } else {
       if (onlySampleGroup) {
         var hx = document.createElement('div');
         hx.className = 'ps-group-label';
-        hx.textContent = 'Sample patients (MIMIC)';
+        hx.textContent = 'MIMIC patients';
         el.appendChild(hx);
       }
       real.forEach(addRow);

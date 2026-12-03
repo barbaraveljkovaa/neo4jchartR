@@ -28,6 +28,17 @@ The seed creates **actual clinical treatment data** (not only structure) so the 
 **New query helpers in `neo4j_ops.py`:**  
 `get_patient_full_journey(patient_id)`, `get_patient_labs(patient_id)`, `get_patient_procedures(patient_id)`, `get_patient_drugs(patient_id)`, `get_patient_encounters(patient_id)`, `get_doctor_patient_cases(doctor_id)`.
 
+## Real patients from MIMIC-IV
+
+100 real, de-identified ICU patients from the open MIMIC-IV demo ship in `data/mimic_iv_demo_patients.json`.
+Each comes with first-day SOFA and Sepsis-3 values computed with MIT-LCP mimic-code logic. Load them with:
+
+```bash
+python import_mimic_sample_patients.py --file data/mimic_iv_demo_patients.json
+```
+
+See [docs/MIMIC_IV.md](docs/MIMIC_IV.md) to regenerate them or to use your own credentialed MIMIC-IV.
+
 ## Setup
 
 1. **Virtual environment and dependencies:**

@@ -4,3 +4,9 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
+
+# MIMIC-IV raw tables (re-download with: python mimic_iv_to_records.py --download-demo)
+data/mimic-iv-demo/
+# Credentialed MIMIC-IV must never be committed (PhysioNet data use agreement)
+data/mimic-iv/
+data/mimic_iv_full*.json

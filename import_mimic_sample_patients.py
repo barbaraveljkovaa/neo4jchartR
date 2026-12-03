@@ -1,12 +1,18 @@
 """
-Load MIMIC-style sample patients from data/mimic_sample_patients.json into Neo4j.
+Load MIMIC patients from a records JSON into Neo4j.
+
+Default file: data/mimic_sample_patients.json (hand-made MIMIC-style samples).
+Real data:    data/mimic_iv_demo_patients.json, produced by mimic_iv_to_records.py from the
+              open MIMIC-IV demo (or your own credentialed MIMIC-IV with --full).
 
 - Idempotent: each record is keyed by integer Patient.mimic_subject_id; re-run skips existing.
 - Does not clear or alter other data. Expects seed_data (or equivalent) to have Doctor DOC1, Hospital H1, Disease D1–D8.
-- Sets Patient.source = "mimic_sample" and stores mimic_subject_id for deduplication and filtering.
+- Sets Patient.source from the file's "source" field (default "mimic_sample", e.g. "mimic_iv_demo")
+  and stores mimic_subject_id for deduplication and filtering.
+- A record may name its own "doctor_id" (must exist in the seed graph); otherwise DOC1.
 
-Cypher to list only MIMIC samples:  MATCH (p:Patient) WHERE p.source = "mimic_sample" RETURN p
-To remove samples:            MATCH (p:Patient) WHERE p.source = "mimic_sample" DETACH DELETE p
+Cypher to list only MIMIC patients: MATCH (p:Patient) WHERE p.source STARTS WITH "mimic" RETURN p
+To remove one source:          MATCH (p:Patient {source: "mimic_iv_demo"}) DETACH DELETE p
 """
 from __future__ import annotations
 
@@ -20,6 +26,14 @@ DATA_FILE = Path(__file__).resolve().parent / "data" / "mimic_sample_patients.js
 SOURCE_TAG = "mimic_sample"
 DEFAULT_DOCTOR = "DOC1"
 DEFAULT_HOSPITAL = "H1"
+
+# ClinicalState properties accepted from a record (sepsis_data.py fields + MIMIC-IV extras)
+CLINICAL_STATE_KEYS = (
+    "hours_from_icu_admit", "sofa_score", "sofa_delta_6h", "map", "gcs", "creatinine", "lactate",
+    "vasopressors_active", "antibiotics_active", "cultures_ordered", "qsofa", "esofa",
+    "sofa_respiration", "sofa_coagulation", "sofa_liver", "sofa_cardiovascular", "sofa_cns", "sofa_renal",
+    "suspected_infection", "sepsis3", "sepsis_icd_coded",
+)
 
 
 def _load_json(path: Path) -> dict:
@@ -75,10 +89,9 @@ def _create_clinical_state(pid: str, mimic_subject_id: int, cs: dict) -> None:
     if not cs:
         return
     cs_id = f"CS_MIMIC_{mimic_subject_id}"
-    keys = ("sofa_score", "map", "gcs", "creatinine", "lactate")
     set_parts = []
     params: dict = {"cs_id": cs_id, "pid": pid}
-    for k in keys:
+    for k in CLINICAL_STATE_KEYS:
         if cs.get(k) is not None:
             set_parts.append(f"c.{k} = ${k}")
             params[k] = cs[k]
@@ -91,7 +104,7 @@ def _create_clinical_state(pid: str, mimic_subject_id: int, cs: dict) -> None:
     )
 
 
-def import_record(rec: dict) -> tuple[str, str]:
+def import_record(rec: dict, source: str = SOURCE_TAG) -> tuple[str, str]:
     """
     Insert one dataset record. Returns (status, patient_id or message).
     status is 'skipped' | 'created' | 'error'.
@@ -108,6 +121,7 @@ def import_record(rec: dict) -> tuple[str, str]:
 
         pid = get_next_patient_id()
         name = rec.get("display_name") or f"MIMIC subject {mid}"
+        doctor = rec.get("doctor_id") or DEFAULT_DOCTOR
         age = rec.get("anchor_age")
         sex = rec.get("gender")
 
@@ -119,11 +133,14 @@ def import_record(rec: dict) -> tuple[str, str]:
               age: $age,
               sex: $sex,
               source: $src,
-              mimic_subject_id: $mid
+              mimic_subject_id: $mid,
+              mimic_hadm_id: $hadm,
+              mimic_stay_id: $stay
             })
             RETURN p.id AS id
             """,
-            {"pid": pid, "name": name, "age": age, "sex": sex, "src": SOURCE_TAG, "mid": mid},
+            {"pid": pid, "name": name, "age": age, "sex": sex, "src": source, "mid": mid,
+             "hadm": rec.get("mimic_hadm_id"), "stay": rec.get("mimic_stay_id")},
         )
 
         for d in rec.get("diseases") or []:
@@ -142,7 +159,7 @@ def import_record(rec: dict) -> tuple[str, str]:
             MERGE (p)-[:VISITS]->(doc)
             RETURN 1
             """,
-            {"pid": pid, "doc": DEFAULT_DOCTOR},
+            {"pid": pid, "doc": doctor},
         )
 
         appt_id = f"AMIMIC{mid}"
@@ -163,7 +180,7 @@ def import_record(rec: dict) -> tuple[str, str]:
                 "hid": DEFAULT_HOSPITAL,
                 "aid": appt_id,
                 "adate": appt_date,
-                "reason": "MIMIC sample follow-up",
+                "reason": "ICU admission" if source.startswith("mimic_iv") else "MIMIC sample follow-up",
             },
         )
 
@@ -179,7 +196,7 @@ def import_record(rec: dict) -> tuple[str, str]:
             """,
             {
                 "pid": pid,
-                "doc": DEFAULT_DOCTOR,
+                "doc": doctor,
                 "eid": eid,
                 "edate": enc.get("date") or appt_date,
                 "etype": enc.get("type") or "outpatient",
@@ -230,16 +247,17 @@ def import_mimic_samples(path: Path | None = None, dry_run: bool = False) -> dic
     path = path or DATA_FILE
     data = _load_json(path)
     records = data.get("records") or []
+    source = data.get("source") or SOURCE_TAG
     summary = {"created": 0, "skipped": 0, "errors": 0, "details": []}
 
     if dry_run:
-        summary["details"].append(f"DRY RUN: would process {len(records)} record(s) from {path}")
+        summary["details"].append(f"DRY RUN: would process {len(records)} {source} record(s) from {path}")
         return summary
 
     _require_seed_graph()
 
     for rec in records:
-        status, info = import_record(rec)
+        status, info = import_record(rec, source)
         summary["details"].append({"mimic_subject_id": rec.get("mimic_subject_id"), "status": status, "info": info})
         if status == "created":
             summary["created"] += 1
@@ -257,7 +275,7 @@ def main():
         "--file",
         type=Path,
         default=DATA_FILE,
-        help=f"Path to mimic_sample_patients JSON (default: {DATA_FILE})",
+        help=f"Records JSON, e.g. data/mimic_iv_demo_patients.json (default: {DATA_FILE})",
     )
     parser.add_argument("--dry-run", action="store_true", help="Validate file and print counts only.")
     args = parser.parse_args()
