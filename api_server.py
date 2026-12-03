@@ -531,6 +531,22 @@ def graph_vs_fhir_endpoint():
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.get("/context-format-benchmark")
+def context_format_benchmark_endpoint():
+    """
+    Saved results of context_format_benchmark.py: the same facts given to the LLM as graph, nested JSON,
+    FHIR, tables or shuffled flat lines; answers scored against exact answers. Not run live (it calls the
+    LLM hundreds of times): run the script to refresh.
+    """
+    from pathlib import Path
+    import json as _json
+
+    path = Path(__file__).resolve().parent / "data" / "context_format_results.json"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="No results yet: run python context_format_benchmark.py")
+    return _json.loads(path.read_text(encoding="utf-8"))
+
+
 @app.get("/fhir-export")
 def fhir_export_endpoint():
     """All demo patients as a FHIR R4 transaction Bundle (load it into any FHIR server)."""
@@ -587,6 +603,7 @@ def root():
             "GET  /patient-graph/{patient_id}": "Patient-scoped vis subgraph (backend-enforced)",
             "GET  /graph-vs-fhir": "Same clinical questions on the graph and on FHIR R4: answers and cost",
             "GET  /fhir-export": "All patients as a FHIR R4 transaction Bundle",
+            "GET  /context-format-benchmark": "LLM answers with graph vs JSON vs FHIR vs table vs flat context",
         },
         "docs": "/docs",
     }

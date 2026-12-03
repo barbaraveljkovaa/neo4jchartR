@@ -1,0 +1,6188 @@
+{
+ "description": "Same facts, five context formats, exact-answer scoring (F1 of answer sets).",
+ "models": [
+  "gpt-4o-mini",
+  "gpt-4.1-mini"
+ ],
+ "formats": [
+  "graph",
+  "json",
+  "fhir",
+  "table",
+  "flat"
+ ],
+ "format_names": {
+  "graph": "a property graph written as Cypher-style nodes and relationships",
+  "json": "nested JSON with one object per patient",
+  "fhir": "a FHIR R4 Bundle in JSON",
+  "table": "two CSV tables",
+  "flat": "a list of attribute lines, one fact per line"
+ },
+ "qtypes": [
+  "lookup",
+  "protocol_gap",
+  "cohort_gap",
+  "cohort_state",
+  "similar",
+  "links",
+  "doctor_view"
+ ],
+ "qtype_names": {
+  "lookup": "Lookup (one patient)",
+  "protocol_gap": "Protocol gap (one patient, needs protocol join)",
+  "cohort_gap": "Protocol gap across patients",
+  "cohort_state": "Cohort: diagnosis + drug + MAP",
+  "similar": "Similar patients (shared diagnoses)",
+  "links": "What two patients share",
+  "doctor_view": "Doctor's sickest patients"
+ },
+ "n_items": 56,
+ "sample_size": 15,
+ "system_prompt": "You are a clinical data assistant. Answer the question using only the patient data provided. Clinical protocols in the data list the recommended drug and procedure for each diagnosis. Reply with a JSON object {\"answer\": [...]} whose list holds only the requested items: patient ids exactly as written (e.g. \"P28\"), or drug, diagnosis, procedure or doctor names exactly as written in the data. Use an empty list if nothing matches. Do not add explanations.",
+ "overall": {
+  "gpt-4o-mini": {
+   "graph": {
+    "f1": 0.7359,
+    "exact": 0.3214,
+    "prompt_tokens": 4589.3214,
+    "n": 56,
+    "errors": 0
+   },
+   "json": {
+    "f1": 0.68,
+    "exact": 0.2857,
+    "prompt_tokens": 2053.9286,
+    "n": 56,
+    "errors": 0
+   },
+   "fhir": {
+    "f1": 0.6775,
+    "exact": 0.2143,
+    "prompt_tokens": 11657.1607,
+    "n": 56,
+    "errors": 0
+   },
+   "table": {
+    "f1": 0.6064,
+    "exact": 0.3214,
+    "prompt_tokens": 1947.4464,
+    "n": 56,
+    "errors": 0
+   },
+   "flat": {
+    "f1": 0.5802,
+    "exact": 0.2143,
+    "prompt_tokens": 2411.0357,
+    "n": 56,
+    "errors": 0
+   }
+  },
+  "gpt-4.1-mini": {
+   "graph": {
+    "f1": 0.8005,
+    "exact": 0.4107,
+    "prompt_tokens": 4589.3214,
+    "n": 56,
+    "errors": 0
+   },
+   "json": {
+    "f1": 0.8141,
+    "exact": 0.4286,
+    "prompt_tokens": 2053.9286,
+    "n": 56,
+    "errors": 0
+   },
+   "fhir": {
+    "f1": 0.6815,
+    "exact": 0.2857,
+    "prompt_tokens": 11657.1607,
+    "n": 56,
+    "errors": 0
+   },
+   "table": {
+    "f1": 0.7713,
+    "exact": 0.3393,
+    "prompt_tokens": 1947.4464,
+    "n": 56,
+    "errors": 0
+   },
+   "flat": {
+    "f1": 0.6835,
+    "exact": 0.2857,
+    "prompt_tokens": 2411.0357,
+    "n": 56,
+    "errors": 0
+   }
+  },
+  "all": {
+   "graph": {
+    "f1": 0.7682,
+    "exact": 0.3661,
+    "prompt_tokens": 4589.3214,
+    "n": 112,
+    "errors": 0
+   },
+   "json": {
+    "f1": 0.7471,
+    "exact": 0.3571,
+    "prompt_tokens": 2053.9286,
+    "n": 112,
+    "errors": 0
+   },
+   "fhir": {
+    "f1": 0.6795,
+    "exact": 0.25,
+    "prompt_tokens": 11657.1607,
+    "n": 112,
+    "errors": 0
+   },
+   "table": {
+    "f1": 0.6889,
+    "exact": 0.3304,
+    "prompt_tokens": 1947.4464,
+    "n": 112,
+    "errors": 0
+   },
+   "flat": {
+    "f1": 0.6318,
+    "exact": 0.25,
+    "prompt_tokens": 2411.0357,
+    "n": 112,
+    "errors": 0
+   }
+  }
+ },
+ "per_qtype_f1": {
+  "lookup": {
+   "graph": 1.0,
+   "json": 1.0,
+   "fhir": 1.0,
+   "table": 1.0,
+   "flat": 0.9354
+  },
+  "protocol_gap": {
+   "graph": 0.6604,
+   "json": 0.616,
+   "fhir": 0.6524,
+   "table": 0.6083,
+   "flat": 0.5333
+  },
+  "cohort_gap": {
+   "graph": 0.7732,
+   "json": 0.9,
+   "fhir": 0.6997,
+   "table": 0.808,
+   "flat": 0.7623
+  },
+  "cohort_state": {
+   "graph": 0.6076,
+   "json": 0.5972,
+   "fhir": 0.4115,
+   "table": 0.4635,
+   "flat": 0.4375
+  },
+  "similar": {
+   "graph": 0.8314,
+   "json": 0.7711,
+   "fhir": 0.6976,
+   "table": 0.6457,
+   "flat": 0.6251
+  },
+  "links": {
+   "graph": 0.8698,
+   "json": 0.678,
+   "fhir": 0.6459,
+   "table": 0.777,
+   "flat": 0.7028
+  },
+  "doctor_view": {
+   "graph": 0.635,
+   "json": 0.6672,
+   "fhir": 0.6493,
+   "table": 0.5196,
+   "flat": 0.4264
+  }
+ },
+ "paired_vs_graph": {
+  "json": {
+   "mean_f1_minus_graph": -0.0211,
+   "ci95": [
+    -0.0698,
+    0.0244
+   ],
+   "sign_test_p": 0.4966,
+   "n_pairs": 112,
+   "better": 30,
+   "worse": 24
+  },
+  "fhir": {
+   "mean_f1_minus_graph": -0.0887,
+   "ci95": [
+    -0.1448,
+    -0.0323
+   ],
+   "sign_test_p": 0.0011,
+   "n_pairs": 112,
+   "better": 17,
+   "worse": 43
+  },
+  "table": {
+   "mean_f1_minus_graph": -0.0793,
+   "ci95": [
+    -0.1207,
+    -0.0398
+   ],
+   "sign_test_p": 0.0065,
+   "n_pairs": 112,
+   "better": 17,
+   "worse": 38
+  },
+  "flat": {
+   "mean_f1_minus_graph": -0.1364,
+   "ci95": [
+    -0.189,
+    -0.0862
+   ],
+   "sign_test_p": 0.0,
+   "n_pairs": 112,
+   "better": 11,
+   "worse": 57
+  }
+ },
+ "example": {
+  "question": "For patient P79: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
+  "patient": "P79",
+  "contexts": {
+   "graph": "// Protocols\n(Disease {name:\"Hypertension\"})-[:RECOMMENDED_DRUG]->(Drug {name:\"Lisinopril\"})\n(Disease {name:\"Hypertension\"})-[:RECOMMENDED_PROCEDURE]->(Procedure {name:\"BP monitoring\"})\n(Disease {name:\"Type 2 Diabetes\"})-[:RECOMMENDED_DRUG]->(Drug {name:\"Metformin\"})\n(Disease {name:\"Type 2 Diabetes\"})-[:RECOMMENDED_PROCEDURE]->(Procedure {name:\"HbA1c test\"})\n(Disease {name:\"Asthma\"})-[:RECOMMENDED_DRUG]->(Drug {name:\"Inhaled corticosteroid\"})\n(Disease {name:\"Asthma\"})-[:RECOMMENDED_PROCEDURE]->(Procedure {name:\"Spirometry\"})\n(Disease {name:\"Osteoarthritis\"})-[:RECOMMENDED_DRUG]->(Drug {name:\"NSAIDs\"})\n(Disease {name:\"Osteoarthritis\"})-[:RECOMMENDED_PROCEDURE]->(Procedure {name:\"Joint imaging\"})\n(Disease {name:\"Anxiety\"})-[:RECOMMENDED_DRUG]->(Drug {name:\"SSRI\"})\n(Disease {name:\"Anxiety\"})-[:RECOMMENDED_PROCEDURE]->(Procedure {name:\"Counseling\"})\n(Disease {name:\"Pneumonia\"})-[:RECOMMENDED_DRUG]->(Drug {name:\"Amoxicillin\"})\n(Disease {name:\"Pneumonia\"})-[:RECOMMENDED_PROCEDURE]->(Procedure {name:\"Chest X-ray\"})\n(Disease {name:\"Anemia\"})-[:RECOMMENDED_DRUG]->(Drug {name:\"Iron supplement\"})\n(Disease {name:\"Anemia\"})-[:RECOMMENDED_PROCEDURE]->(Procedure {name:\"Iron studies\"})\n(Disease {name:\"COPD\"})-[:RECOMMENDED_DRUG]->(Drug {name:\"LABA/ICS combination\"})\n(Disease {name:\"COPD\"})-[:RECOMMENDED_PROCEDURE]->(Procedure {name:\"Spirometry\"})\n// Patients\n(Patient {id:\"P79\", age:56, sex:\"M\"})-[:VISITS]->(Doctor {name:\"Dr. Wright\", specialty:\"Infectious Disease\"})\n(Patient {id:\"P79\"})-[:HAS_DISEASE]->(Disease {name:\"Anemia\"})\n(Patient {id:\"P79\"})-[:HAS_DISEASE]->(Disease {name:\"Asthma\"})\n(Patient {id:\"P79\"})-[:HAS_DISEASE]->(Disease {name:\"Type 2 Diabetes\"})\n(Patient {id:\"P79\"})-[:TREATED_WITH]->(Drug {name:\"Ibuprofen\"})\n(Patient {id:\"P79\"})-[:TREATED_WITH]->(Drug {name:\"NSAIDs\"})\n(P",
+   "json": "{\"protocols\":[{\"diagnosis\":\"Hypertension\",\"recommended_drug\":\"Lisinopril\",\"recommended_procedure\":\"BP monitoring\"},{\"diagnosis\":\"Type 2 Diabetes\",\"recommended_drug\":\"Metformin\",\"recommended_procedure\":\"HbA1c test\"},{\"diagnosis\":\"Asthma\",\"recommended_drug\":\"Inhaled corticosteroid\",\"recommended_procedure\":\"Spirometry\"},{\"diagnosis\":\"Osteoarthritis\",\"recommended_drug\":\"NSAIDs\",\"recommended_procedure\":\"Joint imaging\"},{\"diagnosis\":\"Anxiety\",\"recommended_drug\":\"SSRI\",\"recommended_procedure\":\"Counseling\"},{\"diagnosis\":\"Pneumonia\",\"recommended_drug\":\"Amoxicillin\",\"recommended_procedure\":\"Chest X-ray\"},{\"diagnosis\":\"Anemia\",\"recommended_drug\":\"Iron supplement\",\"recommended_procedure\":\"Iron studies\"},{\"diagnosis\":\"COPD\",\"recommended_drug\":\"LABA/ICS combination\",\"recommended_procedure\":\"Spirometry\"}],\"patients\":[{\"id\":\"P79\",\"age\":56,\"sex\":\"M\",\"doctor\":{\"name\":\"Dr. Wright\",\"specialty\":\"Infectious Disease\"},\"diagnoses\":[\"Anemia\",\"Asthma\",\"Type 2 Diabetes\"],\"medications\":[\"Ibuprofen\",\"NSAIDs\",\"Short-acting beta-agonist\"],\"procedures\":[\"BP monitoring\",\"Blood glucose test\",\"CBC draw\",\"HbA1c test\",\"Iron studies\",\"Urinalysis\"],\"clinical_state\":{\"map\":54.0,\"lactate\":2.3,\"creatinine\":0.9,\"sofa_score\":6,\"vasopressors_active\":false,\"antibiotics_active\":true}}]}",
+   "fhir": "{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"entry\":[{\"resource\":{\"resourceType\":\"PlanDefinition\",\"id\":\"protocol-1\",\"status\":\"active\",\"title\":\"Hypertension protocol\",\"topic\":[{\"text\":\"Hypertension\"}],\"action\":[{\"title\":\"recommended drug\",\"code\":[{\"text\":\"Lisinopril\"}]},{\"title\":\"recommended procedure\",\"code\":[{\"text\":\"BP monitoring\"}]}]}},{\"resource\":{\"resourceType\":\"PlanDefinition\",\"id\":\"protocol-2\",\"status\":\"active\",\"title\":\"Type 2 Diabetes protocol\",\"topic\":[{\"text\":\"Type 2 Diabetes\"}],\"action\":[{\"title\":\"recommended drug\",\"code\":[{\"text\":\"Metformin\"}]},{\"title\":\"recommended procedure\",\"code\":[{\"text\":\"HbA1c test\"}]}]}},{\"resource\":{\"resourceType\":\"PlanDefinition\",\"id\":\"protocol-3\",\"status\":\"active\",\"title\":\"Asthma protocol\",\"topic\":[{\"text\":\"Asthma\"}],\"action\":[{\"title\":\"recommended drug\",\"code\":[{\"text\":\"Inhaled corticosteroid\"}]},{\"title\":\"recommended procedure\",\"code\":[{\"text\":\"Spirometry\"}]}]}},{\"resource\":{\"resourceType\":\"PlanDefinition\",\"id\":\"protocol-4\",\"status\":\"active\",\"title\":\"Osteoarthritis protocol\",\"topic\":[{\"text\":\"Osteoarthritis\"}],\"action\":[{\"title\":\"recommended drug\",\"code\":[{\"text\":\"NSAIDs\"}]},{\"title\":\"recommended procedure\",\"code\":[{\"text\":\"Joint imaging\"}]}]}},{\"resource\":{\"resourceType\":\"PlanDefinition\",\"id\":\"protocol-5\",\"status\":\"active\",\"title\":\"Anxiety protocol\",\"topic\":[{\"text\":\"Anxiety\"}],\"action\":[{\"title\":\"recommended drug\",\"code\":[{\"text\":\"SSRI\"}]},{\"title\":\"recommended procedure\",\"code\":[{\"text\":\"Counseling\"}]}]}},{\"resource\":{\"resourceType\":\"PlanDefinition\",\"id\":\"protocol-6\",\"status\":\"active\",\"title\":\"Pneumonia protocol\",\"topic\":[{\"text\":\"Pneumonia\"}],\"action\":[{\"title\":\"recommended drug\",\"code\":[{\"text\":\"Amoxicillin\"}]},{\"title\":\"recommended procedure\",\"code\":[{\"text\":\"Chest X-ray\"}]}]}},{\"resource\":{\"resourceType\":\"PlanDefinition\",",
+   "table": "Table 1: protocols\ndiagnosis,recommended_drug,recommended_procedure\nHypertension,Lisinopril,BP monitoring\nType 2 Diabetes,Metformin,HbA1c test\nAsthma,Inhaled corticosteroid,Spirometry\nOsteoarthritis,NSAIDs,Joint imaging\nAnxiety,SSRI,Counseling\nPneumonia,Amoxicillin,Chest X-ray\nAnemia,Iron supplement,Iron studies\nCOPD,LABA/ICS combination,Spirometry\n\nTable 2: one row per patient and diagnosis (patients without a diagnosis have one row with it empty)\npatient_id,age,sex,doctor,doctor_specialty,diagnosis,medications,procedures,map,lactate,creatinine,sofa_score,vasopressors_active,antibiotics_active\nP79,56,M,Dr. Wright,Infectious Disease,Anemia,Ibuprofen; NSAIDs; Short-acting beta-agonist,BP monitoring; Blood glucose test; CBC draw; HbA1c test; Iron studies; Urinalysis,54,2.3,0.9,6,false,true\nP79,56,M,Dr. Wright,Infectious Disease,Asthma,Ibuprofen; NSAIDs; Short-acting beta-agonist,BP monitoring; Blood glucose test; CBC draw; HbA1c test; Iron studies; Urinalysis,54,2.3,0.9,6,false,true\nP79,56,M,Dr. Wright,Infectious Disease,Type 2 Diabetes,Ibuprofen; NSAIDs; Short-acting beta-agonist,BP monitoring; Blood glucose test; CBC draw; HbA1c test; Iron studies; Urinalysis,54,2.3,0.9,6,false,true",
+   "flat": "[P79] age=56\n[P79] procedure=Urinalysis\nprotocol: diagnosis=COPD | recommended_drug=LABA/ICS combination | recommended_procedure=Spirometry\ndoctor: Dr. Wright | specialty=Infectious Disease\nprotocol: diagnosis=Anemia | recommended_drug=Iron supplement | recommended_procedure=Iron studies\n[P79] doctor=Dr. Wright\n[P79] medication=NSAIDs\n[P79] procedure=Blood glucose test\nprotocol: diagnosis=Type 2 Diabetes | recommended_drug=Metformin | recommended_procedure=HbA1c test\n[P79] sofa_score=6\n[P79] diagnosis=Asthma\n[P79] diagnosis=Anemia\n[P79] medication=Short-acting beta-agonist\n[P79] vasopressors_active=false\n[P79] procedure=BP monitoring\n[P79] procedure=HbA1c test\n[P79] procedure=Iron studies\nprotocol: diagnosis=Hypertension | recommended_drug=Lisinopril | recommended_procedure=BP monitoring\n[P79] map=54\nprotocol: diagnosis=Pneumonia | recommended_drug=Amoxicillin | recommended_procedure=Chest X-ray\n[P79] medication=Ibuprofen\n[P79] diagnosis=Type 2 Diabetes\nprotocol: diagnosis=Osteoarthritis | recommended_drug=NSAIDs | recommended_procedure=Joint imaging\n[P79] lactate=2.3\n[P79] procedure=CBC draw\nprotocol: diagnosis=Asthma | recommended_drug=Inhaled corticosteroid | recommended_procedure=Spirometry\n[P79] sex=M\n[P79] creatinine=0.9\n[P79] antibiotics_active=true\nprotocol: diagnosis=Anxiety | recommended_drug=SSRI | recommended_procedure=Counseling"
+  }
+ },
+ "items": [
+  {
+   "id": "lookup-1",
+   "qtype": "lookup",
+   "answer_kind": "drug",
+   "question": "Which medications is patient P36 receiving?",
+   "patients": [
+    "P34",
+    "P75",
+    "P104",
+    "P95",
+    "P50",
+    "P86",
+    "P101",
+    "P62",
+    "P36",
+    "P87",
+    "P120",
+    "P93",
+    "P115",
+    "P92",
+    "P98"
+   ],
+   "gold": [
+    "Omeprazole"
+   ],
+   "answers": {
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Omeprazole"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Omeprazole"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Omeprazole"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Omeprazole"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Omeprazole"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Omeprazole"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Omeprazole"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Omeprazole"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Omeprazole"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Omeprazole"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "lookup-2",
+   "qtype": "lookup",
+   "answer_kind": "drug",
+   "question": "Which medications is patient P107 receiving?",
+   "patients": [
+    "P102",
+    "P71",
+    "P61",
+    "P64",
+    "P86",
+    "P65",
+    "P66",
+    "P107",
+    "P30",
+    "P47",
+    "P69",
+    "P114",
+    "P53",
+    "P32",
+    "P117"
+   ],
+   "gold": [
+    "Metformin"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Metformin"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Metformin"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Metformin"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Amlodipine",
+      "Metformin",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Metformin"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Metformin"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Metformin"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Metformin"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Metformin"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Metformin"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "lookup-3",
+   "qtype": "lookup",
+   "answer_kind": "drug",
+   "question": "Which medications is patient P32 receiving?",
+   "patients": [
+    "P72",
+    "P73",
+    "P55",
+    "P36",
+    "P85",
+    "P84",
+    "P76",
+    "P96",
+    "P92",
+    "P75",
+    "P32",
+    "P89",
+    "P118",
+    "P86",
+    "P98"
+   ],
+   "gold": [
+    "SSRI"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "SSRI"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "lookup-4",
+   "qtype": "lookup",
+   "answer_kind": "drug",
+   "question": "Which medications is patient P81 receiving?",
+   "patients": [
+    "P82",
+    "P93",
+    "P50",
+    "P81",
+    "P102",
+    "P83",
+    "P39",
+    "P91",
+    "P111",
+    "P79",
+    "P53",
+    "P72",
+    "P108",
+    "P36",
+    "P113"
+   ],
+   "gold": [
+    "Azithromycin",
+    "LABA/ICS combination",
+    "Omeprazole",
+    "Short-acting beta-agonist"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Azithromycin",
+      "LABA/ICS combination",
+      "Omeprazole",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Azithromycin",
+      "LABA/ICS combination",
+      "Omeprazole",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Azithromycin",
+      "LABA/ICS combination",
+      "Omeprazole",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Azithromycin",
+      "LABA/ICS combination",
+      "Omeprazole",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Azithromycin",
+      "LABA/ICS combination",
+      "Omeprazole",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Azithromycin",
+      "LABA/ICS combination",
+      "Omeprazole",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Azithromycin",
+      "LABA/ICS combination",
+      "Omeprazole",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Azithromycin",
+      "LABA/ICS combination",
+      "Omeprazole",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Azithromycin",
+      "LABA/ICS combination",
+      "Omeprazole",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Azithromycin",
+      "LABA/ICS combination",
+      "Omeprazole",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "lookup-5",
+   "qtype": "lookup",
+   "answer_kind": "drug",
+   "question": "Which medications is patient P104 receiving?",
+   "patients": [
+    "P79",
+    "P120",
+    "P76",
+    "P110",
+    "P46",
+    "P80",
+    "P87",
+    "P84",
+    "P92",
+    "P97",
+    "P54",
+    "P67",
+    "P83",
+    "P104",
+    "P86"
+   ],
+   "gold": [
+    "Amlodipine"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Amlodipine"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Amlodipine"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Amlodipine"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Amlodipine"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Amlodipine"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Amlodipine"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Amlodipine"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Amlodipine"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Amlodipine"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Amlodipine"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "lookup-6",
+   "qtype": "lookup",
+   "answer_kind": "drug",
+   "question": "Which medications is patient P84 receiving?",
+   "patients": [
+    "P78",
+    "P100",
+    "P21",
+    "P96",
+    "P33",
+    "P39",
+    "P73",
+    "P117",
+    "P22",
+    "P84",
+    "P32",
+    "P68",
+    "P31",
+    "P45",
+    "P91"
+   ],
+   "gold": [
+    "Short-acting beta-agonist"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "NSAIDs",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Short-acting beta-agonist"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "lookup-7",
+   "qtype": "lookup",
+   "answer_kind": "drug",
+   "question": "Which medications is patient P95 receiving?",
+   "patients": [
+    "P98",
+    "P95",
+    "P90",
+    "P114",
+    "P49",
+    "P58",
+    "P83",
+    "P85",
+    "P110",
+    "P81",
+    "P37",
+    "P120",
+    "P97",
+    "P38",
+    "P94"
+   ],
+   "gold": [
+    "Lisinopril"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Lisinopril"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Lisinopril"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Lisinopril"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Lisinopril"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Lisinopril"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Lisinopril"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Lisinopril"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Lisinopril"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Lisinopril"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Lisinopril"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "lookup-8",
+   "qtype": "lookup",
+   "answer_kind": "drug",
+   "question": "Which medications is patient P34 receiving?",
+   "patients": [
+    "P34",
+    "P79",
+    "P63",
+    "P27",
+    "P60",
+    "P67",
+    "P66",
+    "P24",
+    "P30",
+    "P82",
+    "P87",
+    "P109",
+    "P120",
+    "P71",
+    "P104"
+   ],
+   "gold": [
+    "Ferrous sulfate",
+    "Iron supplement",
+    "SSRI"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Ferrous sulfate",
+      "Iron supplement",
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Ferrous sulfate",
+      "Iron supplement",
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Ferrous sulfate",
+      "Iron supplement"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Ferrous sulfate",
+      "Iron supplement",
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Ferrous sulfate",
+      "Iron supplement",
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Ferrous sulfate",
+      "Iron supplement",
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Ferrous sulfate",
+      "Iron supplement",
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Ferrous sulfate",
+      "Iron supplement",
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Ferrous sulfate",
+      "Iron supplement",
+      "SSRI"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Ferrous sulfate",
+      "Iron supplement",
+      "SSRI"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "protocol_gap-1",
+   "qtype": "protocol_gap",
+   "answer_kind": "diagnosis",
+   "question": "For patient P79: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
+   "patients": [
+    "P43",
+    "P46",
+    "P25",
+    "P92",
+    "P98",
+    "P112",
+    "P29",
+    "P50",
+    "P79",
+    "P27",
+    "P108",
+    "P104",
+    "P26",
+    "P91",
+    "P72"
+   ],
+   "gold": [
+    "Anemia",
+    "Asthma",
+    "Type 2 Diabetes"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Asthma",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Asthma",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    }
+   }
+  },
+  {
+   "id": "protocol_gap-2",
+   "qtype": "protocol_gap",
+   "answer_kind": "diagnosis",
+   "question": "For patient P70: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
+   "patients": [
+    "P90",
+    "P85",
+    "P81",
+    "P65",
+    "P54",
+    "P70",
+    "P71",
+    "P75",
+    "P55",
+    "P43",
+    "P57",
+    "P44",
+    "P31",
+    "P76",
+    "P60"
+   ],
+   "gold": [
+    "Anemia",
+    "Asthma",
+    "Hypertension",
+    "Type 2 Diabetes"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Asthma",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Anemia",
+      "Asthma",
+      "COPD",
+      "Hypertension",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Anemia",
+      "COPD"
+     ],
+     "f1": 0.333
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "COPD"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Anemia",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.4
+    }
+   }
+  },
+  {
+   "id": "protocol_gap-3",
+   "qtype": "protocol_gap",
+   "answer_kind": "diagnosis",
+   "question": "For patient P79: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
+   "patients": [
+    "P107",
+    "P93",
+    "P79",
+    "P48",
+    "P44",
+    "P63",
+    "P24",
+    "P95",
+    "P73",
+    "P90",
+    "P66",
+    "P91",
+    "P109",
+    "P41",
+    "P104"
+   ],
+   "gold": [
+    "Anemia",
+    "Asthma",
+    "Type 2 Diabetes"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Anemia",
+      "Asthma"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Anemia",
+      "Asthma"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Anemia",
+      "Asthma"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
+    }
+   }
+  },
+  {
+   "id": "protocol_gap-4",
+   "qtype": "protocol_gap",
+   "answer_kind": "diagnosis",
+   "question": "For patient P33: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
+   "patients": [
+    "P67",
+    "P104",
+    "P86",
+    "P57",
+    "P35",
+    "P119",
+    "P33",
+    "P114",
+    "P102",
+    "P43",
+    "P28",
+    "P109",
+    "P77",
+    "P62",
+    "P45"
+   ],
+   "gold": [
+    "Anemia",
+    "Anxiety",
+    "Pneumonia"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Anxiety",
+      "Pneumonia"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Anemia",
+      "Pneumonia"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Anxiety",
+      "Pneumonia"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Anxiety",
+      "Pneumonia"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Anemia",
+      "Pneumonia"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Anxiety",
+      "Pneumonia"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Anemia",
+      "Anxiety",
+      "Pneumonia"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Pneumonia"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Anxiety",
+      "Pneumonia"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "?P33",
+      "Anxiety"
+     ],
+     "f1": 0.4
+    }
+   }
+  },
+  {
+   "id": "protocol_gap-5",
+   "qtype": "protocol_gap",
+   "answer_kind": "diagnosis",
+   "question": "For patient P28: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
+   "patients": [
+    "P61",
+    "P34",
+    "P105",
+    "P52",
+    "P99",
+    "P62",
+    "P95",
+    "P93",
+    "P23",
+    "P102",
+    "P37",
+    "P109",
+    "P28",
+    "P66",
+    "P80"
+   ],
+   "gold": [
+    "Anemia",
+    "Hypertension",
+    "Osteoarthritis"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Osteoarthritis"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Osteoarthritis"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Hypertension",
+      "Osteoarthritis"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Anemia",
+      "Hypertension",
+      "Osteoarthritis"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Hypertension",
+      "Osteoarthritis"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Osteoarthritis"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Hypertension",
+      "Osteoarthritis"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Hypertension",
+      "Osteoarthritis"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Hypertension",
+      "Osteoarthritis"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Hypertension",
+      "Osteoarthritis"
+     ],
+     "f1": 0.8
+    }
+   }
+  },
+  {
+   "id": "protocol_gap-6",
+   "qtype": "protocol_gap",
+   "answer_kind": "diagnosis",
+   "question": "For patient P70: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
+   "patients": [
+    "P24",
+    "P36",
+    "P66",
+    "P58",
+    "P115",
+    "P63",
+    "P116",
+    "P28",
+    "P59",
+    "P57",
+    "P70",
+    "P110",
+    "P113",
+    "P77",
+    "P120"
+   ],
+   "gold": [
+    "Anemia",
+    "Asthma",
+    "Hypertension",
+    "Type 2 Diabetes"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Asthma",
+      "COPD"
+     ],
+     "f1": 0.333
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Asthma",
+      "COPD"
+     ],
+     "f1": 0.333
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Asthma",
+      "COPD"
+     ],
+     "f1": 0.333
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "COPD"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Asthma",
+      "COPD",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.571
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Hypertension",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Hypertension"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Hypertension"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Hypertension"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Hypertension",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    }
+   }
+  },
+  {
+   "id": "protocol_gap-7",
+   "qtype": "protocol_gap",
+   "answer_kind": "diagnosis",
+   "question": "For patient P25: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
+   "patients": [
+    "P76",
+    "P60",
+    "P38",
+    "P75",
+    "P98",
+    "P70",
+    "P104",
+    "P25",
+    "P24",
+    "P52",
+    "P88",
+    "P67",
+    "P96",
+    "P105",
+    "P71"
+   ],
+   "gold": [
+    "Hypertension",
+    "Type 2 Diabetes"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Hypertension"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Hypertension"
+     ],
+     "f1": 0.667
+    }
+   }
+  },
+  {
+   "id": "protocol_gap-8",
+   "qtype": "protocol_gap",
+   "answer_kind": "diagnosis",
+   "question": "For patient P50: which of their diagnoses have a protocol-recommended drug that is not among the patient's medications?",
+   "patients": [
+    "P32",
+    "P57",
+    "P55",
+    "P91",
+    "P23",
+    "P62",
+    "P102",
+    "P50",
+    "P25",
+    "P43",
+    "P75",
+    "P83",
+    "P38",
+    "P92",
+    "P97"
+   ],
+   "gold": [
+    "Anemia",
+    "Anxiety"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "Anxiety"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "Anemia",
+      "Anxiety"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Anemia",
+      "Anxiety"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "Anemia",
+      "Anxiety"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "Anemia",
+      "Anxiety"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Anemia"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Anxiety"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Anxiety"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Anemia"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "Anemia"
+     ],
+     "f1": 0.667
+    }
+   }
+  },
+  {
+   "id": "cohort_gap-1",
+   "qtype": "cohort_gap",
+   "answer_kind": "patient",
+   "question": "Which patients have Asthma but are not receiving the protocol-recommended drug for it?",
+   "patients": [
+    "P102",
+    "P66",
+    "P107",
+    "P92",
+    "P117",
+    "P64",
+    "P50",
+    "P72",
+    "P112",
+    "P67",
+    "P46",
+    "P68",
+    "P91",
+    "P56",
+    "P79"
+   ],
+   "gold": [
+    "P117",
+    "P79"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P117",
+      "P79"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P117",
+      "P79"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P117",
+      "P79"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P117"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P117",
+      "P79"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P117",
+      "P79"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P117",
+      "P79"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P117",
+      "P79"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P117",
+      "P79"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P117",
+      "P79"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "cohort_gap-2",
+   "qtype": "cohort_gap",
+   "answer_kind": "patient",
+   "question": "Which patients have Anemia but are not receiving the protocol-recommended drug for it?",
+   "patients": [
+    "P91",
+    "P23",
+    "P103",
+    "P25",
+    "P59",
+    "P38",
+    "P33",
+    "P68",
+    "P87",
+    "P116",
+    "P31",
+    "P54",
+    "P113",
+    "P43",
+    "P115"
+   ],
+   "gold": [
+    "P113",
+    "P115",
+    "P116",
+    "P33",
+    "P59",
+    "P87"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P115",
+      "P116",
+      "P33"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P115",
+      "P33"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P115",
+      "P116",
+      "P33"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P31",
+      "P33",
+      "P59"
+     ],
+     "f1": 0.444
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P115",
+      "P116",
+      "P33",
+      "P59",
+      "P87"
+     ],
+     "f1": 0.909
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P113",
+      "P115",
+      "P116",
+      "P33"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P115",
+      "P116",
+      "P33"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P113",
+      "P115",
+      "P116"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P116"
+     ],
+     "f1": 0.286
+    }
+   }
+  },
+  {
+   "id": "cohort_gap-3",
+   "qtype": "cohort_gap",
+   "answer_kind": "patient",
+   "question": "Which patients have Asthma but are not receiving the protocol-recommended drug for it?",
+   "patients": [
+    "P116",
+    "P59",
+    "P106",
+    "P97",
+    "P115",
+    "P91",
+    "P42",
+    "P46",
+    "P26",
+    "P31",
+    "P64",
+    "P61",
+    "P71",
+    "P55",
+    "P92"
+   ],
+   "gold": [
+    "P31"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P31"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P31"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P31"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P31"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P31"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P31"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P31"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P31"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P31"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P31"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "cohort_gap-4",
+   "qtype": "cohort_gap",
+   "answer_kind": "patient",
+   "question": "Which patients have Type 2 Diabetes but are not receiving the protocol-recommended drug for it?",
+   "patients": [
+    "P103",
+    "P87",
+    "P65",
+    "P66",
+    "P29",
+    "P79",
+    "P109",
+    "P92",
+    "P81",
+    "P84",
+    "P95",
+    "P36",
+    "P32",
+    "P52",
+    "P31"
+   ],
+   "gold": [
+    "P103",
+    "P109",
+    "P79"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P103",
+      "P109"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P29",
+      "P87"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P109",
+      "P79",
+      "P87",
+      "P92"
+     ],
+     "f1": 0.571
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P29",
+      "P32",
+      "P79",
+      "P87"
+     ],
+     "f1": 0.286
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P109",
+      "P31",
+      "P79",
+      "P87"
+     ],
+     "f1": 0.571
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P103",
+      "P109"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P103"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P103",
+      "P109",
+      "P79",
+      "P87"
+     ],
+     "f1": 0.857
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P103"
+     ],
+     "f1": 0.5
+    }
+   }
+  },
+  {
+   "id": "cohort_gap-5",
+   "qtype": "cohort_gap",
+   "answer_kind": "patient",
+   "question": "Which patients have Pneumonia but are not receiving the protocol-recommended drug for it?",
+   "patients": [
+    "P117",
+    "P119",
+    "P72",
+    "P74",
+    "P81",
+    "P78",
+    "P40",
+    "P43",
+    "P110",
+    "P49",
+    "P65",
+    "P46",
+    "P48",
+    "P69",
+    "P97"
+   ],
+   "gold": [
+    "P78",
+    "P81"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P78",
+      "P81"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P78",
+      "P81"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P78",
+      "P81"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P78",
+      "P81"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P78",
+      "P81"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P78"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P78"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P78",
+      "P81"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "cohort_gap-6",
+   "qtype": "cohort_gap",
+   "answer_kind": "patient",
+   "question": "Which patients have Pneumonia but are not receiving the protocol-recommended drug for it?",
+   "patients": [
+    "P36",
+    "P113",
+    "P23",
+    "P50",
+    "P92",
+    "P93",
+    "P103",
+    "P120",
+    "P80",
+    "P95",
+    "P64",
+    "P39",
+    "P56",
+    "P59",
+    "P73"
+   ],
+   "gold": [
+    "P80",
+    "P92"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P80"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P80",
+      "P92"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P80",
+      "P92"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P80",
+      "P92"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P92"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P80",
+      "P92"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P80",
+      "P92"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P80",
+      "P92"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P80",
+      "P92"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "cohort_gap-7",
+   "qtype": "cohort_gap",
+   "answer_kind": "patient",
+   "question": "Which patients have Anxiety but are not receiving the protocol-recommended drug for it?",
+   "patients": [
+    "P104",
+    "P100",
+    "P75",
+    "P111",
+    "P23",
+    "P83",
+    "P96",
+    "P22",
+    "P64",
+    "P38",
+    "P26",
+    "P93",
+    "P82",
+    "P54",
+    "P65"
+   ],
+   "gold": [
+    "P23",
+    "P82"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P23",
+      "P82"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P23",
+      "P83"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P23",
+      "P83"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P23",
+      "P82"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P23",
+      "P82",
+      "P83"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P23",
+      "P82"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P23"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P23"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P23",
+      "P82",
+      "P83"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P23",
+      "P82"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "cohort_gap-8",
+   "qtype": "cohort_gap",
+   "answer_kind": "patient",
+   "question": "Which patients have Osteoarthritis but are not receiving the protocol-recommended drug for it?",
+   "patients": [
+    "P61",
+    "P34",
+    "P41",
+    "P22",
+    "P50",
+    "P43",
+    "P31",
+    "P120",
+    "P99",
+    "P112",
+    "P81",
+    "P108",
+    "P64",
+    "P48",
+    "P90"
+   ],
+   "gold": [
+    "P34"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P34"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P34",
+      "P81"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P34"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P34"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P34",
+      "P81"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P34"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P34"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P34"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P34"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P34"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "cohort_state-1",
+   "qtype": "cohort_state",
+   "answer_kind": "patient",
+   "question": "Which patients have Anxiety, are receiving Omeprazole, and have a MAP below 65 mmHg?",
+   "patients": [
+    "P104",
+    "P25",
+    "P62",
+    "P91",
+    "P83",
+    "P106",
+    "P64",
+    "P82",
+    "P67",
+    "P99",
+    "P65",
+    "P53",
+    "P38",
+    "P23",
+    "P61"
+   ],
+   "gold": [
+    "P91"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P83",
+      "P91"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|table": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P23",
+      "P83",
+      "P91"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P91"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P91"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P91"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P91"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "cohort_state-2",
+   "qtype": "cohort_state",
+   "answer_kind": "patient",
+   "question": "Which patients have Hypertension, are receiving Short-acting beta-agonist, and have a MAP below 65 mmHg?",
+   "patients": [
+    "P97",
+    "P92",
+    "P105",
+    "P86",
+    "P113",
+    "P83",
+    "P67",
+    "P99",
+    "P62",
+    "P64",
+    "P61",
+    "P87",
+    "P32",
+    "P44",
+    "P30"
+   ],
+   "gold": [
+    "P113",
+    "P83"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P113",
+      "P87"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P113"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|table": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P30",
+      "P87"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P83"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P113",
+      "P83"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P113"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P113"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P83"
+     ],
+     "f1": 0.667
+    }
+   }
+  },
+  {
+   "id": "cohort_state-3",
+   "qtype": "cohort_state",
+   "answer_kind": "patient",
+   "question": "Which patients have Anemia, are receiving Iron supplement, and have a MAP below 65 mmHg?",
+   "patients": [
+    "P91",
+    "P38",
+    "P55",
+    "P90",
+    "P62",
+    "P93",
+    "P108",
+    "P75",
+    "P100",
+    "P71",
+    "P114",
+    "P67",
+    "P105",
+    "P113",
+    "P84"
+   ],
+   "gold": [
+    "P75"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P75"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P75"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P75"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P105",
+      "P75"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P108",
+      "P75"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P75"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P75"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P75"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P75"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P75"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "cohort_state-4",
+   "qtype": "cohort_state",
+   "answer_kind": "patient",
+   "question": "Which patients have Type 2 Diabetes, are receiving Ibuprofen, and have a MAP below 65 mmHg?",
+   "patients": [
+    "P101",
+    "P91",
+    "P24",
+    "P55",
+    "P104",
+    "P42",
+    "P74",
+    "P118",
+    "P109",
+    "P80",
+    "P84",
+    "P27",
+    "P40",
+    "P44",
+    "P110"
+   ],
+   "gold": [
+    "P55"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P55"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P55"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P55"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P55"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "cohort_state-5",
+   "qtype": "cohort_state",
+   "answer_kind": "patient",
+   "question": "Which patients have Hypertension, are receiving Lisinopril, and have a MAP below 65 mmHg?",
+   "patients": [
+    "P33",
+    "P42",
+    "P52",
+    "P47",
+    "P64",
+    "P50",
+    "P43",
+    "P106",
+    "P46",
+    "P76",
+    "P118",
+    "P86",
+    "P24",
+    "P32",
+    "P77"
+   ],
+   "gold": [
+    "P52"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P32",
+      "P42"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P33",
+      "P52"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P33",
+      "P42",
+      "P52",
+      "P64",
+      "P77"
+     ],
+     "f1": 0.333
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P106",
+      "P86"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P33",
+      "P52",
+      "P86"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P33"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P33"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P42",
+      "P64",
+      "P77"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P33",
+      "P52"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P52",
+      "P77"
+     ],
+     "f1": 0.667
+    }
+   }
+  },
+  {
+   "id": "cohort_state-6",
+   "qtype": "cohort_state",
+   "answer_kind": "patient",
+   "question": "Which patients have Pneumonia, are receiving Azithromycin, and have a MAP below 65 mmHg?",
+   "patients": [
+    "P66",
+    "P48",
+    "P47",
+    "P41",
+    "P110",
+    "P118",
+    "P108",
+    "P35",
+    "P116",
+    "P113",
+    "P92",
+    "P43",
+    "P46",
+    "P31",
+    "P101"
+   ],
+   "gold": [
+    "P116"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P116"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P116",
+      "P92"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P41"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P116",
+      "P92"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P116",
+      "P92"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P116",
+      "P92"
+     ],
+     "f1": 0.667
+    }
+   }
+  },
+  {
+   "id": "cohort_state-7",
+   "qtype": "cohort_state",
+   "answer_kind": "patient",
+   "question": "Which patients have Type 2 Diabetes, are receiving Metformin, and have a MAP below 65 mmHg?",
+   "patients": [
+    "P38",
+    "P93",
+    "P69",
+    "P87",
+    "P97",
+    "P103",
+    "P83",
+    "P27",
+    "P49",
+    "P66",
+    "P111",
+    "P34",
+    "P39",
+    "P79",
+    "P99"
+   ],
+   "gold": [
+    "P39",
+    "P87"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P39"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P39"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P39"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P39",
+      "P93"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P87"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P87"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P87"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P39",
+      "P87"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P87"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P87"
+     ],
+     "f1": 0.667
+    }
+   }
+  },
+  {
+   "id": "cohort_state-8",
+   "qtype": "cohort_state",
+   "answer_kind": "patient",
+   "question": "Which patients have Hypertension, are receiving Short-acting beta-agonist, and have a MAP below 65 mmHg?",
+   "patients": [
+    "P104",
+    "P89",
+    "P91",
+    "P95",
+    "P100",
+    "P71",
+    "P79",
+    "P83",
+    "P80",
+    "P35",
+    "P27",
+    "P25",
+    "P23",
+    "P94",
+    "P30"
+   ],
+   "gold": [
+    "P100",
+    "P25",
+    "P71",
+    "P80",
+    "P83"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P71"
+     ],
+     "f1": 0.333
+    },
+    "gpt-4o-mini|table": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P100",
+      "P71",
+      "P80",
+      "P83"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P100",
+      "P71",
+      "P80",
+      "P83"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P100",
+      "P71",
+      "P80"
+     ],
+     "f1": 0.75
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P35"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P100",
+      "P71",
+      "P80"
+     ],
+     "f1": 0.75
+    }
+   }
+  },
+  {
+   "id": "similar-1",
+   "qtype": "similar",
+   "answer_kind": "patient",
+   "question": "Which other patients share at least two diagnoses with patient P114?",
+   "patients": [
+    "P81",
+    "P99",
+    "P58",
+    "P61",
+    "P59",
+    "P114",
+    "P42",
+    "P53",
+    "P100",
+    "P91",
+    "P73",
+    "P116",
+    "P34",
+    "P24",
+    "P78"
+   ],
+   "gold": [
+    "P100",
+    "P42",
+    "P53",
+    "P59",
+    "P61",
+    "P78"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P100",
+      "P42",
+      "P59",
+      "P61"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P100",
+      "P24",
+      "P34",
+      "P42",
+      "P59",
+      "P61",
+      "P73",
+      "P78",
+      "P91"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P100",
+      "P24",
+      "P34",
+      "P42",
+      "P59",
+      "P61",
+      "P78",
+      "P91"
+     ],
+     "f1": 0.714
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P100",
+      "P34",
+      "P42",
+      "P53",
+      "P59",
+      "P61",
+      "P78"
+     ],
+     "f1": 0.923
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P100",
+      "P24",
+      "P34",
+      "P42",
+      "P59",
+      "P61"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P100",
+      "P42",
+      "P53",
+      "P59",
+      "P61",
+      "P78"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P100",
+      "P42",
+      "P53",
+      "P59",
+      "P78"
+     ],
+     "f1": 0.909
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P100",
+      "P42",
+      "P59",
+      "P61"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P100",
+      "P42",
+      "P53",
+      "P59"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P53",
+      "P59",
+      "P61",
+      "P78"
+     ],
+     "f1": 0.8
+    }
+   }
+  },
+  {
+   "id": "similar-2",
+   "qtype": "similar",
+   "answer_kind": "patient",
+   "question": "Which other patients share at least two diagnoses with patient P103?",
+   "patients": [
+    "P78",
+    "P90",
+    "P91",
+    "P89",
+    "P43",
+    "P54",
+    "P59",
+    "P71",
+    "P52",
+    "P47",
+    "P110",
+    "P65",
+    "P103",
+    "P99",
+    "P69"
+   ],
+   "gold": [
+    "P110",
+    "P59",
+    "P78",
+    "P89"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P110",
+      "P89"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P110",
+      "P59",
+      "P71",
+      "P89"
+     ],
+     "f1": 0.75
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P110",
+      "P59",
+      "P71",
+      "P89"
+     ],
+     "f1": 0.75
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P110",
+      "P59",
+      "P71",
+      "P78",
+      "P89",
+      "P91"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P110",
+      "P59",
+      "P71",
+      "P89"
+     ],
+     "f1": 0.75
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P110",
+      "P59",
+      "P78",
+      "P89"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P110",
+      "P59",
+      "P78",
+      "P89"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P59"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P59",
+      "P89"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P71",
+      "P89"
+     ],
+     "f1": 0.333
+    }
+   }
+  },
+  {
+   "id": "similar-3",
+   "qtype": "similar",
+   "answer_kind": "patient",
+   "question": "Which other patients share at least two diagnoses with patient P102?",
+   "patients": [
+    "P25",
+    "P73",
+    "P102",
+    "P84",
+    "P28",
+    "P109",
+    "P116",
+    "P60",
+    "P49",
+    "P86",
+    "P99",
+    "P59",
+    "P97",
+    "P64",
+    "P92"
+   ],
+   "gold": [
+    "P109",
+    "P25",
+    "P49",
+    "P59",
+    "P60",
+    "P97"
+   ],
+   "answers": {
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P109",
+      "P25",
+      "P28",
+      "P59"
+     ],
+     "f1": 0.6
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P25",
+      "P49",
+      "P59",
+      "P60"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P25",
+      "P28",
+      "P49",
+      "P59"
+     ],
+     "f1": 0.6
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P109",
+      "P25",
+      "P49",
+      "P59",
+      "P60",
+      "P73"
+     ],
+     "f1": 0.833
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P109",
+      "P25",
+      "P28",
+      "P49",
+      "P59",
+      "P60"
+     ],
+     "f1": 0.833
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P25",
+      "P59",
+      "P60"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P25",
+      "P59",
+      "P60"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P25",
+      "P59"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P25",
+      "P59",
+      "P60"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P49",
+      "P59"
+     ],
+     "f1": 0.5
+    }
+   }
+  },
+  {
+   "id": "similar-4",
+   "qtype": "similar",
+   "answer_kind": "patient",
+   "question": "Which other patients share at least two diagnoses with patient P64?",
+   "patients": [
+    "P81",
+    "P76",
+    "P32",
+    "P44",
+    "P66",
+    "P36",
+    "P118",
+    "P78",
+    "P92",
+    "P37",
+    "P51",
+    "P40",
+    "P33",
+    "P64",
+    "P98"
+   ],
+   "gold": [
+    "P32",
+    "P33",
+    "P66",
+    "P78"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P32",
+      "P33",
+      "P66",
+      "P78",
+      "P81"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P32",
+      "P33",
+      "P66",
+      "P78"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P32",
+      "P33",
+      "P66",
+      "P78"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P32",
+      "P36",
+      "P51",
+      "P78",
+      "P92"
+     ],
+     "f1": 0.444
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P32",
+      "P33",
+      "P36",
+      "P51",
+      "P64",
+      "P78"
+     ],
+     "f1": 0.6
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P33",
+      "P78"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P32",
+      "P33",
+      "P66",
+      "P78"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P33",
+      "P78"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P33",
+      "P78"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P32",
+      "P33",
+      "P51",
+      "P66",
+      "P78"
+     ],
+     "f1": 0.889
+    }
+   }
+  },
+  {
+   "id": "similar-5",
+   "qtype": "similar",
+   "answer_kind": "patient",
+   "question": "Which other patients share at least two diagnoses with patient P94?",
+   "patients": [
+    "P44",
+    "P100",
+    "P99",
+    "P120",
+    "P101",
+    "P75",
+    "P54",
+    "P116",
+    "P96",
+    "P88",
+    "P74",
+    "P50",
+    "P60",
+    "P94",
+    "P61"
+   ],
+   "gold": [
+    "P100",
+    "P120",
+    "P60",
+    "P61"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P100",
+      "P120",
+      "P61"
+     ],
+     "f1": 0.857
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P100",
+      "P120",
+      "P61",
+      "P74"
+     ],
+     "f1": 0.75
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P100",
+      "P120",
+      "P61"
+     ],
+     "f1": 0.857
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P100",
+      "P120",
+      "P61"
+     ],
+     "f1": 0.857
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P100",
+      "P120",
+      "P88"
+     ],
+     "f1": 0.571
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P100",
+      "P120",
+      "P60",
+      "P61"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P100",
+      "P120",
+      "P60",
+      "P61"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P100",
+      "P120",
+      "P60",
+      "P61"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P100",
+      "P101",
+      "P120",
+      "P60",
+      "P61",
+      "P74"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P100",
+      "P120"
+     ],
+     "f1": 0.667
+    }
+   }
+  },
+  {
+   "id": "similar-6",
+   "qtype": "similar",
+   "answer_kind": "patient",
+   "question": "Which other patients share at least two diagnoses with patient P41?",
+   "patients": [
+    "P21",
+    "P65",
+    "P111",
+    "P88",
+    "P41",
+    "P61",
+    "P55",
+    "P53",
+    "P47",
+    "P99",
+    "P35",
+    "P62",
+    "P67",
+    "P98",
+    "P115"
+   ],
+   "gold": [
+    "P111",
+    "P115",
+    "P35",
+    "P47",
+    "P53",
+    "P67"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P111",
+      "P115",
+      "P53",
+      "P67"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P111",
+      "P115",
+      "P53",
+      "P67"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P111",
+      "P53",
+      "P55"
+     ],
+     "f1": 0.444
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P111",
+      "P35",
+      "P53",
+      "P65",
+      "P67",
+      "P88"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P111",
+      "P35",
+      "P47",
+      "P53"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P111",
+      "P35",
+      "P47",
+      "P53",
+      "P67"
+     ],
+     "f1": 0.909
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P111",
+      "P115",
+      "P35",
+      "P53"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P35",
+      "P53",
+      "P67"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P111",
+      "P115",
+      "P53",
+      "P67"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P111",
+      "P53"
+     ],
+     "f1": 0.5
+    }
+   }
+  },
+  {
+   "id": "similar-7",
+   "qtype": "similar",
+   "answer_kind": "patient",
+   "question": "Which other patients share at least two diagnoses with patient P111?",
+   "patients": [
+    "P50",
+    "P21",
+    "P28",
+    "P30",
+    "P47",
+    "P90",
+    "P79",
+    "P48",
+    "P111",
+    "P100",
+    "P67",
+    "P43",
+    "P27",
+    "P112",
+    "P53"
+   ],
+   "gold": [
+    "P100",
+    "P28",
+    "P48",
+    "P53",
+    "P67",
+    "P79"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P100",
+      "P28",
+      "P53"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P100",
+      "P28",
+      "P53"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P53"
+     ],
+     "f1": 0.286
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P100",
+      "P28",
+      "P47",
+      "P53",
+      "P79"
+     ],
+     "f1": 0.727
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P100",
+      "P28",
+      "P53"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P100",
+      "P53",
+      "P67"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P100",
+      "P53",
+      "P67"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P53"
+     ],
+     "f1": 0.286
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P100",
+      "P53",
+      "P79"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P100",
+      "P112",
+      "P30",
+      "P53",
+      "P67",
+      "P79"
+     ],
+     "f1": 0.667
+    }
+   }
+  },
+  {
+   "id": "similar-8",
+   "qtype": "similar",
+   "answer_kind": "patient",
+   "question": "Which other patients share at least two diagnoses with patient P34?",
+   "patients": [
+    "P120",
+    "P93",
+    "P114",
+    "P58",
+    "P118",
+    "P30",
+    "P97",
+    "P25",
+    "P34",
+    "P116",
+    "P39",
+    "P24",
+    "P78",
+    "P71",
+    "P74"
+   ],
+   "gold": [
+    "P120",
+    "P24",
+    "P71",
+    "P74",
+    "P78"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P120",
+      "P24",
+      "P71",
+      "P74",
+      "P78"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P114",
+      "P120",
+      "P71",
+      "P74"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P120",
+      "P25",
+      "P39",
+      "P71",
+      "P74"
+     ],
+     "f1": 0.6
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P24",
+      "P25",
+      "P39",
+      "P71",
+      "P78"
+     ],
+     "f1": 0.6
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P116",
+      "P24",
+      "P78"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P71",
+      "P78"
+     ],
+     "f1": 0.571
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P74",
+      "P78"
+     ],
+     "f1": 0.571
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P71",
+      "P78"
+     ],
+     "f1": 0.571
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P71",
+      "P93"
+     ],
+     "f1": 0.286
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P71",
+      "P78"
+     ],
+     "f1": 0.571
+    }
+   }
+  },
+  {
+   "id": "links-1",
+   "qtype": "links",
+   "answer_kind": "item",
+   "question": "List everything patients P112 and P27 have in common: shared diagnoses, medications, procedures and doctor.",
+   "patients": [
+    "P74",
+    "P38",
+    "P34",
+    "P112",
+    "P83",
+    "P27",
+    "P21",
+    "P77",
+    "P30",
+    "P40",
+    "P103",
+    "P78",
+    "P58",
+    "P95",
+    "P80"
+   ],
+   "gold": [
+    "BP monitoring",
+    "Blood glucose test",
+    "CBC draw",
+    "Dr. Wright"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "BP monitoring",
+      "Dr. Wright"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright"
+     ],
+     "f1": 0.857
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "?P112",
+      "?P27",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 0.727
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "?Antibiotics active",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "?P112",
+      "?P27",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Pneumonia"
+     ],
+     "f1": 0.6
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "?Infectious Disease",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Urinalysis"
+     ],
+     "f1": 0.6
+    }
+   }
+  },
+  {
+   "id": "links-2",
+   "qtype": "links",
+   "answer_kind": "item",
+   "question": "List everything patients P80 and P70 have in common: shared diagnoses, medications, procedures and doctor.",
+   "patients": [
+    "P96",
+    "P22",
+    "P80",
+    "P56",
+    "P30",
+    "P64",
+    "P108",
+    "P67",
+    "P93",
+    "P49",
+    "P53",
+    "P45",
+    "P32",
+    "P72",
+    "P70"
+   ],
+   "gold": [
+    "BP monitoring",
+    "Blood glucose test",
+    "CBC draw",
+    "COPD",
+    "Dr. Wright",
+    "Hypertension",
+    "LABA/ICS combination",
+    "Short-acting beta-agonist",
+    "Type 2 Diabetes",
+    "Urinalysis"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "LABA/ICS combination",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Dr. Wright",
+      "Hypertension",
+      "LABA/ICS combination",
+      "Short-acting beta-agonist",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.947
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Dr. Wright",
+      "Hypertension",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 0.75
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "?P70",
+      "?P80",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "LABA/ICS combination",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Dr. Wright",
+      "Hypertension",
+      "LABA/ICS combination"
+     ],
+     "f1": 0.824
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Dr. Wright",
+      "Hypertension",
+      "LABA/ICS combination",
+      "Pneumonia",
+      "Short-acting beta-agonist",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.952
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Dr. Wright",
+      "Hypertension",
+      "LABA/ICS combination",
+      "Short-acting beta-agonist",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Dr. Wright",
+      "Hypertension",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "?Practitioner/practitioner-2",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Hypertension",
+      "LABA/ICS combination",
+      "Pneumonia",
+      "Short-acting beta-agonist",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.857
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Azithromycin",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Dr. Wright",
+      "Hypertension",
+      "LABA/ICS combination",
+      "Pneumonia",
+      "Short-acting beta-agonist",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.909
+    }
+   }
+  },
+  {
+   "id": "links-3",
+   "qtype": "links",
+   "answer_kind": "item",
+   "question": "List everything patients P45 and P91 have in common: shared diagnoses, medications, procedures and doctor.",
+   "patients": [
+    "P105",
+    "P43",
+    "P120",
+    "P110",
+    "P29",
+    "P91",
+    "P98",
+    "P71",
+    "P46",
+    "P45",
+    "P82",
+    "P36",
+    "P104",
+    "P54",
+    "P68"
+   ],
+   "gold": [
+    "BP monitoring",
+    "Blood glucose test",
+    "CBC draw",
+    "Urinalysis"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Urinalysis"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "Lisinopril",
+      "Urinalysis"
+     ],
+     "f1": 0.727
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "?Internal Medicine",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "HbA1c test",
+      "Hypertension",
+      "Lisinopril",
+      "NSAIDs",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.533
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "CBC draw",
+      "Dr. Wright",
+      "Lisinopril",
+      "Omeprazole",
+      "Urinalysis"
+     ],
+     "f1": 0.444
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "Urinalysis"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "Urinalysis"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Omeprazole",
+      "Urinalysis"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "Lisinopril",
+      "Omeprazole",
+      "Urinalysis"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Lisinopril",
+      "Omeprazole",
+      "Urinalysis"
+     ],
+     "f1": 0.667
+    }
+   }
+  },
+  {
+   "id": "links-4",
+   "qtype": "links",
+   "answer_kind": "item",
+   "question": "List everything patients P60 and P40 have in common: shared diagnoses, medications, procedures and doctor.",
+   "patients": [
+    "P109",
+    "P62",
+    "P81",
+    "P48",
+    "P84",
+    "P36",
+    "P55",
+    "P34",
+    "P76",
+    "P40",
+    "P60",
+    "P56",
+    "P30",
+    "P73",
+    "P114"
+   ],
+   "gold": [
+    "BP monitoring",
+    "Blood glucose test",
+    "CBC draw",
+    "Dr. Green"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "Dr. Green",
+      "Iron supplement",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "BP monitoring",
+      "CBC draw",
+      "Dr. Green",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 0.75
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "?Internal Medicine",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Hypertension",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.545
+    }
+   }
+  },
+  {
+   "id": "links-5",
+   "qtype": "links",
+   "answer_kind": "item",
+   "question": "List everything patients P46 and P24 have in common: shared diagnoses, medications, procedures and doctor.",
+   "patients": [
+    "P63",
+    "P24",
+    "P92",
+    "P34",
+    "P103",
+    "P75",
+    "P101",
+    "P51",
+    "P86",
+    "P118",
+    "P89",
+    "P110",
+    "P65",
+    "P55",
+    "P46"
+   ],
+   "gold": [
+    "BP monitoring",
+    "Blood glucose test",
+    "CBC draw",
+    "Dr. Wright"
+   ],
+   "answers": {
+    "gpt-4o-mini|table": {
+     "pred": [
+      "BP monitoring",
+      "Dr. Wright",
+      "Hypertension"
+     ],
+     "f1": 0.571
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "?doctor",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "Blood glucose test",
+      "Dr. Wright",
+      "Hypertension",
+      "Urinalysis"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "Ibuprofen",
+      "NSAIDs"
+     ],
+     "f1": 0.727
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Blood glucose test",
+      "Dr. Wright",
+      "Hypertension"
+     ],
+     "f1": 0.571
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Pneumonia",
+      "Urinalysis"
+     ],
+     "f1": 0.5
+    }
+   }
+  },
+  {
+   "id": "links-6",
+   "qtype": "links",
+   "answer_kind": "item",
+   "question": "List everything patients P92 and P102 have in common: shared diagnoses, medications, procedures and doctor.",
+   "patients": [
+    "P72",
+    "P65",
+    "P110",
+    "P80",
+    "P27",
+    "P104",
+    "P89",
+    "P102",
+    "P120",
+    "P76",
+    "P88",
+    "P31",
+    "P92",
+    "P105",
+    "P23"
+   ],
+   "gold": [
+    "BP monitoring",
+    "Blood glucose test",
+    "CBC draw",
+    "Dr. Wright",
+    "Urinalysis"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Urinalysis"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "?P102",
+      "?P92",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw"
+     ],
+     "f1": 0.6
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Urinalysis"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "BP monitoring",
+      "CBC draw",
+      "Dr. Wright",
+      "Urinalysis"
+     ],
+     "f1": 0.889
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Dr. Wright",
+      "Hypertension",
+      "Short-acting beta-agonist",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.714
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Dr. Wright",
+      "Hypertension",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.769
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Urinalysis"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Dr. Wright",
+      "Hypertension",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.769
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "?Practitioner/practitioner-2",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Hypertension",
+      "Short-acting beta-agonist",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.571
+    }
+   }
+  },
+  {
+   "id": "links-7",
+   "qtype": "links",
+   "answer_kind": "item",
+   "question": "List everything patients P52 and P75 have in common: shared diagnoses, medications, procedures and doctor.",
+   "patients": [
+    "P52",
+    "P110",
+    "P75",
+    "P83",
+    "P117",
+    "P22",
+    "P81",
+    "P25",
+    "P47",
+    "P105",
+    "P90",
+    "P36",
+    "P48",
+    "P49",
+    "P57"
+   ],
+   "gold": [
+    "BP monitoring",
+    "Blood glucose test",
+    "CBC draw",
+    "Dr. Green",
+    "Iron supplement"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "BP monitoring",
+      "Dr. Green",
+      "Hypertension",
+      "Iron supplement"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "?P52",
+      "?P75",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension",
+      "Iron supplement"
+     ],
+     "f1": 0.769
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "?P52",
+      "?P75",
+      "Anemia",
+      "BP monitoring",
+      "Dr. Green",
+      "Iron supplement"
+     ],
+     "f1": 0.545
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "BP monitoring",
+      "Dr. Green",
+      "Iron supplement",
+      "Urinalysis"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension",
+      "Iron supplement"
+     ],
+     "f1": 0.909
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension",
+      "Iron supplement"
+     ],
+     "f1": 0.909
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension",
+      "Iron supplement"
+     ],
+     "f1": 0.909
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension",
+      "Iron supplement"
+     ],
+     "f1": 0.909
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension",
+      "Iron supplement"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Iron supplement"
+     ],
+     "f1": 0.667
+    }
+   }
+  },
+  {
+   "id": "links-8",
+   "qtype": "links",
+   "answer_kind": "item",
+   "question": "List everything patients P46 and P32 have in common: shared diagnoses, medications, procedures and doctor.",
+   "patients": [
+    "P100",
+    "P92",
+    "P70",
+    "P46",
+    "P99",
+    "P73",
+    "P96",
+    "P56",
+    "P32",
+    "P117",
+    "P50",
+    "P85",
+    "P63",
+    "P71",
+    "P113"
+   ],
+   "gold": [
+    "BP monitoring",
+    "Blood glucose test",
+    "CBC draw",
+    "Dr. Wright"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "?doctor",
+      "?medications",
+      "?procedures",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright"
+     ],
+     "f1": 0.727
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "?P32",
+      "?P46",
+      "Anemia",
+      "BP monitoring",
+      "CBC draw",
+      "Dr. Wright"
+     ],
+     "f1": 0.6
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "?P32",
+      "?P46",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "NSAIDs",
+      "SSRI"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "SSRI"
+     ],
+     "f1": 0.727
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "SSRI"
+     ],
+     "f1": 0.727
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "SSRI"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "NSAIDs"
+     ],
+     "f1": 0.545
+    }
+   }
+  },
+  {
+   "id": "doctor_view-1",
+   "qtype": "doctor_view",
+   "answer_kind": "patient",
+   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
+   "patients": [
+    "P102",
+    "P57",
+    "P101",
+    "P50",
+    "P80",
+    "P49",
+    "P61",
+    "P74",
+    "P65",
+    "P59",
+    "P26",
+    "P81",
+    "P114",
+    "P32",
+    "P110"
+   ],
+   "gold": [
+    "P102",
+    "P110",
+    "P32",
+    "P49",
+    "P65",
+    "P80",
+    "P81"
+   ],
+   "answers": {
+    "gpt-4o-mini|table": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P110",
+      "P32",
+      "P49",
+      "P65",
+      "P80"
+     ],
+     "f1": 0.833
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P102",
+      "P49",
+      "P65",
+      "P81"
+     ],
+     "f1": 0.727
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P65",
+      "P81"
+     ],
+     "f1": 0.444
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P102",
+      "P110",
+      "P49",
+      "P65",
+      "P81"
+     ],
+     "f1": 0.833
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P102",
+      "P110",
+      "P32",
+      "P49",
+      "P65",
+      "P80",
+      "P81"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P102",
+      "P110",
+      "P32",
+      "P49",
+      "P65",
+      "P80",
+      "P81"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P102",
+      "P49",
+      "P65",
+      "P81"
+     ],
+     "f1": 0.727
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P65",
+      "P81"
+     ],
+     "f1": 0.444
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P102",
+      "P110",
+      "P32",
+      "P49",
+      "P65",
+      "P80",
+      "P81"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "doctor_view-2",
+   "qtype": "doctor_view",
+   "answer_kind": "patient",
+   "question": "Which patients of Dr. Green are on vasopressors or have a lactate of at least 4 mmol/L?",
+   "patients": [
+    "P87",
+    "P62",
+    "P61",
+    "P52",
+    "P108",
+    "P55",
+    "P49",
+    "P37",
+    "P100",
+    "P22",
+    "P42",
+    "P54",
+    "P57",
+    "P95",
+    "P94"
+   ],
+   "gold": [
+    "P57",
+    "P87"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P42",
+      "P49"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P100",
+      "P42"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P42",
+      "P52",
+      "P55"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P42",
+      "P49",
+      "P55",
+      "P87"
+     ],
+     "f1": 0.333
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P55",
+      "P57",
+      "P87"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P49",
+      "P55",
+      "P57",
+      "P87"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P57",
+      "P87"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P57"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P42",
+      "P49",
+      "P55",
+      "P57",
+      "P87"
+     ],
+     "f1": 0.571
+    }
+   }
+  },
+  {
+   "id": "doctor_view-3",
+   "qtype": "doctor_view",
+   "answer_kind": "patient",
+   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
+   "patients": [
+    "P110",
+    "P73",
+    "P44",
+    "P101",
+    "P24",
+    "P118",
+    "P33",
+    "P93",
+    "P29",
+    "P72",
+    "P30",
+    "P69",
+    "P21",
+    "P22",
+    "P116"
+   ],
+   "gold": [
+    "P110",
+    "P29",
+    "P30"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P29",
+      "P30"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P29"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P29"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P29",
+      "P33",
+      "P93"
+     ],
+     "f1": 0.333
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P29",
+      "P30",
+      "P69"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P110",
+      "P29",
+      "P30",
+      "P72"
+     ],
+     "f1": 0.857
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P110",
+      "P29",
+      "P30"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P110",
+      "P29",
+      "P30"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P110",
+      "P29"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P110",
+      "P29",
+      "P30",
+      "P72"
+     ],
+     "f1": 0.857
+    }
+   }
+  },
+  {
+   "id": "doctor_view-4",
+   "qtype": "doctor_view",
+   "answer_kind": "patient",
+   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
+   "patients": [
+    "P85",
+    "P47",
+    "P46",
+    "P79",
+    "P25",
+    "P40",
+    "P98",
+    "P110",
+    "P83",
+    "P61",
+    "P50",
+    "P118",
+    "P86",
+    "P89",
+    "P69"
+   ],
+   "gold": [
+    "P110",
+    "P25",
+    "P46"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P25",
+      "P69"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P110",
+      "P25",
+      "P69"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P110",
+      "P25",
+      "P69",
+      "P79"
+     ],
+     "f1": 0.571
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P25",
+      "P46"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P110",
+      "P25",
+      "P46"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P110",
+      "P25",
+      "P46"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P25",
+      "P46"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P25"
+     ],
+     "f1": 0.5
+    }
+   }
+  },
+  {
+   "id": "doctor_view-5",
+   "qtype": "doctor_view",
+   "answer_kind": "patient",
+   "question": "Which patients of Dr. Green are on vasopressors or have a lactate of at least 4 mmol/L?",
+   "patients": [
+    "P102",
+    "P25",
+    "P53",
+    "P21",
+    "P48",
+    "P87",
+    "P22",
+    "P61",
+    "P52",
+    "P47",
+    "P71",
+    "P26",
+    "P45",
+    "P28",
+    "P43"
+   ],
+   "gold": [
+    "P45",
+    "P87"
+   ],
+   "answers": {
+    "gpt-4o-mini|json": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P25",
+      "P48",
+      "P87"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4o-mini|table": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P26",
+      "P45"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P25",
+      "P45",
+      "P71"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P26"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P71"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P45",
+      "P53"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P26",
+      "P45"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P25",
+      "P87"
+     ],
+     "f1": 0.5
+    }
+   }
+  },
+  {
+   "id": "doctor_view-6",
+   "qtype": "doctor_view",
+   "answer_kind": "patient",
+   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
+   "patients": [
+    "P112",
+    "P114",
+    "P74",
+    "P23",
+    "P40",
+    "P99",
+    "P32",
+    "P78",
+    "P79",
+    "P85",
+    "P87",
+    "P26",
+    "P43",
+    "P64",
+    "P82"
+   ],
+   "gold": [
+    "P112",
+    "P32"
+   ],
+   "answers": {
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P85"
+     ],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P112",
+      "P32",
+      "P78",
+      "P82"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P112",
+      "P32",
+      "P78"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P112",
+      "P32",
+      "P78"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P112",
+      "P32"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P112",
+      "P32"
+     ],
+     "f1": 1.0
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P112"
+     ],
+     "f1": 0.667
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P112",
+      "P32",
+      "P78"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P112",
+      "P32"
+     ],
+     "f1": 1.0
+    }
+   }
+  },
+  {
+   "id": "doctor_view-7",
+   "qtype": "doctor_view",
+   "answer_kind": "patient",
+   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
+   "patients": [
+    "P33",
+    "P84",
+    "P96",
+    "P109",
+    "P58",
+    "P87",
+    "P83",
+    "P23",
+    "P38",
+    "P74",
+    "P34",
+    "P36",
+    "P93",
+    "P68",
+    "P98"
+   ],
+   "gold": [
+    "P34",
+    "P38",
+    "P84"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P38",
+      "P84"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P36",
+      "P84"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4o-mini|table": {
+     "pred": [
+      "P23",
+      "P84"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P33",
+      "P84"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P38",
+      "P84"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P34",
+      "P84"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P34",
+      "P84"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P84"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P84",
+      "P93"
+     ],
+     "f1": 0.4
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P38",
+      "P84"
+     ],
+     "f1": 0.8
+    }
+   }
+  },
+  {
+   "id": "doctor_view-8",
+   "qtype": "doctor_view",
+   "answer_kind": "patient",
+   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
+   "patients": [
+    "P55",
+    "P114",
+    "P71",
+    "P46",
+    "P38",
+    "P61",
+    "P53",
+    "P88",
+    "P39",
+    "P96",
+    "P75",
+    "P32",
+    "P92",
+    "P81",
+    "P85"
+   ],
+   "gold": [
+    "P32",
+    "P38",
+    "P46",
+    "P55",
+    "P71",
+    "P81"
+   ],
+   "answers": {
+    "gpt-4o-mini|graph": {
+     "pred": [
+      "P32",
+      "P81"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|json": {
+     "pred": [
+      "P32",
+      "P55",
+      "P71",
+      "P81"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4o-mini|table": {
+     "pred": [],
+     "f1": 0.0
+    },
+    "gpt-4o-mini|flat": {
+     "pred": [
+      "P38",
+      "P81"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4o-mini|fhir": {
+     "pred": [
+      "P46",
+      "P55",
+      "P71",
+      "P81"
+     ],
+     "f1": 0.8
+    },
+    "gpt-4.1-mini|graph": {
+     "pred": [
+      "P32",
+      "P46",
+      "P55",
+      "P71",
+      "P81"
+     ],
+     "f1": 0.909
+    },
+    "gpt-4.1-mini|json": {
+     "pred": [
+      "P32",
+      "P46",
+      "P55",
+      "P71",
+      "P81"
+     ],
+     "f1": 0.909
+    },
+    "gpt-4.1-mini|table": {
+     "pred": [
+      "P32",
+      "P46",
+      "P55",
+      "P71",
+      "P81"
+     ],
+     "f1": 0.909
+    },
+    "gpt-4.1-mini|flat": {
+     "pred": [
+      "P38",
+      "P71"
+     ],
+     "f1": 0.5
+    },
+    "gpt-4.1-mini|fhir": {
+     "pred": [
+      "P32",
+      "P38",
+      "P46",
+      "P55"
+     ],
+     "f1": 0.8
+    }
+   }
+  }
+ ]
+}

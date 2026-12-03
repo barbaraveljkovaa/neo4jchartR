@@ -103,6 +103,22 @@ graph and as FHIR R4 resources, then asks six clinical questions both ways:
 Method, results and limits are in [docs/GRAPH_VS_FHIR.md](docs/GRAPH_VS_FHIR.md). `GET /fhir-export` returns the
 patients as a FHIR transaction Bundle.
 
+## Context formats: does graph-shaped context help the LLM?
+
+**Context formats** in the filter bar shows the results of `context_format_benchmark.py`. It gives the
+same facts to the model in five formats: graph, nested per-patient JSON, a FHIR Bundle, CSV tables and
+shuffled lines. Answers are scored against exact answers (56 questions × 2 models).
+
+| | Graph | Nested JSON | Tables | FHIR | Shuffled lines |
+|---|---|---|---|---|---|
+| F1 | 76.8 | 74.7 | 68.9 | 68.0 | 63.2 |
+
+- Nested JSON is about as good as the graph (−2.1 points, not significant), so grouping explains most of
+  the old gap.
+- The graph is significantly better than FHIR and tables.
+
+Details and limits are in [docs/CONTEXT_FORMATS.md](docs/CONTEXT_FORMATS.md).
+
 ## Setup
 
 1. **Virtual environment and dependencies:**

@@ -1388,6 +1388,10 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   .gvf-two ul { margin: 0; padding-left: 1rem; font-size: 0.75rem; color: #334155; }
   .gvf-two li { margin-bottom: 0.25rem; }
   .gvf-foot { font-size: 0.66rem; color: #94a3b8; margin: 0.75rem 0 0; }
+  .cfb-heat td.cfb-cell { text-align: center; font-variant-numeric: tabular-nums; }
+  .cfb-list { margin: 0; padding-left: 1rem; font-size: 0.75rem; color: #334155; }
+  .cfb-list li { margin-bottom: 0.25rem; }
+  .cfb-sig { font-size: 0.65rem; color: #64748b; }
   .benchmark-content.visible { display: block; }
   .benchmark-hero { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1rem; margin-bottom: 1rem; }
   .benchmark-score-block { flex: 1; min-width: 200px; background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
@@ -1930,6 +1934,46 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     </div>
   </div>
 </div>
+<div id="formatModal" class="benchmark-modal" onclick="if(event.target===this)closeFormatBench()" aria-hidden="true">
+  <div class="benchmark-panel" onclick="event.stopPropagation()">
+    <div class="benchmark-panel-header">
+      <div>
+        <h3>Does graph-shaped context help the LLM?</h3>
+        <p class="benchmark-sub">The same facts given to the model five ways: graph, nested JSON, FHIR, tables, shuffled lines. Answers are checked against exact answers.</p>
+      </div>
+      <button type="button" class="upload-panel-close" onclick="closeFormatBench()" aria-label="Close">&times;</button>
+    </div>
+    <div class="benchmark-panel-body">
+      <div id="cfbLoading" class="benchmark-loading visible"><div class="loading-spinner"></div><span>Loading results&hellip;</span></div>
+      <div id="cfbContent" style="display:none;">
+        <p class="gvf-lead" id="cfbLead"></p>
+        <div class="gvf-h">Answer accuracy by format (F1, all models and questions)</div>
+        <div class="gvf-chart" style="height:200px;"><canvas id="cfbBars" role="img" aria-label="F1 by context format"></canvas></div>
+        <table class="gvf-table" id="cfbTable"></table>
+        <div class="gvf-section">
+          <div class="gvf-h">By question type (F1)</div>
+          <p class="gvf-sub">Darker cells are better. Lookups test reading; the rest need joining patient data with protocols or comparing patients.</p>
+          <table class="gvf-table gvf-small cfb-heat" id="cfbTypes"></table>
+        </div>
+        <div class="gvf-section">
+          <div class="gvf-h">By model (F1)</div>
+          <table class="gvf-table gvf-small" id="cfbModels"></table>
+        </div>
+        <div class="gvf-section">
+          <div class="gvf-h">How it was kept fair</div>
+          <ul class="cfb-list">
+            <li>Every format is parsed back into facts by the test suite, and all five give the identical fact set for every question.</li>
+            <li>Protocol knowledge sits apart from the patients in every format, so no format pre-joins the answer. No alerts or verdicts are included.</li>
+            <li>Same instructions, same patients in the same order; only one sentence naming the format differs. No arm is told not to connect facts.</li>
+            <li>Answers are sets (patients, drugs, diagnoses, shared items) scored by F1 against the exact answer; no points for graph vocabulary.</li>
+          </ul>
+          <details class="gvf-details"><summary>See one patient written in all five formats</summary><div id="cfbExample"></div></details>
+        </div>
+        <p class="gvf-foot" id="cfbFoot"></p>
+      </div>
+    </div>
+  </div>
+</div>
 <div id="benchmarkModal" class="benchmark-modal" onclick="if(event.target===this)closeBenchmarkModal()" aria-hidden="true">
   <div class="benchmark-panel" onclick="event.stopPropagation()">
     <div class="benchmark-panel-header">
@@ -2102,6 +2146,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
           <button type="button" class="compare-btn" onclick="openCompareModal()">Compare</button>
           <button type="button" class="benchmark-btn" id="benchmarkRunBtn" onclick="runBenchmark()">Graph vs LLM</button>
           <button type="button" class="benchmark-btn" id="fhirCompareBtn" onclick="openFhirCompare()">Graph vs FHIR</button>
+          <button type="button" class="benchmark-btn" id="formatBenchBtn" onclick="openFormatBench()">Context formats</button>
           <button type="button" class="view-timeline-btn" id="filterTimelineBtn" style="display:none;">Timeline</button>
         </div>
       </div>
@@ -6922,6 +6967,78 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       'Run python graph_vs_fhir.py --fhir-url <server> against a real FHIR server (e.g. HAPI) for live numbers.';
   }
   window.openFhirCompare = openFhirCompare;
+
+  /* ---- Context-format benchmark ---- */
+  var _cfbChart = null;
+  var CFB_LABELS = { graph: 'Graph', json: 'Nested JSON', fhir: 'FHIR Bundle', table: 'Tables (CSV)', flat: 'Shuffled lines' };
+  function openFormatBench() {
+    var m = document.getElementById('formatModal');
+    m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+    var apiUrl = (document.getElementById('aiApiUrl') && document.getElementById('aiApiUrl').value || 'http://localhost:8000').replace(/[/]$/, '');
+    fetch(apiUrl + '/context-format-benchmark')
+      .then(function(r) { if (!r.ok) throw new Error('API error ' + r.status); return r.json(); })
+      .then(renderFormatBench)
+      .catch(function(err) {
+        document.getElementById('cfbLoading').innerHTML = '<span>No results available: ' + _esc(err.message) + '. Run python context_format_benchmark.py</span>';
+      });
+  }
+  function closeFormatBench() {
+    var m = document.getElementById('formatModal');
+    m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+    if (_cfbChart) { _cfbChart.destroy(); _cfbChart = null; }
+  }
+  function _pct(x) { return x == null ? '—' : (x * 100).toFixed(1); }
+  function renderFormatBench(d) {
+    document.getElementById('cfbLoading').classList.remove('visible');
+    document.getElementById('cfbContent').style.display = '';
+    var all = d.overall.all, fm = d.formats;
+    var nAns = fm.reduce(function(a, f) { return a + all[f].n; }, 0);
+    document.getElementById('cfbLead').textContent = d.n_items + ' questions (7 types) x ' + fm.length + ' formats x ' + d.models.length +
+      ' models (' + d.models.join(', ') + ') = ' + nAns + ' answers. Each question shows the model ' + d.sample_size + ' patients plus the protocols.';
+    if (window.Chart) {
+      if (_cfbChart) _cfbChart.destroy();
+      _cfbChart = new Chart(document.getElementById('cfbBars'), {
+        type: 'bar',
+        data: { labels: fm.map(function(f) { return CFB_LABELS[f]; }),
+                datasets: [{ data: fm.map(function(f) { return Math.round(all[f].f1 * 1000) / 10; }), backgroundColor: '#257de0', borderRadius: 4, barThickness: 18 }] },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
+          scales: { x: { min: 0, max: 100, title: { display: true, text: 'F1 (%)', font: { size: 10 } }, ticks: { font: { size: 10 } }, grid: { color: '#f1f5f9' } },
+                    y: { ticks: { font: { size: 11 } }, grid: { display: false } } },
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(c) { return 'F1 ' + c.parsed.x + '%'; } } } } }
+      });
+    }
+    var head = '<thead><tr><th>Format</th><th>F1</th><th>Exact answer</th><th>Prompt tokens</th><th>Difference vs graph (F1)</th></tr></thead>';
+    var body = fm.map(function(f) {
+      var o = all[f], p = d.paired_vs_graph[f];
+      var diff = f === 'graph' ? 'reference' : (p.mean_f1_minus_graph >= 0 ? '+' : '') + _pct(p.mean_f1_minus_graph) + ' pts <span class="cfb-sig">(95% CI ' +
+        _pct(p.ci95[0]) + ' to ' + _pct(p.ci95[1]) + '; sign test ' + (p.sign_test_p < 0.001 ? 'p<0.001' : 'p=' + Number(p.sign_test_p).toFixed(3)) + '; better ' + p.better + ', worse ' + p.worse + ' of ' + p.n_pairs + ')</span>';
+      return '<tr><td><b>' + CFB_LABELS[f] + '</b></td><td>' + _pct(o.f1) + '%</td><td>' + _pct(o.exact) + '%</td><td>' +
+        Math.round(o.prompt_tokens).toLocaleString() + '</td><td>' + diff + '</td></tr>';
+    }).join('');
+    document.getElementById('cfbTable').innerHTML = head + '<tbody>' + body + '</tbody>';
+    var th = '<thead><tr><th>Question type</th>' + fm.map(function(f) { return '<th>' + CFB_LABELS[f] + '</th>'; }).join('') + '</tr></thead>';
+    var shade = function(v) {
+      if (v == null) return '';
+      var steps = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac'];
+      var i = Math.max(0, Math.min(steps.length - 1, Math.floor(v * steps.length - 0.0001)));
+      return 'background:' + steps[i] + ';color:' + (i >= 3 ? '#ffffff' : '#0f172a');
+    };
+    var tb = d.qtypes.map(function(q) {
+      return '<tr><td>' + _esc(d.qtype_names[q]) + '</td>' + fm.map(function(f) { var v = d.per_qtype_f1[q][f];
+        return '<td class="cfb-cell" style="' + shade(v) + '">' + _pct(v) + '</td>'; }).join('') + '</tr>'; }).join('');
+    document.getElementById('cfbTypes').innerHTML = th + '<tbody>' + tb + '</tbody>';
+    var mh = '<thead><tr><th>Model</th>' + fm.map(function(f) { return '<th>' + CFB_LABELS[f] + '</th>'; }).join('') + '</tr></thead>';
+    var mb = d.models.map(function(m) { return '<tr><td>' + _esc(m) + '</td>' + fm.map(function(f) { return '<td>' + _pct(d.overall[m][f].f1) + '</td>'; }).join('') + '</tr>'; }).join('');
+    document.getElementById('cfbModels').innerHTML = mh + '<tbody>' + mb + '</tbody>';
+    if (d.example) {
+      document.getElementById('cfbExample').innerHTML = '<div class="gvf-why">Patient ' + _esc(d.example.patient) + ', for the question: ' + _esc(d.example.question) + '</div>' +
+        fm.map(function(f) { return '<div class="gvf-lbl">' + CFB_LABELS[f] + '</div><pre>' + _esc(d.example.contexts[f]) + '</pre>'; }).join('');
+    }
+    document.getElementById('cfbFoot').textContent = 'Temperature 0, JSON answers, exact answers computed from the same facts. ' +
+      'Single runs per model; differences are paired by question. Results file: data/context_format_results.json; every model answer is in data/context_format_runs.jsonl.';
+  }
+  window.openFormatBench = openFormatBench;
+  window.closeFormatBench = closeFormatBench;
   window.closeFhirCompare = closeFhirCompare;
   window.closeBenchmarkModal = closeBenchmarkModal;
 
