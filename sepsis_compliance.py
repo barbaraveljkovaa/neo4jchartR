@@ -261,6 +261,26 @@ def sync_violations_to_neo4j() -> int:
                 },
             )
             count += 1
+    # Rank every alert by clinical urgency (alert_triage.py) and store it on the Violation nodes
+    from alert_triage import triage
+
+    rows = run_query(
+        "MATCH (p:Patient)-[:HAS_VIOLATION]->(v:Violation) "
+        "RETURN p.id AS pid, v.id AS vid, v.description AS description, v.source AS source, v.disease_id AS disease_id"
+    )
+    states: dict = {}
+    for row in rows or []:
+        pid = row.get("pid")
+        if pid not in states:
+            try:
+                states[pid] = get_patient_clinical_state(pid) or {}
+            except Exception:
+                states[pid] = {}
+        t = triage(row, states[pid])
+        run_query(
+            "MATCH (v:Violation {id: $vid}) SET v.priority = $priority, v.priority_label = $label, v.triage_note = $note",
+            {"vid": row.get("vid"), "priority": t["priority"], "label": t["priority_label"], "note": t["triage_note"]},
+        )
     # Recommendations appropriately withheld for the clinical state (shown, not counted as violations)
     for h in compliance.get("held_items") or []:
         run_query(

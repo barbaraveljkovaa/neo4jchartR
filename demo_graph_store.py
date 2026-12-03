@@ -930,6 +930,14 @@ class DemoGraphStore:
                     "reason": (h.get("reason") or "")[:500],
                 }
             )
+        from alert_triage import triage
+
+        for pid, vs in self.violations.items():
+            state = (self.patients.get(pid) or {}).get("clinical_state")
+            for v in vs:
+                if v.get("severity") != "held":
+                    v.update({k: val for k, val in triage(v, state).items() if k != "kind"})
+            vs.sort(key=lambda v: v.get("rank", 99))
         return count
 
     def _ensure_violations_synced(self) -> None:
@@ -1269,6 +1277,9 @@ class DemoGraphStore:
                         "source": v.get("source"),
                         "severity": v.get("severity"),
                         "reason": v.get("reason"),
+                        "priority": v.get("priority"),
+                        "priority_label": v.get("priority_label"),
+                        "triage_note": v.get("triage_note"),
                     },
                 )
             )

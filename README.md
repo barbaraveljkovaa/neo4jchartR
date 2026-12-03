@@ -45,6 +45,16 @@ The disease protocols are outpatient standards, so `clinical_holds.py` lists whe
 
 A held item is not counted as a violation. It shows as a green "Held appropriately" node, and in the Patient Summary, with its evidence and reason. `check_patient_compliance(..., apply_clinical_holds=False)` gives the plain protocol check; the benchmark uses it so its answer key is unchanged.
 
+## Alert triage
+
+`alert_triage.py` ranks every alert by clinical urgency, so the dashboard shows the most dangerous gaps first:
+
+- **Urgent:** possible sepsis without antibiotics; hypotension without vasopressors when MAP < 55, lactate ≥ 4 or infection is present.
+- **Important:** cultures not drawn before antibiotics; moderate hypotension; a missing antibiotic for pneumonia; organ dysfunction without a documented infection.
+- **Routine:** chronic-disease protocol items.
+
+The Patient Summary lists the top 3 alerts with a badge and the reason for their priority; the rest are folded under "N more alerts". In the graph, urgent alerts are large and red, important ones amber, and routine ones small and grey.
+
 ## Setup
 
 1. **Virtual environment and dependencies:**

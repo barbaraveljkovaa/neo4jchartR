@@ -927,6 +927,15 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   .psc-name .psc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cv-primary); flex-shrink: 0; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
   .psc-meta { font-size: 0.75rem; color: #64748B; margin: 0 0 0.75rem; font-weight: 400; }
   .psc-section { margin-bottom: 0.5rem; }
+  .psc-alert { margin: 0 0 0.35rem; padding: 0.35rem 0.5rem; border-left: 3px solid #cbd5e1; background: #f8fafc; border-radius: 4px; font-size: 0.8rem; line-height: 1.35; }
+  .psc-alert.p1 { border-left-color: #dc2626; background: rgba(220,38,38,0.07); }
+  .psc-alert.p2 { border-left-color: #f59e0b; background: rgba(245,158,11,0.08); }
+  .psc-alert-badge { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 0 0.4rem; border-radius: 999px; margin-right: 0.35rem; background: #e2e8f0; color: #334155; }
+  .psc-alert.p1 .psc-alert-badge { background: #dc2626; color: #fff; }
+  .psc-alert.p2 .psc-alert-badge { background: #f59e0b; color: #1f2937; }
+  .psc-alert-text { color: #0f172a; }
+  .psc-alert-note { display: block; color: #475569; margin-top: 0.15rem; }
+  .psc-alert-more summary { cursor: pointer; font-size: 0.78rem; color: #475569; margin: 0.1rem 0 0.35rem; }
   .psc-hold { margin: 0 0 0.35rem; padding: 0.35rem 0.5rem; border-left: 3px solid #10b981; background: rgba(16,185,129,0.08); border-radius: 4px; font-size: 0.8rem; line-height: 1.35; }
   .psc-hold-item { display: block; font-weight: 600; color: #065f46; }
   .psc-hold-reason { display: block; color: #475569; }
@@ -6924,7 +6933,11 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
         }
       }
     }
-    return { text: text || 'Protocol violation', severity: sev, title: t, reason: reason };
+    var prio = parseInt(n.violation_priority, 10);
+    if (!(prio >= 1 && prio <= 3)) prio = sev === 'critical' ? 1 : (sev === 'warning' ? 2 : 3);
+    return { text: text || 'Protocol violation', severity: sev, title: t, reason: reason,
+             priority: prio, priorityLabel: n.violation_priority_label || ['', 'Urgent', 'Important', 'Routine'][prio],
+             triageNote: (n.violation_triage_note || '').trim() };
   }
 
   function renderPatientSummary(pid) {
@@ -6943,7 +6956,8 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     var hasSepsis = d.diseases.some(function(x) { return x.toLowerCase().indexOf('sepsis') >= 0; });
     var hasFever = d.symptoms.some(function(x) { return x.toLowerCase().indexOf('fever') >= 0; });
     var hasHypotension = d.symptoms.some(function(x) { return x.toLowerCase().indexOf('hypotension') >= 0; });
-    var critCount = d.violations.filter(function(v) { return v.severity === 'critical'; }).length;
+    var critCount = d.violations.filter(function(v) { return v.priority === 1; }).length;
+    var otherAlertCount = d.violations.length - critCount;
     if (hasSepsis) summaryParts.push('diagnosed with sepsis');
     else if (d.diseases.length === 1) summaryParts.push('diagnosed with ' + d.diseases[0].toLowerCase());
     else if (d.diseases.length > 1) summaryParts.push(d.diseases.length + ' active diagnoses');
@@ -6953,7 +6967,8 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     else if (c && c.sofa != null && c.sofa >= 2) summaryParts.push('elevated SOFA (' + c.sofa + ')');
     if (c && c.lactate != null && c.lactate > 4) summaryParts.push('high lactate (' + c.lactate + ')');
     if (hasFever && !hasSepsis && c && c.sofa != null && c.sofa >= 2) summaryParts.push('possible early sepsis pattern');
-    if (critCount) summaryParts.push(critCount + ' critical protocol violation' + (critCount > 1 ? 's' : ''));
+    if (critCount) summaryParts.push(critCount + ' urgent alert' + (critCount > 1 ? 's' : ''));
+    if (otherAlertCount) summaryParts.push(otherAlertCount + (critCount ? ' other' : '') + ' alert' + (otherAlertCount > 1 ? 's' : '') + ' to review');
     if (d.holds && d.holds.length) summaryParts.push(d.holds.length + ' recommendation' + (d.holds.length > 1 ? 's' : '') + ' appropriately held');
     else if (!d.violations.length && d.diseases.length) summaryParts.push('protocol-compliant');
     var summaryText = '';
@@ -6969,6 +6984,23 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       summaryText = 'No significant clinical findings for this patient.';
     }
     html += '<p class="psc-clinical-summary">' + summaryText + '</p>';
+    if (d.violations.length) {
+      var sortedV = d.violations.slice().sort(function(a, b) { return a.priority - b.priority; });
+      var topV = sortedV.slice(0, 3), restV = sortedV.slice(3);
+      var alertHtml = function(v) {
+        return '<div class="psc-alert p' + v.priority + '"><span class="psc-alert-badge">' + _escHtml(v.priorityLabel) + '</span>' +
+          '<span class="psc-alert-text">' + _escHtml(v.text) + '</span>' +
+          (v.triageNote ? '<span class="psc-alert-note">' + _escHtml(v.triageNote) + '</span>' : '') + '</div>';
+      };
+      html += '<div class="psc-section"><p class="psc-section-label">Alerts (most urgent first)</p>';
+      topV.forEach(function(v) { html += alertHtml(v); });
+      if (restV.length) {
+        html += '<details class="psc-alert-more"><summary>' + restV.length + ' more alert' + (restV.length > 1 ? 's' : '') + '</summary>';
+        restV.forEach(function(v) { html += alertHtml(v); });
+        html += '</details>';
+      }
+      html += '</div>';
+    }
     html += '<div class="psc-section"><p class="psc-section-label">Diseases</p><div class="psc-tags">';
     if (d.diseases.length) d.diseases.forEach(function(x) { html += '<span class="psc-tag disease">' + x + '</span>'; });
     else html += '<span class="psc-none">None</span>';
@@ -7087,7 +7119,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     }
     if (hasHypotension && (!c || c.map == null || c.map >= 65)) insights.push({ icon: '\\u2139', text: '<strong>Hypotension symptom noted</strong> &mdash; verify current MAP', cls: 'info',
       reasons: ['Symptom: <span class="reason-val">hypotension</span> documented', c && c.map != null ? 'Current MAP reading: <span class="reason-val">' + c.map + ' mmHg</span>' : 'No current MAP reading available', 'Verify latest vitals and reassess fluid status'] });
-    var critViolations = d.violations.filter(function(v) { return v.severity === 'critical'; });
+    var critViolations = d.violations.filter(function(v) { return v.priority === 1; });
     if (critViolations.length) {
       var vReasons = critViolations.map(function(v) {
         var line = '<span class="reason-val">' + _escHtml(v.text) + '</span>';
@@ -7095,8 +7127,8 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
         if (expl) line += ' — ' + _escHtml(expl);
         return line;
       });
-      vReasons.push('Critical violations indicate missed mandatory protocol steps');
-      insights.push({ icon: '\\u26d4', text: '<strong>' + critViolations.length + ' critical violation' + (critViolations.length > 1 ? 's' : '') + '</strong> &mdash; review protocol', cls: 'critical', reasons: vReasons });
+      vReasons.push('Urgent alerts are time-critical gaps (possible sepsis without antibiotics, untreated shock)');
+      insights.push({ icon: '\\u26d4', text: '<strong>' + critViolations.length + ' urgent alert' + (critViolations.length > 1 ? 's' : '') + '</strong> &mdash; act now', cls: 'critical', reasons: vReasons });
     }
     if (!d.violations.length && d.diseases.length) insights.push({ icon: '\\u2705', text: '<strong>No violations detected</strong> &mdash; protocol-compliant', cls: 'good',
       reasons: ['All ' + d.diseases.length + ' disease protocol(s) checked', 'No missing treatments or procedures identified', 'Patient is following recommended clinical pathways'] });

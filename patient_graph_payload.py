@@ -35,6 +35,12 @@ VIOLATION_SEVERITY_COLORS = {
     "normal": "#10b981",
     "held": "#10b981",  # recommendation appropriately withheld (clinical_holds.py)
 }
+# alert_triage.py priority -> colour / size (urgent red and large, routine muted and small)
+VIOLATION_PRIORITY_STYLE = {
+    1: {"color": "#dc2626", "size": 40},
+    2: {"color": "#f59e0b", "size": 32},
+    3: {"color": "#cbd5e1", "size": 24},
+}
 DEFAULT_NODE_COLOR = "#94a3b8"
 EDGE_COLOR_VIOLATION = "#dc2626"
 EDGE_COLOR_CLINICAL = "rgba(59,130,246,0.72)"
@@ -115,6 +121,13 @@ NODE_BORDER_BY_TYPE = {
 TREATMENT_REL_TYPES = frozenset(
     {"HAS_DISEASE", "TREATED_WITH", "HAD_PROCEDURE", "RECOMMENDED_DRUG", "RECOMMENDED_PROCEDURE", "FOLLOW_UP"}
 )
+
+
+def _coerce_int(v: Any) -> int | None:
+    try:
+        return int(v) if v is not None and v != "" else None
+    except (TypeError, ValueError):
+        return None
 
 
 def _coerce_float(val: Any) -> float | None:
@@ -237,6 +250,12 @@ def rows_to_vis_payload(rows: list[dict], patient_id: str) -> dict[str, Any]:
             bg = VIOLATION_SEVERITY_COLORS.get(sev, "#f59e0b")
             if is_held:
                 border = "#047857"
+            prio_style = VIOLATION_PRIORITY_STYLE.get(_coerce_int(props.get("priority")))
+            if prio_style and not is_held:
+                bg = prio_style["color"]
+                size = prio_style["size"]
+                if prio_style is VIOLATION_PRIORITY_STYLE[3]:
+                    border = "#94a3b8"
             desc = props.get("description") or raw_name
             raw_name = str(desc)
             canvas_label = _short_display_label(desc, "Violation")
@@ -283,6 +302,9 @@ def rows_to_vis_payload(rows: list[dict], patient_id: str) -> dict[str, Any]:
         if label == "Violation":
             node_entry["violation_reason"] = props.get("reason")
             node_entry["violation_severity"] = sev
+            node_entry["violation_priority"] = _coerce_int(props.get("priority"))
+            node_entry["violation_priority_label"] = props.get("priority_label")
+            node_entry["violation_triage_note"] = props.get("triage_note")
         if label == "PatientNote":
             node_entry["note_preview"] = str(props.get("text") or "")[:400]
         if clinical_metrics is not None:
@@ -324,6 +346,18 @@ def rows_to_vis_payload(rows: list[dict], patient_id: str) -> dict[str, Any]:
                 "is_violation": True,
                 "width": 2.6,
                 "color": _edge_color(rt, is_protocol_violation=True),
+                "arrows": "to",
+            }
+        elif tl == "Violation" and (nodes_dict.get(tid) or {}).get("violation_priority") == 3:
+            edge_obj = {
+                "id": "e_" + str(ei),
+                "from": sid,
+                "to": tid,
+                "label": "",
+                "title": "Routine alert: chronic-disease protocol item",
+                "rel_type": rt,
+                "width": 1.3,
+                "color": {"color": "rgba(148,163,184,0.7)", "highlight": "#475569"},
                 "arrows": "to",
             }
         elif tl == "Violation" and (nodes_dict.get(tid) or {}).get("violation_severity") == "held":
