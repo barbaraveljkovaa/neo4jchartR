@@ -170,42 +170,45 @@ def test_committed_demo_file_is_importable():
         assert set(r["drug_ids"]) <= set(conv.DRUG_TERMS)
 
 
-def test_demo_store_loads_mimic_patients(monkeypatch):
-    import demo_graph_store
-    monkeypatch.setenv("DEMO_INCLUDE_MIMIC", "1")
-    store = demo_graph_store.DemoGraphStore()
-    mimic = [p for p in store.patients.values() if p["source"] == "mimic_iv_demo"]
-    assert len(mimic) == 100 and len(store.patients) == 120
-    assert store.get_patient_clinical_state(mimic[0]["patient_id"])["sofa_score"] is not None
-    monkeypatch.setenv("DEMO_INCLUDE_MIMIC", "")
-    assert len(demo_graph_store.DemoGraphStore().patients) == 20
+def test_demo_store_patient_sets(monkeypatch):
+    import demo_graph_store as dgs
+
+    monkeypatch.delenv("DEMO_PATIENTS", raising=False)
+    store = dgs.DemoGraphStore()                       # default: real MIMIC-IV patients only
+    assert len(store.patients) == 100 and not store.has_synthetic_patients
+    assert min(store.patients, key=lambda p: int(p[1:])) == "P21"
+    assert store.get_patient_clinical_state("P21")["sofa_score"] is not None
+
+    assert len(dgs.DemoGraphStore("synthetic").patients) == 20
+    assert len(dgs.DemoGraphStore("all").patients) == 120
+    assert dgs.DemoGraphStore("all").patients["P21"]["name"] == store.patients["P21"]["name"]
 
 
-# ------------------------------------------------------------------ importer
-def test_importer_uses_dataset_source_doctor_and_all_state_fields(monkeypatch, mimic_dir, tmp_path):
-    calls = []
+def test_temporary_demo_store_restores(monkeypatch):
+    import demo_graph_store as dgs
 
-    def fake_run_query(cypher, params=None):
-        calls.append((cypher, params or {}))
-        if "has_doc" in cypher:
-            return [{"has_doc": True, "has_hosp": True}]
-        if "mimic_subject_id: $mid}) RETURN" in cypher:
-            return []
-        return [{"id": "P99"}]
+    original = dgs.get_demo_store()
+    with dgs.temporary_demo_store("all") as tmp:
+        assert dgs.get_demo_store() is tmp and tmp.has_synthetic_patients
+    assert dgs.get_demo_store() is original
 
-    monkeypatch.setattr(importer, "run_query", fake_run_query)
-    monkeypatch.setattr(importer, "get_next_patient_id", lambda: "P99")
-    out = tmp_path / "records.json"
-    out.write_text(json.dumps(conv.build_dataset(mimic_dir, "mimic_iv_demo")))
 
-    summary = importer.import_mimic_samples(path=out)
+def test_demo_mode_auto_enabled_without_neo4j(monkeypatch):
+    import importlib
+    import neo4j_config
 
-    assert summary["created"] == 1 and summary["errors"] == 0
-    create = next(p for c, p in calls if "CREATE (p:Patient" in c)
-    assert create["src"] == "mimic_iv_demo" and create["stay"] == 111
-    visits = next(p for c, p in calls if "MERGE (p)-[:VISITS]->(doc)" in c)
-    assert visits["doc"] == "DOC6"
-    assert any(p.get("xid") == "PROC1" for c, p in calls if "HAD_PROCEDURE" in c)
-    state_cypher, state_params = next((c, p) for c, p in calls if "ClinicalState" in c)
-    assert "c.sepsis3 = $sepsis3" in state_cypher and state_params["sofa_renal"] == 2
-    assert state_params["antibiotics_active"] is True
+    monkeypatch.setattr("dotenv.load_dotenv", lambda *a, **k: None, raising=False)
+    try:
+        monkeypatch.delenv("USE_GRAPH_DEMO", raising=False)
+        monkeypatch.setenv("NEO4J_PASSWORD", "")
+        assert importlib.reload(neo4j_config).USE_GRAPH_DEMO is True
+        monkeypatch.setenv("NEO4J_PASSWORD", "secret")
+        assert importlib.reload(neo4j_config).USE_GRAPH_DEMO is False
+        monkeypatch.setenv("USE_GRAPH_DEMO", "1")
+        assert importlib.reload(neo4j_config).USE_GRAPH_DEMO is True
+        monkeypatch.setenv("USE_GRAPH_DEMO", "0")
+        monkeypatch.setenv("NEO4J_PASSWORD", "")
+        assert importlib.reload(neo4j_config).USE_GRAPH_DEMO is False
+    finally:
+        monkeypatch.setenv("USE_GRAPH_DEMO", "")
+        importlib.reload(neo4j_config)

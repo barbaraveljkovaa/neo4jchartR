@@ -1097,8 +1097,24 @@ _BENCHMARK_SUITE: list[dict[str, Any]] = [
 def run_clinical_benchmark() -> dict[str, Any]:
     """
     Execute the benchmark suite and return dashboard-shaped JSON.
-    Requires Neo4j + (for best scores) OPENAI_API_KEY.
+    Requires Neo4j or demo mode + (for best scores) OPENAI_API_KEY.
+
+    The test cases are written against the synthetic sample patients P1-P20. In demo mode the
+    dashboard shows only the MIMIC-IV patients by default, so the benchmark temporarily runs on
+    a store that also holds P1-P20.
     """
+    import neo4j_config
+
+    if neo4j_config.USE_GRAPH_DEMO:
+        from demo_graph_store import get_demo_store, temporary_demo_store
+
+        if not get_demo_store().has_synthetic_patients:
+            with temporary_demo_store("all"):
+                return _run_clinical_benchmark()
+    return _run_clinical_benchmark()
+
+
+def _run_clinical_benchmark() -> dict[str, Any]:
     metrics_samples: dict[str, list[float]] = {
         "ai_clinical_accuracy": [],
         "graph_coverage_score": [],

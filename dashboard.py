@@ -7308,6 +7308,13 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     loadPatientGraphFromBackend(scopePid, function() {
       var lab = document.getElementById('filterLabel');
       if (lab) { lab.textContent = ''; lab.style.display = 'none'; }
+      /* The summary/insight panels read window._allNodes, which is only filled once the
+         backend subgraph arrives; applyPatientContext renders them before that, so re-render. */
+      var selPid = _patientContext && _patientContext.selected ? _patientContext.selected.pid : null;
+      if (selPid && String(selPid) === String(scopePid)) {
+        try { renderPatientSummary(selPid); } catch (eS) {}
+        try { renderInsightPanel(selPid); } catch (eI) {}
+      }
     });
   }
 

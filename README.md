@@ -37,7 +37,7 @@ Each comes with first-day SOFA and Sepsis-3 values computed with MIT-LCP mimic-c
 python import_mimic_sample_patients.py --file data/mimic_iv_demo_patients.json
 ```
 
-To see them without Neo4j, set `DEMO_INCLUDE_MIMIC=1` alongside `USE_GRAPH_DEMO=1`. See [docs/MIMIC_IV.md](docs/MIMIC_IV.md) to regenerate them or to use your own credentialed MIMIC-IV.
+Without Neo4j configured, the dashboard shows these real patients by default. See [docs/MIMIC_IV.md](docs/MIMIC_IV.md) to regenerate them or to use your own credentialed MIMIC-IV.
 
 ## Setup
 

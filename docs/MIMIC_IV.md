@@ -22,12 +22,18 @@ python import_mimic_sample_patients.py --file data/mimic_iv_demo_patients.json
 The JSON is already committed, so if you skip regenerating it you only need the last command.
 The import is idempotent: it is keyed on `mimic_subject_id`.
 
-## See them without Neo4j (offline demo mode)
+## See them without Neo4j
+
+With no Neo4j configured (no `NEO4J_PASSWORD`), or with `USE_GRAPH_DEMO=1`, the app runs from
+built-in data. By default that data is just these 100 MIMIC-IV patients:
 
 ```bash
-USE_GRAPH_DEMO=1 DEMO_INCLUDE_MIMIC=1 uvicorn api_server:app --port 8000
-USE_GRAPH_DEMO=1 DEMO_INCLUDE_MIMIC=1 python dashboard.py
+uvicorn api_server:app --port 8000
+python dashboard.py
 ```
+
+`DEMO_PATIENTS=synthetic` brings back the 20 hand-written sample patients, and `DEMO_PATIENTS=all` loads both.
+The Graph vs LLM benchmark always runs on the sample patients, because its test cases are written for them.
 
 ![MIMIC-IV patient in the dashboard](img/mimic_patient_graph.png)
 
