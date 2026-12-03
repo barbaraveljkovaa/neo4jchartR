@@ -59,6 +59,12 @@ class TestCodeMapping:
         assert conv.is_sepsis_code("A419", 10) and conv.is_sepsis_code("99591", 9)
         assert conv.is_symptom_code("R0602", 10) and not conv.is_symptom_code("I10", 10)
 
+    def test_map_drugs_to_app_catalogue(self):
+        assert conv.map_drugs("Lisinopril") == ["DRUG1"]
+        assert conv.map_drugs("Sertraline") == ["DRUG5", "DRUG13"]
+        assert conv.map_drugs("Fluticasone-Salmeterol Diskus (250/50)") == ["DRUG11"]
+        assert conv.map_drugs("Heparin") == []
+
     def test_antibiotic_filter(self):
         assert conv.is_antibiotic("Vancomycin", "IV", "MAIN")
         assert not conv.is_antibiotic("Erythromycin Ophth Oint", "BOTH EYES", "MAIN")
@@ -146,6 +152,7 @@ def test_build_records_end_to_end(mimic_dir):
     assert cs["qsofa"] == 2              # RR >= 22 and GCS < 15; no SBP charted
     assert "Sepsis, unspecified organism" in rec["encounter"]["notes"]
     assert {l["name"] for l in rec["labs"]} == {"Lactate", "Creatinine"}
+    assert rec["drug_ids"] == [] and rec["procedure_ids"] == ["PROC1"]  # pip-tazo is not in the app catalogue
 
 
 def test_committed_demo_file_is_importable():
@@ -160,6 +167,18 @@ def test_committed_demo_file_is_importable():
     for r in data["records"]:
         assert {d["disease_id"] for d in r["diseases"]} <= allowed_diseases
         assert set(r["clinical_state"]) <= set(importer.CLINICAL_STATE_KEYS)
+        assert set(r["drug_ids"]) <= set(conv.DRUG_TERMS)
+
+
+def test_demo_store_loads_mimic_patients(monkeypatch):
+    import demo_graph_store
+    monkeypatch.setenv("DEMO_INCLUDE_MIMIC", "1")
+    store = demo_graph_store.DemoGraphStore()
+    mimic = [p for p in store.patients.values() if p["source"] == "mimic_iv_demo"]
+    assert len(mimic) == 100 and len(store.patients) == 120
+    assert store.get_patient_clinical_state(mimic[0]["patient_id"])["sofa_score"] is not None
+    monkeypatch.setenv("DEMO_INCLUDE_MIMIC", "")
+    assert len(demo_graph_store.DemoGraphStore().patients) == 20
 
 
 # ------------------------------------------------------------------ importer
@@ -186,6 +205,7 @@ def test_importer_uses_dataset_source_doctor_and_all_state_fields(monkeypatch, m
     assert create["src"] == "mimic_iv_demo" and create["stay"] == 111
     visits = next(p for c, p in calls if "MERGE (p)-[:VISITS]->(doc)" in c)
     assert visits["doc"] == "DOC6"
+    assert any(p.get("xid") == "PROC1" for c, p in calls if "HAD_PROCEDURE" in c)
     state_cypher, state_params = next((c, p) for c, p in calls if "ClinicalState" in c)
     assert "c.sepsis3 = $sepsis3" in state_cypher and state_params["sofa_renal"] == 2
     assert state_params["antibiotics_active"] is True

@@ -22,6 +22,18 @@ python import_mimic_sample_patients.py --file data/mimic_iv_demo_patients.json
 The JSON is already committed, so if you skip regenerating it you only need the last command.
 The import is idempotent: it is keyed on `mimic_subject_id`.
 
+## See them without Neo4j (offline demo mode)
+
+```bash
+USE_GRAPH_DEMO=1 DEMO_INCLUDE_MIMIC=1 uvicorn api_server:app --port 8000
+USE_GRAPH_DEMO=1 DEMO_INCLUDE_MIMIC=1 python dashboard.py
+```
+
+![MIMIC-IV patient in the dashboard](img/mimic_patient_graph.png)
+
+Sign in as a clinician and type "MIMIC" in the patient search. The 100 patients are P21–P120,
+listed under **MIMIC patients**.
+
 ## Full MIMIC-IV (on your own machine)
 
 Put the PhysioNet download in a folder that holds `hosp/` and `icu/`, for example `data/mimic-iv/` (git-ignored), then:
@@ -43,6 +55,8 @@ The converter uses one patient per subject, taken from their **first ICU stay**,
 | `Patient` age and sex | `hosp.patients` | – |
 | `HAS_DISEASE` D1–D8 | `hosp.diagnoses_icd`, ICD-9/10 prefixes mapped to the seeded catalogue | – |
 | `HAS_SYMPTOM` | ICD symptom codes (ICD-10 `R*`, ICD-9 `78*`) | – |
+| `TREATED_WITH` drugs | Admission prescriptions matched by name to DRUG1–15 (lisinopril, metformin, albuterol, SSRIs, iron…) | – |
+| `HAD_PROCEDURE` | Lab tests in the admission (HbA1c, CBC, iron studies, glucose, urinalysis), plus BP monitoring when BP is charted | – |
 | `Encounter` notes | Care unit, length of stay, admission and discharge, top 5 diagnoses | – |
 | `Lab` | First-day worst lactate, creatinine, WBC, platelets, bilirubin and Hb, with reference ranges | `firstday/first_day_lab` |
 | `sofa_score` and `sofa_*` components | Labs, vitals, GCS, PaO2/FiO2, vasopressor rates, urine output | `score/sofa`, `firstday/first_day_sofa` |

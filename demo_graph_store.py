@@ -5,8 +5,13 @@ Supports reads, patient creation, document append, and violation sync for full d
 from __future__ import annotations
 
 import copy
+import json
+import os
+from pathlib import Path
 from datetime import date
 from typing import Any
+
+MIMIC_DEMO_FILE = Path(__file__).resolve().parent / "data" / "mimic_iv_demo_patients.json"
 
 # -------- Static seed (aligned with seed_data.py / sepsis_data.py) --------
 
@@ -467,9 +472,57 @@ class DemoGraphStore:
                 "labs": copy.deepcopy(details.get("labs", [])),
                 "uploaded_procedures": uploaded_procs,
             }
+        if os.getenv("DEMO_INCLUDE_MIMIC", "").strip().lower() in ("1", "true", "yes", "on"):
+            self._add_mimic_patients()
         self.violations = {}
         self._violations_synced = False
         self._upload_seq = 100
+
+    def _add_mimic_patients(self, path: Path = MIMIC_DEMO_FILE) -> int:
+        """Add the MIMIC-IV demo patients (mimic_iv_to_records.py output) as P21, P22, ..."""
+        if not path.is_file():
+            return 0
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        source = data.get("source") or "mimic_iv_demo"
+        added = 0
+        for rec in data.get("records") or []:
+            pid = self.next_patient_id()
+            mid = rec["mimic_subject_id"]
+            enc = rec.get("encounter") or {}
+            eid = f"E_MIMIC_{mid}"
+            doc = rec.get("doctor_id") if rec.get("doctor_id") in DOCTORS else "DOC9"
+            diseases = []
+            for d in rec.get("diseases") or []:
+                dd = DISEASES.get(d.get("disease_id") or "")
+                if dd:
+                    diseases.append({"id": dd["id"], "name": dd["name"], "icd10": dd["icd10"], "diagnosed_on": d.get("diagnosed_on")})
+            self.patients[pid] = {
+                "patient_id": pid,
+                "name": rec.get("display_name") or f"MIMIC-IV subject {mid}",
+                "age": rec.get("anchor_age"),
+                "sex": rec.get("gender"),
+                "source": source,
+                "mimic_subject_id": mid,
+                "diseases": diseases,
+                "symptoms": _symptom_entries(rec.get("symptoms") or []),
+                "drug_ids": [x for x in rec.get("drug_ids") or [] if x in DRUGS],
+                "procedure_ids": [x for x in rec.get("procedure_ids") or [] if x in PROCEDURES],
+                "clinical_state": copy.deepcopy(rec.get("clinical_state")),
+                "doctor_id": doc,
+                "notes": [{"id": f"N_MIMIC_{mid}", "text": enc.get("notes") or "", "date": enc.get("date") or ""}],
+                "appointments": [{
+                    "id": f"A_MIMIC_{mid}", "date": enc.get("date") or "", "reason": "ICU admission",
+                    "status": "completed", "hospital_id": "H1", "hospital_name": HOSPITALS["H1"]["name"],
+                }],
+                "encounters": [{"id": eid, "date": enc.get("date") or "", "type": "Inpatient ICU",
+                                "notes": enc.get("notes") or "", "doctor_id": doc}],
+                "labs": [{**lab, "id": f"L_MIMIC_{mid}_{i}", "encounter_id": eid}
+                         for i, lab in enumerate(rec.get("labs") or [])],
+                "uploaded_procedures": [],
+            }
+            added += 1
+        return added
 
     def patient_ids(self) -> frozenset[str]:
         return frozenset(self.patients.keys())

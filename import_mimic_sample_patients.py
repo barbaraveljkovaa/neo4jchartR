@@ -149,6 +149,17 @@ def import_record(rec: dict, source: str = SOURCE_TAG) -> tuple[str, str]:
                 continue
             _merge_disease(pid, did, d.get("diagnosed_on"))
 
+        for drug_id in rec.get("drug_ids") or []:
+            run_query(
+                "MATCH (p:Patient {id: $pid}), (d:Drug {id: $did}) MERGE (p)-[:TREATED_WITH]->(d) RETURN 1",
+                {"pid": pid, "did": drug_id},
+            )
+        for proc_id in rec.get("procedure_ids") or []:
+            run_query(
+                "MATCH (p:Patient {id: $pid}), (x:Procedure {id: $xid}) MERGE (p)-[:HAD_PROCEDURE]->(x) RETURN 1",
+                {"pid": pid, "xid": proc_id},
+            )
+
         for s in rec.get("symptoms") or []:
             if s:
                 _merge_symptom(pid, str(s))

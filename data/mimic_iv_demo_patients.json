@@ -19,6 +19,15 @@
      "diagnosed_on": "2180-07-23"
     }
    ],
+   "drug_ids": [
+    "DRUG3",
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [
     "Other ascites"
    ],
@@ -105,6 +114,12 @@
      "diagnosed_on": "2157-11-18"
     }
    ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2157-11-20",
@@ -184,6 +199,17 @@
      "disease_id": "D5",
      "diagnosed_on": "2110-04-11"
     }
+   ],
+   "drug_ids": [
+    "DRUG4",
+    "DRUG8",
+    "DRUG14"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Other specified retention of urine",
@@ -271,6 +297,16 @@
      "disease_id": "D1",
      "diagnosed_on": "2156-04-12"
     }
+   ],
+   "drug_ids": [
+    "DRUG9",
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Septic shock",
@@ -364,6 +400,18 @@
      "diagnosed_on": "2141-05-22"
     }
    ],
+   "drug_ids": [
+    "DRUG6",
+    "DRUG8",
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Cardiogenic shock",
     "Other shock",
@@ -456,6 +504,12 @@
    "anchor_age": 48,
    "doctor_id": "DOC9",
    "diseases": [],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2196-04-14",
@@ -535,6 +589,14 @@
    "anchor_age": 64,
    "doctor_id": "DOC6",
    "diseases": [],
+   "drug_ids": [
+    "DRUG4"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2154-01-02",
@@ -618,6 +680,13 @@
      "disease_id": "D1",
      "diagnosed_on": "2137-02-24"
     }
+   ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [],
    "encounter": {
@@ -719,6 +788,15 @@
      "diagnosed_on": "2196-02-24"
     }
    ],
+   "drug_ids": [
+    "DRUG1"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Cardiogenic shock"
    ],
@@ -813,6 +891,15 @@
      "diagnosed_on": "2111-01-15"
     }
    ],
+   "drug_ids": [
+    "DRUG1"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2111-01-17",
@@ -896,6 +983,14 @@
      "disease_id": "D3",
      "diagnosed_on": "2141-12-17"
     }
+   ],
+   "drug_ids": [
+    "DRUG4"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [],
    "encounter": {
@@ -984,6 +1079,14 @@
      "disease_id": "D7",
      "diagnosed_on": "2186-11-12"
     }
+   ],
+   "drug_ids": [
+    "DRUG5"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [],
    "encounter": {
@@ -1089,6 +1192,18 @@
      "diagnosed_on": "2174-12-04"
     }
    ],
+   "drug_ids": [
+    "DRUG1",
+    "DRUG12"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Dysphagia, oropharyngeal phase",
     "Tachycardia, unspecified",
@@ -1184,6 +1299,16 @@
      "disease_id": "D7",
      "diagnosed_on": "2130-10-26"
     }
+   ],
+   "drug_ids": [
+    "DRUG5",
+    "DRUG7",
+    "DRUG10"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [],
    "encounter": {
@@ -1281,6 +1406,17 @@
      "diagnosed_on": "2132-12-12"
     }
    ],
+   "drug_ids": [
+    "DRUG1",
+    "DRUG2"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Epistaxis"
    ],
@@ -1366,6 +1502,14 @@
      "disease_id": "D7",
      "diagnosed_on": "2149-10-01"
     }
+   ],
+   "drug_ids": [
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [
     "Hypoxemia"
@@ -1456,6 +1600,13 @@
    "anchor_age": 40,
    "doctor_id": "DOC9",
    "diseases": [],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2144-10-29",
@@ -1535,6 +1686,12 @@
    "anchor_age": 52,
    "doctor_id": "DOC6",
    "diseases": [],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Other ascites"
    ],
@@ -1633,6 +1790,15 @@
      "diagnosed_on": "2137-08-10"
     }
    ],
+   "drug_ids": [
+    "DRUG2",
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2137-08-10",
@@ -1704,6 +1870,13 @@
    "anchor_age": 48,
    "doctor_id": "DOC9",
    "diseases": [],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2167-11-07",
@@ -1787,6 +1960,15 @@
      "disease_id": "D7",
      "diagnosed_on": "2136-04-10"
     }
+   ],
+   "drug_ids": [
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [],
    "encounter": {
@@ -1880,6 +2062,15 @@
      "diagnosed_on": "2146-06-10"
     }
    ],
+   "drug_ids": [
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Hypovolemic shock",
     "Severe sepsis with septic shock",
@@ -1972,6 +2163,15 @@
    "anchor_age": 59,
    "doctor_id": "DOC6",
    "diseases": [],
+   "drug_ids": [
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2129-04-06",
@@ -2059,6 +2259,12 @@
    "anchor_age": 43,
    "doctor_id": "DOC9",
    "diseases": [],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2145-09-28",
@@ -2138,6 +2344,16 @@
    "anchor_age": 26,
    "doctor_id": "DOC9",
    "diseases": [],
+   "drug_ids": [
+    "DRUG4"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2110-11-30",
@@ -2225,6 +2441,15 @@
    "anchor_age": 28,
    "doctor_id": "DOC6",
    "diseases": [],
+   "drug_ids": [
+    "DRUG4",
+    "DRUG14"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [
     "Flatulence, eructation, and gas pain"
    ],
@@ -2314,6 +2539,13 @@
      "disease_id": "D7",
      "diagnosed_on": "2174-05-26"
     }
+   ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Retention of urine, unspecified",
@@ -2414,6 +2646,16 @@
      "diagnosed_on": "2153-09-17"
     }
    ],
+   "drug_ids": [
+    "DRUG2",
+    "DRUG4"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2153-09-19",
@@ -2505,6 +2747,15 @@
      "disease_id": "D7",
      "diagnosed_on": "2155-12-02"
     }
+   ],
+   "drug_ids": [
+    "DRUG8",
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [
     "Bacteremia",
@@ -2605,6 +2856,15 @@
      "diagnosed_on": "2147-12-30"
     }
    ],
+   "drug_ids": [
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Retention of urine, unspecified"
    ],
@@ -2691,6 +2951,15 @@
      "diagnosed_on": "2146-12-15"
     }
    ],
+   "drug_ids": [
+    "DRUG4",
+    "DRUG14"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2146-12-15",
@@ -2774,6 +3043,18 @@
      "disease_id": "D1",
      "diagnosed_on": "2140-03-22"
     }
+   ],
+   "drug_ids": [
+    "DRUG1",
+    "DRUG7",
+    "DRUG10"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [],
    "encounter": {
@@ -2875,6 +3156,16 @@
      "diagnosed_on": "2176-11-25"
     }
    ],
+   "drug_ids": [
+    "DRUG1",
+    "DRUG8",
+    "DRUG12"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2176-11-26",
@@ -2954,6 +3245,14 @@
    "anchor_age": 52,
    "doctor_id": "DOC6",
    "diseases": [],
+   "drug_ids": [
+    "DRUG4"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2114-06-20",
@@ -3041,6 +3340,16 @@
      "disease_id": "D1",
      "diagnosed_on": "2166-08-21"
     }
+   ],
+   "drug_ids": [
+    "DRUG4",
+    "DRUG14"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [],
    "encounter": {
@@ -3130,6 +3439,18 @@
      "diagnosed_on": "2146-10-08"
     }
    ],
+   "drug_ids": [
+    "DRUG4",
+    "DRUG5",
+    "DRUG14"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2146-10-09",
@@ -3214,6 +3535,15 @@
      "diagnosed_on": "2125-02-27"
     }
    ],
+   "drug_ids": [
+    "DRUG4",
+    "DRUG14"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2125-02-27",
@@ -3293,6 +3623,12 @@
    "anchor_age": 78,
    "doctor_id": "DOC9",
    "diseases": [],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [
     "Gas pain"
    ],
@@ -3395,6 +3731,18 @@
      "diagnosed_on": "2186-09-15"
     }
    ],
+   "drug_ids": [
+    "DRUG1",
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2186-09-15",
@@ -3495,6 +3843,16 @@
      "diagnosed_on": "2176-11-14"
     }
    ],
+   "drug_ids": [
+    "DRUG7",
+    "DRUG8",
+    "DRUG10"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [
     "Anuria and oliguria",
     "Hesitancy of micturition",
@@ -3587,6 +3945,16 @@
      "diagnosed_on": "2142-05-10"
     }
    ],
+   "drug_ids": [
+    "DRUG2"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Aphasia",
     "Facial weakness"
@@ -3673,6 +4041,13 @@
      "disease_id": "D2",
      "diagnosed_on": "2178-07-03"
     }
+   ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [],
    "encounter": {
@@ -3761,6 +4136,14 @@
      "disease_id": "D2",
      "diagnosed_on": "2185-06-16"
     }
+   ],
+   "drug_ids": [
+    "DRUG6"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [],
    "encounter": {
@@ -3858,6 +4241,17 @@
      "diagnosed_on": "2116-06-26"
     }
    ],
+   "drug_ids": [
+    "DRUG7",
+    "DRUG10"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Urinary incontinence, unspecified",
     "Retention of urine, unspecified",
@@ -3953,6 +4347,13 @@
      "disease_id": "D1",
      "diagnosed_on": "2133-12-18"
     }
+   ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Septic shock",
@@ -4055,6 +4456,15 @@
      "diagnosed_on": "2154-04-24"
     }
    ],
+   "drug_ids": [
+    "DRUG12"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Aphasia",
     "Chest pain, unspecified"
@@ -4137,6 +4547,19 @@
      "disease_id": "D1",
      "diagnosed_on": "2167-05-03"
     }
+   ],
+   "drug_ids": [
+    "DRUG4",
+    "DRUG8",
+    "DRUG14",
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [],
    "encounter": {
@@ -4222,6 +4645,15 @@
      "diagnosed_on": "2141-07-30"
     }
    ],
+   "drug_ids": [
+    "DRUG12",
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2141-07-31",
@@ -4297,6 +4729,13 @@
      "disease_id": "D1",
      "diagnosed_on": "2184-10-08"
     }
+   ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Aphasia",
@@ -4394,6 +4833,18 @@
      "disease_id": "D3",
      "diagnosed_on": "2153-03-27"
     }
+   ],
+   "drug_ids": [
+    "DRUG5",
+    "DRUG8",
+    "DRUG11"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Severe sepsis with septic shock",
@@ -4494,6 +4945,19 @@
      "diagnosed_on": "2118-11-15"
     }
    ],
+   "drug_ids": [
+    "DRUG1",
+    "DRUG4",
+    "DRUG8",
+    "DRUG12"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2118-11-16",
@@ -4578,6 +5042,17 @@
      "diagnosed_on": "2180-02-15"
     }
    ],
+   "drug_ids": [
+    "DRUG4",
+    "DRUG14"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2180-02-21",
@@ -4661,6 +5136,15 @@
      "disease_id": "D1",
      "diagnosed_on": "2120-01-30"
     }
+   ],
+   "drug_ids": [
+    "DRUG4",
+    "DRUG14"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [],
    "encounter": {
@@ -4749,6 +5233,17 @@
      "disease_id": "D1",
      "diagnosed_on": "2187-02-10"
     }
+   ],
+   "drug_ids": [
+    "DRUG5",
+    "DRUG8",
+    "DRUG13"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Jaundice, unspecified, not of newborn",
@@ -4845,6 +5340,14 @@
      "diagnosed_on": "2182-01-07"
     }
    ],
+   "drug_ids": [
+    "DRUG7"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2182-01-07",
@@ -4929,6 +5432,14 @@
      "diagnosed_on": "2169-01-15"
     }
    ],
+   "drug_ids": [
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2169-01-15",
@@ -5012,6 +5523,16 @@
      "disease_id": "D7",
      "diagnosed_on": "2135-01-15"
     }
+   ],
+   "drug_ids": [
+    "DRUG1",
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Cardiogenic shock",
@@ -5125,6 +5646,18 @@
      "diagnosed_on": "2153-02-13"
     }
    ],
+   "drug_ids": [
+    "DRUG5",
+    "DRUG8",
+    "DRUG9"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Loss of weight"
    ],
@@ -5226,6 +5759,19 @@
      "disease_id": "D7",
      "diagnosed_on": "2150-03-11"
     }
+   ],
+   "drug_ids": [
+    "DRUG4",
+    "DRUG8",
+    "DRUG14"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Other alteration of consciousness",
@@ -5335,6 +5881,17 @@
      "diagnosed_on": "2189-06-09"
     }
    ],
+   "drug_ids": [
+    "DRUG8",
+    "DRUG9",
+    "DRUG11"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Severe sepsis with septic shock"
    ],
@@ -5428,6 +5985,18 @@
      "disease_id": "D1",
      "diagnosed_on": "2131-02-27"
     }
+   ],
+   "drug_ids": [
+    "DRUG8",
+    "DRUG9",
+    "DRUG11",
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Septic shock",
@@ -5538,6 +6107,18 @@
      "diagnosed_on": "2161-11-15"
     }
    ],
+   "drug_ids": [
+    "DRUG1",
+    "DRUG4",
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2161-11-19",
@@ -5634,6 +6215,16 @@
      "diagnosed_on": "2113-09-12"
     }
    ],
+   "drug_ids": [
+    "DRUG5",
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Other dysphagia",
     "Chest pain, unspecified",
@@ -5722,6 +6313,15 @@
      "disease_id": "D6",
      "diagnosed_on": "2116-12-03"
     }
+   ],
+   "drug_ids": [
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Tachycardia, unspecified"
@@ -5825,6 +6425,18 @@
      "diagnosed_on": "2172-03-12"
     }
    ],
+   "drug_ids": [
+    "DRUG5",
+    "DRUG8",
+    "DRUG11",
+    "DRUG13"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Other dysphagia"
    ],
@@ -5902,6 +6514,12 @@
      "disease_id": "D1",
      "diagnosed_on": "2181-10-13"
     }
+   ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [],
    "encounter": {
@@ -5991,6 +6609,17 @@
      "diagnosed_on": "2189-09-10"
     }
    ],
+   "drug_ids": [
+    "DRUG1",
+    "DRUG2",
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Hypoxemia"
    ],
@@ -6076,6 +6705,13 @@
      "disease_id": "D1",
      "diagnosed_on": "2187-05-18"
     }
+   ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [],
    "encounter": {
@@ -6169,6 +6805,18 @@
      "diagnosed_on": "2125-06-17"
     }
    ],
+   "drug_ids": [
+    "DRUG2",
+    "DRUG4",
+    "DRUG12",
+    "DRUG14"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2125-06-17",
@@ -6240,6 +6888,13 @@
    "anchor_age": 66,
    "doctor_id": "DOC9",
    "diseases": [],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Retention of urine, unspecified"
    ],
@@ -6321,6 +6976,16 @@
      "disease_id": "D5",
      "diagnosed_on": "2171-11-07"
     }
+   ],
+   "drug_ids": [
+    "DRUG1",
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [],
    "encounter": {
@@ -6409,6 +7074,17 @@
      "disease_id": "D5",
      "diagnosed_on": "2137-06-19"
     }
+   ],
+   "drug_ids": [
+    "DRUG5",
+    "DRUG9"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [],
    "encounter": {
@@ -6502,6 +7178,14 @@
      "diagnosed_on": "2113-08-25"
     }
    ],
+   "drug_ids": [
+    "DRUG12"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2113-08-25",
@@ -6589,6 +7273,14 @@
      "disease_id": "D2",
      "diagnosed_on": "2117-04-11"
     }
+   ],
+   "drug_ids": [
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [],
    "encounter": {
@@ -6682,6 +7374,14 @@
      "diagnosed_on": "2137-10-08"
     }
    ],
+   "drug_ids": [
+    "DRUG1"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2137-10-09",
@@ -6765,6 +7465,14 @@
      "disease_id": "D7",
      "diagnosed_on": "2125-09-25"
     }
+   ],
+   "drug_ids": [
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [],
    "encounter": {
@@ -6854,6 +7562,15 @@
      "diagnosed_on": "2201-07-07"
     }
    ],
+   "drug_ids": [
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2201-07-07",
@@ -6938,6 +7655,12 @@
      "diagnosed_on": "2119-10-26"
     }
    ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2119-10-26",
@@ -7017,6 +7740,16 @@
    "anchor_age": 45,
    "doctor_id": "DOC9",
    "diseases": [],
+   "drug_ids": [
+    "DRUG4",
+    "DRUG14",
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [
     "Other convulsions"
    ],
@@ -7102,6 +7835,18 @@
      "disease_id": "D7",
      "diagnosed_on": "2142-07-31"
     }
+   ],
+   "drug_ids": [
+    "DRUG5",
+    "DRUG8",
+    "DRUG9",
+    "DRUG13"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [],
    "encounter": {
@@ -7194,6 +7939,15 @@
      "disease_id": "D3",
      "diagnosed_on": "2201-10-30"
     }
+   ],
+   "drug_ids": [
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Other convulsions",
@@ -7289,6 +8043,16 @@
      "disease_id": "D1",
      "diagnosed_on": "2123-02-20"
     }
+   ],
+   "drug_ids": [
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Other shock",
@@ -7390,6 +8154,14 @@
      "diagnosed_on": "2160-11-08"
     }
    ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Syncope and collapse"
    ],
@@ -7443,6 +8215,14 @@
      "disease_id": "D1",
      "diagnosed_on": "2113-08-04"
     }
+   ],
+   "drug_ids": [
+    "DRUG12"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [
     "Tachycardia, unspecified",
@@ -7538,6 +8318,13 @@
      "disease_id": "D7",
      "diagnosed_on": "2137-10-12"
     }
+   ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Septic shock"
@@ -7637,6 +8424,12 @@
      "diagnosed_on": "2143-03-22"
     }
    ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2143-03-22",
@@ -7728,6 +8521,16 @@
      "disease_id": "D2",
      "diagnosed_on": "2120-05-12"
     }
+   ],
+   "drug_ids": [
+    "DRUG2"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [],
    "encounter": {
@@ -7824,6 +8627,16 @@
      "disease_id": "D7",
      "diagnosed_on": "2116-02-27"
     }
+   ],
+   "drug_ids": [
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Severe sepsis without septic shock",
@@ -7925,6 +8738,13 @@
      "diagnosed_on": "2157-07-01"
     }
    ],
+   "drug_ids": [],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Altered mental status"
    ],
@@ -8006,6 +8826,15 @@
      "disease_id": "D2",
      "diagnosed_on": "2117-03-14"
     }
+   ],
+   "drug_ids": [
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Severe sepsis with septic shock",
@@ -8110,6 +8939,20 @@
      "diagnosed_on": "2177-07-14"
     }
    ],
+   "drug_ids": [
+    "DRUG5",
+    "DRUG7",
+    "DRUG10",
+    "DRUG12",
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2177-07-14",
@@ -8209,6 +9052,16 @@
      "disease_id": "D7",
      "diagnosed_on": "2185-01-17"
     }
+   ],
+   "drug_ids": [
+    "DRUG8",
+    "DRUG9"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Septic shock",
@@ -8317,6 +9170,16 @@
      "diagnosed_on": "2115-09-27"
     }
    ],
+   "drug_ids": [
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Oliguria and anuria",
     "Other ascites",
@@ -8419,6 +9282,17 @@
      "disease_id": "D1",
      "diagnosed_on": "2148-09-10"
     }
+   ],
+   "drug_ids": [
+    "DRUG2",
+    "DRUG8",
+    "DRUG12"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Dysphagia, unspecified",
@@ -8523,6 +9397,14 @@
      "diagnosed_on": "2187-07-29"
     }
    ],
+   "drug_ids": [
+    "DRUG5"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2187-07-29",
@@ -8610,6 +9492,17 @@
      "disease_id": "D7",
      "diagnosed_on": "2131-05-22"
     }
+   ],
+   "drug_ids": [
+    "DRUG4",
+    "DRUG9"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Cardiogenic shock",
@@ -8715,6 +9608,17 @@
      "diagnosed_on": "2140-01-23"
     }
    ],
+   "drug_ids": [
+    "DRUG8"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC2",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
+   ],
    "symptoms": [
     "Cachexia",
     "Anuria and oliguria",
@@ -8807,6 +9711,14 @@
    "anchor_age": 57,
    "doctor_id": "DOC6",
    "diseases": [],
+   "drug_ids": [
+    "DRUG5"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
+   ],
    "symptoms": [],
    "encounter": {
     "date": "2115-12-28",
@@ -8898,6 +9810,15 @@
      "disease_id": "D1",
      "diagnosed_on": "2134-09-07"
     }
+   ],
+   "drug_ids": [
+    "DRUG1",
+    "DRUG12"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC9"
    ],
    "symptoms": [],
    "encounter": {
@@ -8994,6 +9915,18 @@
      "disease_id": "D8",
      "diagnosed_on": "2148-01-23"
     }
+   ],
+   "drug_ids": [
+    "DRUG3",
+    "DRUG8",
+    "DRUG15"
+   ],
+   "procedure_ids": [
+    "PROC1",
+    "PROC7",
+    "PROC8",
+    "PROC9",
+    "PROC10"
    ],
    "symptoms": [
     "Abnormal coagulation profile",

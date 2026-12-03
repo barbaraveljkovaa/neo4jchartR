@@ -113,6 +113,41 @@ SEPSIS_ICD_PREFIXES = {10: ("A40", "A41", "R652"), 9: ("0380", "0381", "0382", "
 SYMPTOM_ICD_PREFIXES = {10: ("R",), 9: ("78",)}
 
 
+# App drug catalogue (seed_data.py DRUG1-15) <- substrings of MIMIC prescriptions.drug (lower case).
+# Checked in order; a prescription can map to several app drugs (e.g. sertraline -> SSRI + Sertraline).
+DRUG_TERMS: dict[str, tuple[str, ...]] = {
+    "DRUG1": ("lisinopril",),
+    "DRUG2": ("metformin",),
+    "DRUG3": ("fluticasone propionate 110", "flovent", "beclomethasone", "budesonide", "mometasone inh", "qvar"),
+    "DRUG4": ("ketorolac", "naproxen", "ibuprofen", "celecoxib", "meloxicam", "indomethacin", "diclofenac"),
+    "DRUG5": ("sertraline", "citalopram", "fluoxetine", "paroxetine", "fluvoxamine"),
+    "DRUG6": ("amoxicillin",),
+    "DRUG7": ("ferrous", "iron sucrose", "ferric", "polysaccharide iron"),
+    "DRUG8": ("albuterol",),
+    "DRUG9": ("azithromycin",),
+    "DRUG10": ("ferrous sulfate",),
+    "DRUG11": ("salmeterol", "formoterol", "advair", "symbicort", "vilanterol"),
+    "DRUG12": ("amlodipine",),
+    "DRUG13": ("sertraline",),
+    "DRUG14": ("ibuprofen",),
+    "DRUG15": ("omeprazole",),
+}
+# App procedures evidenced by MIMIC lab tests (whole admission) or ICU charting.
+PROCEDURE_LAB_ITEMS: dict[str, set[int]] = {
+    "PROC2": {50852},                        # % Hemoglobin A1c
+    "PROC7": {51301, 51279, 51222},          # CBC: WBC, RBC, hemoglobin
+    "PROC8": {50924, 50952, 50998},          # ferritin, iron, transferrin
+    "PROC9": {50931, 50809},                 # glucose (chem / blood gas)
+    "PROC10": {51491, 51498, 51486},         # urinalysis pH, specific gravity, leukocytes
+}
+PROC_BP_MONITORING = "PROC1"                 # any charted arterial / non-invasive BP
+
+
+def map_drugs(drug: str) -> list[str]:
+    d = (drug or "").lower()
+    return [did for did, terms in DRUG_TERMS.items() if any(t in d for t in terms)]
+
+
 # ---------------------------------------------------------------- helpers
 def _ts(s: str | None) -> datetime | None:
     if not s:
@@ -300,10 +335,17 @@ def build_records(mimic_dir: Path, limit: int | None = None) -> list[dict]:
         if _in(t, st["_in"], st["_in"] + FIRST_DAY):
             chart[sid][item].append((t, _num(r["valuenum"]), r["value"]))
 
+    lab_procs_by_item = {i: pid for pid, items in PROCEDURE_LAB_ITEMS.items() for i in items}
+    procedures: dict[str, set[str]] = defaultdict(set)
     labs: dict[str, list[dict]] = defaultdict(list)
     for r in _rows(mimic_dir, "hosp/labevents"):
         s = r["subject_id"]
-        if s not in wanted or int(r["itemid"]) not in LAB_ITEMS:
+        if s not in wanted:
+            continue
+        item = int(r["itemid"])
+        if item in lab_procs_by_item and r["hadm_id"] == stays[s]["hadm_id"]:
+            procedures[s].add(lab_procs_by_item[item])
+        if item not in LAB_ITEMS:
             continue
         st = stays[s]
         t = _ts(r["charttime"])
@@ -335,7 +377,10 @@ def build_records(mimic_dir: Path, limit: int | None = None) -> list[dict]:
             has_urine.add(sid)
 
     abx: dict[str, list[tuple[datetime, datetime | None, str]]] = defaultdict(list)
+    drugs: dict[str, set[str]] = defaultdict(set)
     for r in _rows(mimic_dir, "hosp/prescriptions"):
+        if r["hadm_id"] in hadm_ids and r["hadm_id"] == stays[r["subject_id"]]["hadm_id"]:
+            drugs[r["subject_id"]].update(map_drugs(r["drug"]))
         if r["hadm_id"] in hadm_ids and is_antibiotic(r["drug"], r["route"], r["drug_type"]):
             t = _ts(r["starttime"])
             if t:
@@ -508,6 +553,9 @@ def build_records(mimic_dir: Path, limit: int | None = None) -> list[dict]:
             "anchor_age": int(pat["anchor_age"]) if pat.get("anchor_age") else None,
             "doctor_id": "DOC6" if suspected else "DOC9",
             "diseases": diseases,
+            "drug_ids": sorted(drugs[s], key=lambda x: int(x[4:])),
+            "procedure_ids": sorted(procedures[s] | ({PROC_BP_MONITORING} if map_vals or sbp_vals else set()),
+                                    key=lambda x: int(x[4:])),
             "symptoms": symptoms[:8],
             "encounter": {"date": st["intime"][:10], "type": "icu", "notes": notes},
             "labs": lab_out,
