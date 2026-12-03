@@ -28,6 +28,110 @@ The seed creates **actual clinical treatment data** (not only structure) so the 
 **New query helpers in `neo4j_ops.py`:**  
 `get_patient_full_journey(patient_id)`, `get_patient_labs(patient_id)`, `get_patient_procedures(patient_id)`, `get_patient_drugs(patient_id)`, `get_patient_encounters(patient_id)`, `get_doctor_patient_cases(doctor_id)`.
 
+## Real patients from MIMIC-IV
+
+100 real, de-identified ICU patients from the open MIMIC-IV demo ship in `data/mimic_iv_demo_patients.json`.
+Each comes with first-day SOFA and Sepsis-3 values computed with MIT-LCP mimic-code logic. Load them with:
+
+```bash
+python import_mimic_sample_patients.py --file data/mimic_iv_demo_patients.json
+```
+
+Without Neo4j configured, the dashboard shows these real patients by default. See [docs/MIMIC_IV.md](docs/MIMIC_IV.md) to regenerate them or to use your own credentialed MIMIC-IV.
+
+## Clinical holds (context-aware protocols)
+
+The disease protocols are outpatient standards, so `clinical_holds.py` lists when a recommendation must be withheld because of the patient's current clinical state. For example: an ACE inhibitor with MAP < 65, on vasopressors or in kidney injury; metformin in shock, sepsis, with lactate ≥ 2 or creatinine ≥ 1.5; NSAIDs in kidney injury or with low platelets; iron during infection; spirometry during critical illness.
+
+A held item is not counted as a violation. It shows as a green "Held appropriately" node, and in the Patient Summary, with its evidence and reason. `check_patient_compliance(..., apply_clinical_holds=False)` gives the plain protocol check; the benchmark uses it so its answer key is unchanged.
+
+## Alert triage
+
+`alert_triage.py` ranks every alert by clinical urgency, so the dashboard shows the most dangerous gaps first:
+
+- **Urgent:** possible sepsis without antibiotics; hypotension without vasopressors when MAP < 55, lactate ≥ 4 or infection is present.
+- **Important:** cultures not drawn before antibiotics; moderate hypotension; a missing antibiotic for pneumonia; organ dysfunction without a documented infection.
+- **Routine:** chronic-disease protocol items.
+
+The Patient Summary lists the top 3 alerts with a badge and the reason for their priority; the rest are folded under "N more alerts". In the graph, urgent alerts are large and red, important ones amber, and routine ones small and grey.
+
+## ICU trends (real charted data)
+
+For MIMIC-IV patients, the **Clinical Timeline** shows the first 72 hours of the ICU stay as charted, in place
+of the simulated course used for the synthetic patients:
+
+- **Vital signs:** MAP, heart rate, SpO₂ and temperature, every reading, with the alert threshold drawn as a
+  dashed line (MAP 65, HR 100, SpO₂ 92, temperature 36–38 °C). Readings past it are marked red.
+- **Lactate:** every measurement from 6 h before ICU admission, with 2 and 4 mmol/L lines and whether it is clearing.
+- **Treatments & cultures:** vasopressor infusions with peak dose, antibiotic courses and culture draws
+  (red = positive) on the same time axis, with the time to the first antibiotic.
+
+The time axis is hours from ICU admission, so the charts line up with each other and with the first-24 h
+values the alerts use. Data comes from `data/mimic_iv_demo_trends.json` (written by `mimic_iv_to_records.py`,
+loaded by `icu_trends.py`, served in `GET /patient-timeline/{id}` as `icu_trends`).
+
+![ICU trends for a MIMIC-IV patient in septic shock](docs/img/icu_trends.png)
+
+## 12-lead ECG (MIMIC-IV-ECG)
+
+The timeline also shows a real 12-lead ECG for 92 of the 100 MIMIC-IV patients: the recording closest to
+ICU admission, from MIMIC-IV-ECG v1.0 (open access, ODbL). It is drawn on standard paper (25 mm/s,
+10 mm/mV, four 2.5 s columns and a 10 s lead II rhythm strip), next to:
+
+- the ECG cart's machine read (unconfirmed computer interpretation);
+- heart rate, PR, QRS, QT and QTc (Bazett) and the QRS axis, each flagged when out of range;
+- a warning when the QTc is prolonged and a QT-prolonging antibiotic (macrolide, fluoroquinolone) is being
+  given or starts later;
+- a marker on the treatments chart at the time of the ECG.
+
+`mimic_ecg.py` builds `data/mimic_iv_demo_ecg.json` (2.8 MB); `python mimic_ecg.py --download-metadata` fetches
+the metadata first. See [docs/MIMIC_IV.md](docs/MIMIC_IV.md).
+
+![12-lead ECG in the timeline](docs/img/ecg.png)
+
+## Graph view
+
+![Graph view with an alert's detail card](docs/img/graph_view.png)
+
+- **Layout:** the selected patient sits in the centre. Their diagnoses, symptoms, alerts, doctor and
+  clinical state are on a ring around them, grouped by type. Facts linked indirectly, such as protocol
+  drugs, are on an outer ring. The layout is the same every time.
+- **Colours:** red edges are open alerts and green edges are recommendations that were appropriately held.
+- **Details:** clicking a node opens a card with its key facts, the protocol's rationale and its
+  connections. Clicking a connection moves to that node. Hovering shows a short summary.
+
+## Graph vs FHIR
+
+**Graph vs FHIR** in the filter bar opens a side-by-side test. It stores the same patients as a property
+graph and as FHIR R4 resources, then asks six clinical questions both ways:
+
+- All six answers match.
+- FHIR ties on one patient's record (`$everything`) and on a fixed cohort filter (`_has`).
+- Questions across patients (protocol gaps, similar patients, alerts by doctor, links between two patients)
+  take one graph query but several FHIR requests, with the joining done on the client. The request count
+  grows with the number of patients.
+
+Method, results and limits are in [docs/GRAPH_VS_FHIR.md](docs/GRAPH_VS_FHIR.md). `GET /fhir-export` returns the
+patients as a FHIR transaction Bundle.
+
+## Context formats: does graph-shaped context help the LLM?
+
+**Context formats** in the filter bar shows the results of `context_format_benchmark.py`. It gives the
+same facts to the model in five formats: graph, nested per-patient JSON, a FHIR Bundle, CSV tables and
+shuffled lines. Answers are scored against exact answers: 320 questions at 15, 40 and 100 patients,
+two models, 3,200 answers.
+
+| | Graph | Nested JSON | Tables | FHIR | Shuffled lines |
+|---|---|---|---|---|---|
+| F1 | 63.7 | 62.9 | 57.8 | 56.8 | 47.6 |
+
+- Nested JSON is equivalent to the graph (−0.8 points, 95% CI −2.9 to +1.2), so grouping explains the
+  old gap.
+- The graph beats FHIR and tables overall.
+- The graph clearly leads JSON only on what two patients have in common.
+
+Details and limits are in [docs/CONTEXT_FORMATS.md](docs/CONTEXT_FORMATS.md).
+
 ## Setup
 
 1. **Virtual environment and dependencies:**

@@ -32,6 +32,7 @@ from neo4j_ops import (
     patient_exists,
 )
 from ai_compliance import check_patient_compliance
+from icu_trends import get_ecg, get_icu_trends
 from neo4j_config import USE_GRAPH_DEMO
 
 
@@ -466,9 +467,14 @@ def patient_timeline_endpoint(patient_id: str):
     if cs.get("cultures_ordered"):
         events.append({"type": "treatment", "label": "Blood cultures ordered", "date": None, "ref_id": None, "ref_node_type": "LabCheck", "hour_index": 1})
 
+    icu_trends = get_icu_trends(raw.get("mimic_subject_id"))
+
     return {
         "patient_id": pid,
         "patient_name": raw.get("patient_name") or pid,
+        # real charted data (MIMIC-IV patients only); the 6-point "vitals" below are simulated
+        "icu_trends": icu_trends,
+        "ecg": get_ecg(raw.get("mimic_subject_id")),
         "age": raw.get("age"),
         "sex": raw.get("sex"),
         "diseases": raw.get("diseases") or [],
@@ -500,6 +506,56 @@ def benchmark_endpoint():
         return run_clinical_benchmark()
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+_GRAPH_VS_FHIR_CACHE: dict = {}
+
+
+@app.get("/graph-vs-fhir")
+def graph_vs_fhir_endpoint():
+    """
+    The same patients stored as a property graph and as FHIR R4 resources, asked the same clinical
+    questions: answers must match; cost is compared in requests, resources moved and client-side joins.
+    Uses the demo store's patients (the data both models are built from); cached per patient set.
+    """
+    try:
+        from graph_demo_data import get_demo_store
+        from graph_vs_fhir import run_comparison
+
+        store = get_demo_store()
+        key = (store.patient_set, len(store.patients))
+        if key not in _GRAPH_VS_FHIR_CACHE:
+            _GRAPH_VS_FHIR_CACHE[key] = run_comparison(store)
+        return _GRAPH_VS_FHIR_CACHE[key]
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/context-format-benchmark")
+def context_format_benchmark_endpoint():
+    """
+    Saved results of context_format_benchmark.py: the same facts given to the LLM as graph, nested JSON,
+    FHIR, tables or shuffled flat lines; answers scored against exact answers. Not run live (it calls the
+    LLM hundreds of times): run the script to refresh.
+    """
+    from pathlib import Path
+    import json as _json
+
+    path = Path(__file__).resolve().parent / "data" / "context_format_results.json"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="No results yet: run python context_format_benchmark.py")
+    return _json.loads(path.read_text(encoding="utf-8"))
+
+
+@app.get("/fhir-export")
+def fhir_export_endpoint():
+    """All demo patients as a FHIR R4 transaction Bundle (load it into any FHIR server)."""
+    from graph_demo_data import get_demo_store
+    from graph_vs_fhir import _store_facts, build_fhir, transaction_bundle
+
+    facts = _store_facts(get_demo_store())
+    ids = sorted(facts["patients"], key=lambda x: int(x[1:]))
+    return transaction_bundle(build_fhir(facts, ids))
 
 
 @app.get("/patients-sync")
@@ -545,6 +601,9 @@ def root():
             "GET  /benchmark": "Run live heuristic benchmark -> scores + test case table",
             "GET  /patients-sync": "All patients + relationships for graph/filter sync",
             "GET  /patient-graph/{patient_id}": "Patient-scoped vis subgraph (backend-enforced)",
+            "GET  /graph-vs-fhir": "Same clinical questions on the graph and on FHIR R4: answers and cost",
+            "GET  /fhir-export": "All patients as a FHIR R4 transaction Bundle",
+            "GET  /context-format-benchmark": "LLM answers with graph vs JSON vs FHIR vs table vs flat context",
         },
         "docs": "/docs",
     }

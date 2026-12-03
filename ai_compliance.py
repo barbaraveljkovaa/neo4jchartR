@@ -3,6 +3,7 @@ AI-guided compliance checker: compares actual patient treatments with protocol g
 Flags violations (wrong drug, missing procedure, etc.) and calculates compliance scores per doctor.
 Uses existing neo4j_ops for all Neo4j reads (no hard-coded data).
 """
+from clinical_holds import default_state_loader, drug_hold, procedure_hold
 from neo4j_ops import (
     get_patients_with_diseases,
     get_protocol_for_disease,
@@ -11,10 +12,16 @@ from neo4j_ops import (
 )
 
 
-def check_patient_compliance(patient_id: str, patient_name: str, disease_id: str, disease_name: str):
+def check_patient_compliance(patient_id: str, patient_name: str, disease_id: str, disease_name: str,
+                             apply_clinical_holds: bool = True, clinical_state: dict | None = None):
     """
     Compare one patient's treatments for one disease against the protocol.
-    Returns dict with: compliant (bool), violations (list of strings), recommended_*, actual_*.
+    Returns dict with: compliant (bool), violations (list of strings), holds (list), recommended_*, actual_*.
+
+    With apply_clinical_holds (default), a recommended drug or procedure that the patient's current
+    clinical state contraindicates (clinical_holds.py, e.g. lisinopril with MAP < 65) is reported in
+    "holds" as appropriately withheld instead of as a violation. The benchmark passes False: its
+    ground truth is the plain protocol binding the LLM is asked to trace.
     """
     protocol = get_protocol_for_disease(disease_id)
     if not protocol:
@@ -44,7 +51,19 @@ def check_patient_compliance(patient_id: str, patient_name: str, disease_id: str
     actual_proc_ids = actual.get("actual_procedure_ids") or []
     violations = []
     violations_structured = []
-    if rec_drug_id and (not actual_drug_ids or rec_drug_id not in actual_drug_ids):
+    holds = []
+    state = None
+    if apply_clinical_holds:
+        state = clinical_state if clinical_state is not None else default_state_loader()(patient_id)
+    d_hold = drug_hold(rec_drug_id, state) if apply_clinical_holds else None
+    p_hold = procedure_hold(rec_proc_id, state) if apply_clinical_holds else None
+    if d_hold and rec_drug_id not in actual_drug_ids:
+        holds.append({"kind": "drug", "item_id": rec_drug_id, "item_name": rec_drug_name, **d_hold,
+                      "text": f"Held appropriately: '{rec_drug_name}' for {disease_name} ({d_hold['evidence']})"})
+    if p_hold and rec_proc_id not in actual_proc_ids:
+        holds.append({"kind": "procedure", "item_id": rec_proc_id, "item_name": rec_proc_name, **p_hold,
+                      "text": f"Deferred appropriately: '{rec_proc_name}' for {disease_name} ({p_hold['evidence']})"})
+    if rec_drug_id and not d_hold and (not actual_drug_ids or rec_drug_id not in actual_drug_ids):
         text = f"Wrong or missing drug: recommended '{rec_drug_name}' ({rec_drug_id}), actual {actual.get('actual_drug_names') or 'none'}"
         violations.append(text)
         has_wrong = actual_drug_ids and rec_drug_id not in actual_drug_ids
@@ -58,7 +77,7 @@ def check_patient_compliance(patient_id: str, patient_name: str, disease_id: str
                        f"the recommended '{rec_drug_name}' for {disease_name}. "
                        "Using a non-recommended drug may reduce treatment efficacy."),
         })
-    if rec_proc_id and (not actual_proc_ids or rec_proc_id not in actual_proc_ids):
+    if rec_proc_id and not p_hold and (not actual_proc_ids or rec_proc_id not in actual_proc_ids):
         text = f"Wrong or missing procedure: recommended '{rec_proc_name}' ({rec_proc_id}), actual {actual.get('actual_procedure_names') or 'none'}"
         violations.append(text)
         violations_structured.append({
@@ -79,6 +98,7 @@ def check_patient_compliance(patient_id: str, patient_name: str, disease_id: str
         "compliant": compliant,
         "violations": violations,
         "violations_structured": violations_structured,
+        "holds": holds,
         "recommended_drug_id": rec_drug_id,
         "recommended_drug_name": rec_drug_name,
         "recommended_procedure_id": rec_proc_id,
@@ -90,10 +110,11 @@ def check_patient_compliance(patient_id: str, patient_name: str, disease_id: str
     }
 
 
-def run_compliance_check():
+def run_compliance_check(apply_clinical_holds: bool = True):
     """
     Run full compliance check: all patients and their diseases vs protocol.
-    Returns dict with: patients_with_violations, doctor_compliance_scores, violated_relationships.
+    Returns dict with: patients_with_violations, doctor_compliance_scores, violated_relationships,
+    held_items (recommendations appropriately withheld for the patient's clinical state).
     """
     # All patient-disease pairs
     rows = get_patients_with_diseases()
@@ -112,8 +133,14 @@ def run_compliance_check():
             unique.append(t)
 
     results = []
+    states: dict = {}
+    load_state = default_state_loader()
     for patient_id, patient_name, disease_id, disease_name in unique:
-        results.append(check_patient_compliance(patient_id, patient_name, disease_id, disease_name))
+        if apply_clinical_holds and patient_id not in states:
+            states[patient_id] = load_state(patient_id) or {}
+        results.append(check_patient_compliance(
+            patient_id, patient_name, disease_id, disease_name,
+            apply_clinical_holds=apply_clinical_holds, clinical_state=states.get(patient_id)))
 
     patients_with_violations = [r for r in results if r["compliant"] is False or (r["compliant"] is not True and r["violations"])]
     violated_relationships = []
@@ -167,8 +194,13 @@ def run_compliance_check():
         })
     doctor_compliance_scores.sort(key=lambda x: -x["compliance_score"])
 
+    held_items = [{"patient_id": r["patient_id"], "patient_name": r["patient_name"],
+                   "disease_id": r["disease_id"], "disease_name": r["disease_name"], **h}
+                  for r in results for h in r.get("holds") or []]
+
     return {
         "patients_with_violations": patients_with_violations,
+        "held_items": held_items,
         "doctor_compliance_scores": doctor_compliance_scores,
         "violated_relationships": violated_relationships,
         "all_checks": results,

@@ -310,7 +310,7 @@ def _build_flat_context_text(selected_patients: list[str]) -> str:
         try:
             from ai_compliance import run_compliance_check
 
-            compliance = run_compliance_check()
+            compliance = run_compliance_check(apply_clinical_holds=False)
             for row in (compliance.get("patients_with_violations") or [])[:15]:
                 pid = row.get("patient_id") or row.get("id") or row.get("patient")
                 if pid:
@@ -567,7 +567,7 @@ def _compute_multi_hop_ground_truth(patient_ids: list[str]) -> dict[tuple[str, s
             if not did or not dname:
                 continue
             try:
-                result = check_patient_compliance(pid, pname, did, dname)
+                result = check_patient_compliance(pid, pname, did, dname, apply_clinical_holds=False)
             except Exception:
                 continue
             compliant = result.get("compliant")
@@ -954,7 +954,7 @@ def _resolve_case_facts(case: dict[str, Any]) -> dict[str, Any]:
         try:
             from ai_compliance import run_compliance_check
 
-            compliance = run_compliance_check()
+            compliance = run_compliance_check(apply_clinical_holds=False)
             pids = []
             for row in compliance.get("patients_with_violations") or []:
                 pid = row.get("patient_id") or row.get("id") or row.get("patient")
@@ -1097,8 +1097,24 @@ _BENCHMARK_SUITE: list[dict[str, Any]] = [
 def run_clinical_benchmark() -> dict[str, Any]:
     """
     Execute the benchmark suite and return dashboard-shaped JSON.
-    Requires Neo4j + (for best scores) OPENAI_API_KEY.
+    Requires Neo4j or demo mode + (for best scores) OPENAI_API_KEY.
+
+    The test cases are written against the synthetic sample patients P1-P20. In demo mode the
+    dashboard shows only the MIMIC-IV patients by default, so the benchmark temporarily runs on
+    a store that also holds P1-P20.
     """
+    import neo4j_config
+
+    if neo4j_config.USE_GRAPH_DEMO:
+        from demo_graph_store import get_demo_store, temporary_demo_store
+
+        if not get_demo_store().has_synthetic_patients:
+            with temporary_demo_store("all"):
+                return _run_clinical_benchmark()
+    return _run_clinical_benchmark()
+
+
+def _run_clinical_benchmark() -> dict[str, Any]:
     metrics_samples: dict[str, list[float]] = {
         "ai_clinical_accuracy": [],
         "graph_coverage_score": [],

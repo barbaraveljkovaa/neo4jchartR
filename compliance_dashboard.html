@@ -450,6 +450,18 @@
   .psc-name .psc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cv-primary); flex-shrink: 0; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
   .psc-meta { font-size: 0.75rem; color: #64748B; margin: 0 0 0.75rem; font-weight: 400; }
   .psc-section { margin-bottom: 0.5rem; }
+  .psc-alert { margin: 0 0 0.35rem; padding: 0.35rem 0.5rem; border-left: 3px solid #cbd5e1; background: #f8fafc; border-radius: 4px; font-size: 0.8rem; line-height: 1.35; }
+  .psc-alert.p1 { border-left-color: #dc2626; background: rgba(220,38,38,0.07); }
+  .psc-alert.p2 { border-left-color: #f59e0b; background: rgba(245,158,11,0.08); }
+  .psc-alert-badge { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 0 0.4rem; border-radius: 999px; margin-right: 0.35rem; background: #e2e8f0; color: #334155; }
+  .psc-alert.p1 .psc-alert-badge { background: #dc2626; color: #fff; }
+  .psc-alert.p2 .psc-alert-badge { background: #f59e0b; color: #1f2937; }
+  .psc-alert-text { color: #0f172a; }
+  .psc-alert-note { display: block; color: #475569; margin-top: 0.15rem; }
+  .psc-alert-more summary { cursor: pointer; font-size: 0.78rem; color: #475569; margin: 0.1rem 0 0.35rem; }
+  .psc-hold { margin: 0 0 0.35rem; padding: 0.35rem 0.5rem; border-left: 3px solid #10b981; background: rgba(16,185,129,0.08); border-radius: 4px; font-size: 0.8rem; line-height: 1.35; }
+  .psc-hold-item { display: block; font-weight: 600; color: #065f46; }
+  .psc-hold-reason { display: block; color: #475569; }
   .psc-section:last-child { margin-bottom: 0; }
   .psc-section-label {
     font-family: var(--cv-font-section); font-size: 0.625rem; font-weight: 600; color: #64748B;
@@ -719,12 +731,42 @@
   .filter-bar #filterLabel::after { content: none !important; display: none !important; }
 
   /* ===== EXPLANATION PANEL ===== */
-  .explain-panel { position: absolute; bottom: 0; left: 0; right: 0; max-height: 200px; overflow-y: auto;
-    background: #ffffff; border-top: 1px solid var(--cv-border); padding: 0.875rem 1.25rem; font-size: 0.8125rem;
-    box-shadow: 0 -4px 16px rgba(59, 91, 219, 0.1); animation: slideUp 0.2s ease; border-radius: var(--cv-radius) var(--cv-radius) 0 0; }
+  .explain-panel { position: absolute; top: 16px; right: 60px; width: 340px; max-height: calc(100% - 32px);
+    display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06); font-size: 0.8125rem;
+    color: #334155; z-index: 20; animation: nodeCardIn 0.16s ease; overflow: hidden; }
+  @keyframes nodeCardIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  .explain-panel h4 { margin: 0 0 0.5rem; font-size: 0.875rem; font-weight: 600; color: #0f172a; }
   .explain-panel.empty { display: none; }
+  .nc-head { display: flex; align-items: flex-start; gap: 10px; padding: 14px 14px 12px 16px; border-bottom: 1px solid #f1f5f9; }
+  .nc-dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; box-shadow: 0 0 0 3px #f1f5f9; }
+  .nc-titles { flex: 1; min-width: 0; }
+  .nc-type { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748b; }
+  .nc-name { margin: 2px 0 0; font-size: 1rem; font-weight: 600; color: #0f172a; line-height: 1.3; overflow-wrap: anywhere; }
+  .nc-close { border: 0; background: transparent; color: #94a3b8; font-size: 1.25rem; line-height: 1; cursor: pointer;
+    padding: 2px 6px; border-radius: 6px; }
+  .nc-close:hover { background: #f1f5f9; color: #334155; }
+  .nc-body { padding: 12px 16px 14px; overflow-y: auto; }
+  .nc-desc { margin: 0 0 10px; color: #475569; line-height: 1.5; }
+  .nc-alert { margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; background: #fef2f2; color: #991b1b; line-height: 1.45; }
+  .nc-alert.held { background: #f0f9ff; color: #075985; }
+  .nc-kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0 0 10px; }
+  .nc-kv dt { color: #64748b; }
+  .nc-kv dd { margin: 0; color: #0f172a; font-weight: 500; overflow-wrap: anywhere; }
+  .nc-sec { margin: 12px 0 6px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748b; }
+  .nc-links { list-style: none; margin: 0; padding: 0; }
+  .nc-links li { display: flex; align-items: center; gap: 8px; padding: 5px 6px; margin: 0 -6px; border-radius: 6px; cursor: pointer; }
+  .nc-links li:hover { background: #f8fafc; }
+  .nc-links .nc-ldot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nc-links .nc-lname { flex: 1; min-width: 0; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nc-links .nc-lrel { color: #94a3b8; font-size: 0.6875rem; white-space: nowrap; }
+  .nc-proto { margin: 0; color: #475569; line-height: 1.5; }
+  .nc-refs { display: block; margin-top: 6px; color: #94a3b8; font-size: 0.6875rem; }
+  .nc-actions { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid #f1f5f9; background: #f8fafc; }
+  .nc-actions .view-timeline-btn { margin: 0; }
+  div.vis-tooltip { position: absolute; max-width: 300px; padding: 8px 10px !important; background: #0f172a !important;
+    color: #f8fafc !important; border: 0 !important; border-radius: 8px !important; font: 12px/1.45 Inter, system-ui, sans-serif !important;
+    white-space: pre-line !important; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25) !important; pointer-events: none; z-index: 30; }
 
   /* Upload Document */
   .upload-doc-btn {
@@ -874,6 +916,35 @@
   .benchmark-loading.visible { display: flex; }
   .benchmark-loading .loading-spinner { width: 28px; height: 28px; border-width: 3px; }
   .benchmark-content { display: none; }
+  .gvf-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-bottom: 0.6rem; }
+  .gvf-tile { border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.6rem 0.75rem; background: #f8fafc; }
+  .gvf-tile-v { font-size: 1.35rem; font-weight: 700; color: #0f172a; line-height: 1.1; }
+  .gvf-tile-k { font-size: 0.68rem; color: #475569; margin-top: 0.15rem; }
+  .gvf-lead { font-size: 0.8rem; color: #334155; margin: 0 0 0.75rem; }
+  .gvf-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin-bottom: 0.5rem; }
+  .gvf-table th { text-align: left; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.03em; color: #64748b; border-bottom: 1px solid #e2e8f0; padding: 0.35rem 0.4rem; }
+  .gvf-table td { border-bottom: 1px solid #f1f5f9; padding: 0.45rem 0.4rem; vertical-align: top; color: #0f172a; }
+  .gvf-table td .gvf-q { font-weight: 600; }
+  .gvf-table td .gvf-why { color: #64748b; font-size: 0.7rem; }
+  .gvf-tag { display: inline-block; font-size: 0.65rem; font-weight: 600; border-radius: 999px; padding: 0.1rem 0.5rem; }
+  .gvf-tag.tie { background: #e2e8f0; color: #0f172a; }
+  .gvf-tag.graph { background: #dbeafe; color: #1e3a8a; }
+  .gvf-details summary { cursor: pointer; color: #1d4ed8; font-size: 0.7rem; margin-top: 0.2rem; }
+  .gvf-details pre { background: #0f172a; color: #e2e8f0; font-size: 0.66rem; border-radius: 8px; padding: 0.5rem 0.6rem; white-space: pre-wrap; word-break: break-all; margin: 0.3rem 0; }
+  .gvf-details .gvf-lbl { font-size: 0.65rem; font-weight: 600; color: #475569; margin-top: 0.3rem; }
+  .gvf-section { border-top: 1px solid #e2e8f0; padding-top: 0.75rem; margin-top: 0.75rem; }
+  .gvf-h { font-size: 0.85rem; font-weight: 700; color: #0f172a; margin-bottom: 0.2rem; }
+  .gvf-sub { font-size: 0.72rem; color: #64748b; margin: 0 0 0.5rem; }
+  .gvf-chart { position: relative; height: 240px; }
+  .gvf-small td, .gvf-small th { padding: 0.25rem 0.4rem; }
+  .gvf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .gvf-two ul { margin: 0; padding-left: 1rem; font-size: 0.75rem; color: #334155; }
+  .gvf-two li { margin-bottom: 0.25rem; }
+  .gvf-foot { font-size: 0.66rem; color: #94a3b8; margin: 0.75rem 0 0; }
+  .cfb-heat td.cfb-cell { text-align: center; font-variant-numeric: tabular-nums; }
+  .cfb-list { margin: 0; padding-left: 1rem; font-size: 0.75rem; color: #334155; }
+  .cfb-list li { margin-bottom: 0.25rem; }
+  .cfb-sig { font-size: 0.65rem; color: #64748b; }
   .benchmark-content.visible { display: block; }
   .benchmark-hero { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1rem; margin-bottom: 1rem; }
   .benchmark-score-block { flex: 1; min-width: 200px; background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
@@ -1039,6 +1110,32 @@
   .tl-trend.good { background: #f0fdf4; color: #16a34a; }
   .tl-trend.bad { background: #fef2f2; color: #dc2626; }
   .tl-chart-card canvas { width: 100% !important; height: 160px !important; }
+  .tl-icu { margin-bottom: 1.25rem; }
+  .tl-icu-head { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; }
+  .tl-icu-title { font-size: 0.9rem; font-weight: 700; color: #0f172a; }
+  .tl-icu-badge { font-size: 0.65rem; font-weight: 600; color: #0f172a; background: #e2e8f0; border-radius: 999px; padding: 0.1rem 0.5rem; }
+  .tl-icu-sub { font-size: 0.72rem; color: #64748b; margin: 0 0 0.6rem; }
+  .tl-icu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .tl-icu-wide { margin-bottom: 0.75rem; }
+  .tl-chart-title .tl-icu-stat { font-weight: 500; color: #475569; font-size: 0.7rem; }
+  .tl-chart-card .tl-icu-tx-wrap { position: relative; width: 100%; }
+  .tl-chart-card .tl-icu-tx-wrap canvas { height: 100% !important; }
+  .tl-icu-empty { font-size: 0.75rem; color: #64748b; margin: 0.25rem 0; }
+  .tl-icu-source { font-size: 0.65rem; color: #94a3b8; margin: 0; }
+  .ecg-meta { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 0.75rem; margin-bottom: 0.5rem; }
+  .ecg-intervals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
+  .ecg-iv { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.3rem 0.45rem; }
+  .ecg-iv-k { font-size: 0.62rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.03em; }
+  .ecg-iv-v { font-size: 0.85rem; font-weight: 700; color: #0f172a; }
+  .ecg-iv-flag { font-size: 0.62rem; font-weight: 600; color: #b91c1c; }
+  .ecg-read-title { font-size: 0.68rem; font-weight: 600; color: #475569; margin-bottom: 0.2rem; }
+  .ecg-read ul { margin: 0; padding-left: 1rem; font-size: 0.75rem; color: #0f172a; }
+  .ecg-flags { margin-bottom: 0.5rem; }
+  .ecg-flag { font-size: 0.75rem; color: #7f1d1d; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 0.35rem 0.55rem; margin-bottom: 0.3rem; }
+  .tl-chart-card .ecg-paper-wrap { position: relative; width: 100%; border: 1px solid #f3b4b4; border-radius: 6px; overflow: hidden; background: #fff7f7; }
+  .tl-chart-card .ecg-paper-wrap canvas { height: 100% !important; display: block; }
+  .ecg-scale { font-size: 0.65rem; color: #64748b; margin: 0.3rem 0 0; }
+  .tl-sim-note { font-size: 0.72rem; color: #64748b; background: #f1f5f9; border-radius: 8px; padding: 0.4rem 0.6rem; margin: 0 0 0.75rem; }
   .tl-events-section { margin-top: 0.5rem; }
   .tl-events-title { font-size: 0.8125rem; font-weight: 700; color: #0f172a; margin: 0 0 0.5rem; }
   .tl-events-list { display: flex; flex-direction: column; gap: 0.375rem; }
@@ -1276,6 +1373,42 @@
         <p class="tl-scrubber-hint">Scrub to move through time — vitals, charts, events, and graph nodes update together</p>
         <div class="tl-vitals-snapshot" id="timelineVitalsSnapshot"></div>
       </div>
+      <div class="tl-icu" id="tlIcuTrends" style="display:none;">
+        <div class="tl-icu-head">
+          <span class="tl-icu-title">ICU trends &mdash; first 72 hours</span>
+          <span class="tl-icu-badge">Charted data</span>
+        </div>
+        <p class="tl-icu-sub">Hours from ICU admission (0 = arrival). Every charted reading is plotted; dashed lines are alert
+          thresholds and readings beyond them are marked in red.</p>
+        <div class="tl-icu-grid">
+          <div class="tl-chart-card"><div class="tl-chart-title"><span>MAP (mmHg)</span><span class="tl-icu-stat" id="icuStatMap"></span></div><canvas id="icuMap"></canvas></div>
+          <div class="tl-chart-card"><div class="tl-chart-title"><span>Heart rate (bpm)</span><span class="tl-icu-stat" id="icuStatHr"></span></div><canvas id="icuHr"></canvas></div>
+          <div class="tl-chart-card"><div class="tl-chart-title"><span>SpO&#8322; (%)</span><span class="tl-icu-stat" id="icuStatSpo2"></span></div><canvas id="icuSpo2"></canvas></div>
+          <div class="tl-chart-card"><div class="tl-chart-title"><span>Temperature (&deg;C)</span><span class="tl-icu-stat" id="icuStatTemp"></span></div><canvas id="icuTemp"></canvas></div>
+        </div>
+        <div class="tl-chart-card tl-icu-wide"><div class="tl-chart-title"><span>Lactate (mmol/L)</span><span class="tl-icu-stat" id="icuStatLactate"></span></div><canvas id="icuLactate"></canvas></div>
+        <div class="tl-chart-card tl-icu-wide">
+          <div class="tl-chart-title"><span>Treatments &amp; cultures</span><span class="tl-icu-stat" id="icuStatTx"></span></div>
+          <div class="tl-icu-tx-wrap" id="icuTxWrap"><canvas id="icuTx"></canvas></div>
+          <p class="tl-icu-empty" id="icuTxEmpty" style="display:none;">No vasopressors, antibiotics or cultures in this window.</p>
+        </div>
+        <div class="tl-chart-card tl-icu-wide" id="icuEcgCard">
+          <div class="tl-chart-title"><span>12-lead ECG</span><span class="tl-icu-stat" id="icuEcgWhen"></span></div>
+          <div id="icuEcgBody">
+            <div class="ecg-meta">
+              <div class="ecg-intervals" id="icuEcgIntervals"></div>
+              <div class="ecg-read"><div class="ecg-read-title">Machine read (computer interpretation, unconfirmed)</div><ul id="icuEcgRead"></ul></div>
+            </div>
+            <div class="ecg-flags" id="icuEcgFlags"></div>
+            <div class="ecg-paper-wrap" id="icuEcgWrap"><canvas id="icuEcgCanvas" role="img" aria-label="12-lead ECG tracing"></canvas></div>
+            <p class="ecg-scale">25 mm/s &middot; 10 mm/mV &middot; each column 2.5 s, rhythm strip lead II 10 s. QTc by Bazett, less reliable in tachycardia and atrial fibrillation.</p>
+          </div>
+          <p class="tl-icu-empty" id="icuEcgNone" style="display:none;">No ECG on file for this patient in MIMIC-IV-ECG.</p>
+        </div>
+        <p class="tl-icu-source" id="icuSource"></p>
+      </div>
+      <div id="tlSimulated">
+      <p class="tl-sim-note" id="tlSimNote">Simulated course: illustrative values built around the recorded clinical state, not charted data.</p>
       <div class="tl-charts-grid">
         <div class="tl-chart-card">
           <div class="tl-chart-title"><span>SOFA Score</span><span class="tl-trend" id="trendSofa"></span></div>
@@ -1298,9 +1431,104 @@
         <div class="tl-chart-title"><span>Lactate (mmol/L)</span><span class="tl-trend" id="trendLactate"></span></div>
         <canvas id="chartLactate"></canvas>
       </div>
+      </div>
       <div class="tl-events-section">
         <p class="tl-events-title">Clinical Events</p>
         <div class="tl-events-list" id="timelineEvents"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="fhirModal" class="benchmark-modal" onclick="if(event.target===this)closeFhirCompare()" aria-hidden="true">
+  <div class="benchmark-panel" onclick="event.stopPropagation()">
+    <div class="benchmark-panel-header">
+      <div>
+        <h3>Graph vs FHIR storage</h3>
+        <p class="benchmark-sub">The same patients stored two ways, asked the same clinical questions. Answers must match; the cost of getting them is compared.</p>
+      </div>
+      <button type="button" class="upload-panel-close" onclick="closeFhirCompare()" aria-label="Close">&times;</button>
+    </div>
+    <div class="benchmark-panel-body">
+      <div id="fhirLoading" class="benchmark-loading visible"><div class="loading-spinner"></div><span>Running the questions on both models&hellip;</span></div>
+      <div id="fhirContent" style="display:none;">
+        <div class="gvf-tiles" id="gvfTiles"></div>
+        <p class="gvf-lead" id="gvfLead"></p>
+        <table class="gvf-table">
+          <thead><tr><th>Question</th><th>Same answer</th><th>Graph</th><th>FHIR REST</th><th>Result</th></tr></thead>
+          <tbody id="gvfRows"></tbody>
+        </table>
+        <div class="gvf-section">
+          <div class="gvf-h">As the hospital grows: FHIR requests for one question</div>
+          <p class="gvf-sub">The graph answers each question with one query at any size. FHIR searches return pages of at most
+            <span id="gvfPage"></span> resources, so the requests grow with the data. Larger sizes repeat the demo patients under new ids.</p>
+          <div class="gvf-chart"><canvas id="gvfScaling" role="img" aria-label="FHIR requests by number of patients"></canvas></div>
+          <table class="gvf-table gvf-small" id="gvfScaleTable"></table>
+        </div>
+        <div class="gvf-section gvf-two">
+          <div>
+            <div class="gvf-h">Where the graph is the better store</div>
+            <ul>
+              <li>Questions across many patients that follow relationships: protocol gaps, similar patients, care-team views, paths.</li>
+              <li>One query, one round trip; the database does the join, so only the answer travels.</li>
+              <li>Clinical knowledge (protocols, holds) lives in the same graph as the patients, so rules can be matched against data directly.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="gvf-h">Where FHIR is the right tool</div>
+            <ul>
+              <li>Exchange between systems: it is the standard EHRs, apps and regulators expect.</li>
+              <li>One patient's record (Patient/$everything) and fixed-shape cohort filters (_has): a tie with the graph.</li>
+              <li>Shared codes and profiles (ICD-10, LOINC, US Core) that keep data meaningful across hospitals.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="gvf-foot" id="gvfFoot"></p>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="formatModal" class="benchmark-modal" onclick="if(event.target===this)closeFormatBench()" aria-hidden="true">
+  <div class="benchmark-panel" onclick="event.stopPropagation()">
+    <div class="benchmark-panel-header">
+      <div>
+        <h3>Does graph-shaped context help the LLM?</h3>
+        <p class="benchmark-sub">The same facts given to the model five ways: graph, nested JSON, FHIR, tables, shuffled lines. Answers are checked against exact answers.</p>
+      </div>
+      <button type="button" class="upload-panel-close" onclick="closeFormatBench()" aria-label="Close">&times;</button>
+    </div>
+    <div class="benchmark-panel-body">
+      <div id="cfbLoading" class="benchmark-loading visible"><div class="loading-spinner"></div><span>Loading results&hellip;</span></div>
+      <div id="cfbContent" style="display:none;">
+        <p class="gvf-lead" id="cfbLead"></p>
+        <div class="gvf-h">Answer accuracy by format (F1, all models and questions)</div>
+        <div class="gvf-chart" style="height:200px;"><canvas id="cfbBars" role="img" aria-label="F1 by context format"></canvas></div>
+        <table class="gvf-table" id="cfbTable"></table>
+        <div class="gvf-section" id="cfbSizeSection" style="display:none;">
+          <div class="gvf-h">By number of patients in the context (F1)</div>
+          <p class="gvf-sub">Each size has its own questions, patient samples and exact answers. Larger contexts mean more patients to search and join.</p>
+          <div class="gvf-chart" style="height:220px;"><canvas id="cfbSizes" role="img" aria-label="F1 by number of patients in the context, per format"></canvas></div>
+          <table class="gvf-table gvf-small" id="cfbSizeTable"></table>
+        </div>
+        <div class="gvf-section">
+          <div class="gvf-h">By question type (F1)</div>
+          <p class="gvf-sub">Darker cells are better. Lookups test reading; the rest need joining patient data with protocols or comparing patients. The last column pools all context sizes.</p>
+          <table class="gvf-table gvf-small cfb-heat" id="cfbTypes"></table>
+        </div>
+        <div class="gvf-section">
+          <div class="gvf-h">By model (F1)</div>
+          <table class="gvf-table gvf-small" id="cfbModels"></table>
+        </div>
+        <div class="gvf-section">
+          <div class="gvf-h">How it was kept fair</div>
+          <ul class="cfb-list">
+            <li>Every format is parsed back into facts by the test suite, and all five give the identical fact set for every question.</li>
+            <li>Protocol knowledge sits apart from the patients in every format, so no format pre-joins the answer. No alerts or verdicts are included.</li>
+            <li>Same instructions, same patients in the same order; only one sentence naming the format differs. No arm is told not to connect facts.</li>
+            <li>Answers are sets (patients, drugs, diagnoses, shared items) scored by F1 against the exact answer; no points for graph vocabulary.</li>
+          </ul>
+          <details class="gvf-details"><summary>See one patient written in all five formats</summary><div id="cfbExample"></div></details>
+        </div>
+        <p class="gvf-foot" id="cfbFoot"></p>
       </div>
     </div>
   </div>
@@ -1476,6 +1704,8 @@
           <span class="filter-actions-divider" aria-hidden="true"></span>
           <button type="button" class="compare-btn" onclick="openCompareModal()">Compare</button>
           <button type="button" class="benchmark-btn" id="benchmarkRunBtn" onclick="runBenchmark()">Graph vs LLM</button>
+          <button type="button" class="benchmark-btn" id="fhirCompareBtn" onclick="openFhirCompare()">Graph vs FHIR</button>
+          <button type="button" class="benchmark-btn" id="formatBenchBtn" onclick="openFormatBench()">Context formats</button>
           <button type="button" class="view-timeline-btn" id="filterTimelineBtn" style="display:none;">Timeline</button>
         </div>
       </div>
@@ -1488,9 +1718,14 @@
       <button type="button" title="Fit graph to view" onclick="graphFitView()">⊡</button>
     </div>
     <div id="mynetwork" class="card-body"></div>
-    <div class="explain-panel empty" id="explainPanel">
-      <h4 id="explainTitle">Protocol explanation</h4>
-      <div id="explainContent"></div>
+    <div class="explain-panel empty" id="explainPanel" role="dialog" aria-labelledby="explainTitle">
+      <div class="nc-head">
+        <span class="nc-dot" id="explainDot"></span>
+        <div class="nc-titles"><div class="nc-type" id="explainType"></div><h4 class="nc-name" id="explainTitle"></h4></div>
+        <button type="button" class="nc-close" aria-label="Close" onclick="closeNodeCard()">&times;</button>
+      </div>
+      <div class="nc-body" id="explainContent"></div>
+      <div class="nc-actions" id="explainActions" style="display:none;"></div>
     </div>
     <div class="compare-results-panel" id="compareResults" style="display:none;">
       <div class="compare-results-header">
@@ -1503,7 +1738,7 @@
   </div>
 </div>
 <script>
-  var DASHBOARD_STATS = {"total_patients": 20, "total_violations": 3, "doctor_compliance_scores": [{"doctor_id": "DOC3", "doctor_name": "Dr. Patel", "compliance_score": 100.0, "compliant_cases": 3, "total_cases": 3}, {"doctor_id": "DOC6", "doctor_name": "Dr. Wright", "compliance_score": 100.0, "compliant_cases": 1, "total_cases": 1}, {"doctor_id": "DOC7", "doctor_name": "Dr. King", "compliance_score": 100.0, "compliant_cases": 1, "total_cases": 1}, {"doctor_id": "DOC5", "doctor_name": "Dr. Taylor", "compliance_score": 100.0, "compliant_cases": 1, "total_cases": 1}, {"doctor_id": "DOC8", "doctor_name": "Dr. Scott", "compliance_score": 100.0, "compliant_cases": 1, "total_cases": 1}, {"doctor_id": "DOC1", "doctor_name": "Dr. Evans", "compliance_score": 85.7, "compliant_cases": 6, "total_cases": 7}, {"doctor_id": "DOC4", "doctor_name": "Dr. Nguyen", "compliance_score": 80.0, "compliant_cases": 4, "total_cases": 5}, {"doctor_id": "DOC2", "doctor_name": "Dr. Brown", "compliance_score": 66.7, "compliant_cases": 2, "total_cases": 3}], "violations_list": [{"patient_id": "P15", "patient_name": "Olivia Clark", "disease_id": "D3", "disease_name": "Asthma", "violations": ["Wrong or missing procedure: recommended 'Spirometry' (PROC3), actual ['Peak flow measurement']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Spirometry' (PROC3), actual ['Peak flow measurement']", "severity": "warning", "reason": "Patient received Peak flow measurement instead of the recommended 'Spirometry' for Asthma."}]}, {"patient_id": "P8", "patient_name": "Henry Wilson", "disease_id": "D4", "disease_name": "Osteoarthritis", "violations": ["Wrong or missing drug: recommended 'NSAIDs' (DRUG4), actual ['Lisinopril']", "Wrong or missing procedure: recommended 'Joint imaging' (PROC4), actual ['BP monitoring']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'NSAIDs' (DRUG4), actual ['Lisinopril']", "severity": "warning", "reason": "Patient is receiving Lisinopril instead of the recommended 'NSAIDs' for Osteoarthritis. Using a non-recommended drug may reduce treatment efficacy."}, {"text": "Wrong or missing procedure: recommended 'Joint imaging' (PROC4), actual ['BP monitoring']", "severity": "warning", "reason": "Patient received BP monitoring instead of the recommended 'Joint imaging' for Osteoarthritis."}]}, {"patient_id": "P9", "patient_name": "Iris Davis", "disease_id": "D5", "disease_name": "Anxiety", "violations": ["Wrong or missing drug: recommended 'SSRI' (DRUG5), actual none"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'SSRI' (DRUG5), actual none", "severity": "critical", "reason": "Patient is not receiving any drug for Anxiety. Protocol requires 'SSRI'."}]}]};
+  var DASHBOARD_STATS = {"total_patients": 86, "total_violations": 107, "doctor_compliance_scores": [{"doctor_id": "DOC6", "doctor_name": "Dr. Wright", "compliance_score": 49.6, "compliant_cases": 57, "total_cases": 115}, {"doctor_id": "DOC9", "doctor_name": "Dr. Green", "compliance_score": 33.8, "compliant_cases": 25, "total_cases": 74}], "violations_list": [{"patient_id": "P100", "patient_name": "MIMIC-IV subject 10027445", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'HbA1c test', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'HbA1c test', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, HbA1c test, CBC draw, Blood glucose test instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P101", "patient_name": "MIMIC-IV subject 10027602", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P101", "patient_name": "MIMIC-IV subject 10027602", "disease_id": "D3", "disease_name": "Asthma", "violations": ["Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['Short-acting beta-agonist']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['Short-acting beta-agonist']", "severity": "warning", "reason": "Patient is receiving Short-acting beta-agonist instead of the recommended 'Inhaled corticosteroid' for Asthma. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P102", "patient_name": "MIMIC-IV subject 10029291", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Iron studies, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P102", "patient_name": "MIMIC-IV subject 10029291", "disease_id": "D8", "disease_name": "COPD", "violations": ["Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Short-acting beta-agonist']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Short-acting beta-agonist']", "severity": "warning", "reason": "Patient is receiving Short-acting beta-agonist instead of the recommended 'LABA/ICS combination' for COPD. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P103", "patient_name": "MIMIC-IV subject 10029484", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing drug: recommended 'Metformin' (DRUG2), actual none", "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Metformin' (DRUG2), actual none", "severity": "critical", "reason": "Patient is not receiving any drug for Type 2 Diabetes. Protocol requires 'Metformin'."}, {"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Iron studies, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P103", "patient_name": "MIMIC-IV subject 10029484", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual none"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual none", "severity": "critical", "reason": "Patient is not receiving any drug for Hypertension. Protocol requires 'Lisinopril'."}]}, {"patient_id": "P104", "patient_name": "MIMIC-IV subject 10031404", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['Amlodipine']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['Amlodipine']", "severity": "warning", "reason": "Patient is receiving Amlodipine instead of the recommended 'Lisinopril' for Hypertension. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P105", "patient_name": "MIMIC-IV subject 10031757", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual none"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual none", "severity": "critical", "reason": "Patient is not receiving any drug for Hypertension. Protocol requires 'Lisinopril'."}]}, {"patient_id": "P105", "patient_name": "MIMIC-IV subject 10031757", "disease_id": "D3", "disease_name": "Asthma", "violations": ["Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual none"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual none", "severity": "critical", "reason": "Patient is not receiving any drug for Asthma. Protocol requires 'Inhaled corticosteroid'."}]}, {"patient_id": "P105", "patient_name": "MIMIC-IV subject 10031757", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P106", "patient_name": "MIMIC-IV subject 10032725", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P108", "patient_name": "MIMIC-IV subject 10035631", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Iron studies, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P109", "patient_name": "MIMIC-IV subject 10036156", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P110", "patient_name": "MIMIC-IV subject 10037861", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P111", "patient_name": "MIMIC-IV subject 10037928", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Iron studies, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P112", "patient_name": "MIMIC-IV subject 10037975", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P112", "patient_name": "MIMIC-IV subject 10037975", "disease_id": "D8", "disease_name": "COPD", "violations": ["Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Short-acting beta-agonist', 'Azithromycin']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Short-acting beta-agonist', 'Azithromycin']", "severity": "warning", "reason": "Patient is receiving Short-acting beta-agonist, Azithromycin instead of the recommended 'LABA/ICS combination' for COPD. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P112", "patient_name": "MIMIC-IV subject 10037975", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P113", "patient_name": "MIMIC-IV subject 10038081", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Iron studies, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P113", "patient_name": "MIMIC-IV subject 10038081", "disease_id": "D3", "disease_name": "Asthma", "violations": ["Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['Short-acting beta-agonist']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['Short-acting beta-agonist']", "severity": "warning", "reason": "Patient is receiving Short-acting beta-agonist instead of the recommended 'Inhaled corticosteroid' for Asthma. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P114", "patient_name": "MIMIC-IV subject 10038933", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P115", "patient_name": "MIMIC-IV subject 10038992", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P115", "patient_name": "MIMIC-IV subject 10038992", "disease_id": "D8", "disease_name": "COPD", "violations": ["Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['SSRI']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['SSRI']", "severity": "warning", "reason": "Patient is receiving SSRI instead of the recommended 'LABA/ICS combination' for COPD. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P116", "patient_name": "MIMIC-IV subject 10038999", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing drug: recommended 'Amoxicillin' (DRUG6), actual ['NSAIDs', 'Azithromycin']", "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Amoxicillin' (DRUG6), actual ['NSAIDs', 'Azithromycin']", "severity": "warning", "reason": "Patient is receiving NSAIDs, Azithromycin instead of the recommended 'Amoxicillin' for Pneumonia. Using a non-recommended drug may reduce treatment efficacy."}, {"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Iron studies, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P117", "patient_name": "MIMIC-IV subject 10039708", "disease_id": "D3", "disease_name": "Asthma", "violations": ["Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['Short-acting beta-agonist']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['Short-acting beta-agonist']", "severity": "warning", "reason": "Patient is receiving Short-acting beta-agonist instead of the recommended 'Inhaled corticosteroid' for Asthma. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P120", "patient_name": "MIMIC-IV subject 10040025", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Iron studies, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P120", "patient_name": "MIMIC-IV subject 10040025", "disease_id": "D8", "disease_name": "COPD", "violations": ["Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Inhaled corticosteroid', 'Short-acting beta-agonist', 'Omeprazole']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Inhaled corticosteroid', 'Short-acting beta-agonist', 'Omeprazole']", "severity": "warning", "reason": "Patient is receiving Inhaled corticosteroid, Short-acting beta-agonist, Omeprazole instead of the recommended 'LABA/ICS combination' for COPD. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P21", "patient_name": "MIMIC-IV subject 10000032", "disease_id": "D8", "disease_name": "COPD", "violations": ["Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Inhaled corticosteroid', 'Short-acting beta-agonist']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Inhaled corticosteroid', 'Short-acting beta-agonist']", "severity": "warning", "reason": "Patient is receiving Inhaled corticosteroid, Short-acting beta-agonist instead of the recommended 'LABA/ICS combination' for COPD. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P22", "patient_name": "MIMIC-IV subject 10001217", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual none"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual none", "severity": "critical", "reason": "Patient is not receiving any drug for Hypertension. Protocol requires 'Lisinopril'."}]}, {"patient_id": "P23", "patient_name": "MIMIC-IV subject 10001725", "disease_id": "D3", "disease_name": "Asthma", "violations": ["Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['NSAIDs', 'Short-acting beta-agonist', 'Ibuprofen']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['NSAIDs', 'Short-acting beta-agonist', 'Ibuprofen']", "severity": "warning", "reason": "Patient is receiving NSAIDs, Short-acting beta-agonist, Ibuprofen instead of the recommended 'Inhaled corticosteroid' for Asthma. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P23", "patient_name": "MIMIC-IV subject 10001725", "disease_id": "D5", "disease_name": "Anxiety", "violations": ["Wrong or missing drug: recommended 'SSRI' (DRUG5), actual ['NSAIDs', 'Short-acting beta-agonist', 'Ibuprofen']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'SSRI' (DRUG5), actual ['NSAIDs', 'Short-acting beta-agonist', 'Ibuprofen']", "severity": "warning", "reason": "Patient is receiving NSAIDs, Short-acting beta-agonist, Ibuprofen instead of the recommended 'SSRI' for Anxiety. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P24", "patient_name": "MIMIC-IV subject 10002428", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P24", "patient_name": "MIMIC-IV subject 10002428", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P28", "patient_name": "MIMIC-IV subject 10003400", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P29", "patient_name": "MIMIC-IV subject 10004235", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P29", "patient_name": "MIMIC-IV subject 10004235", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P31", "patient_name": "MIMIC-IV subject 10004457", "disease_id": "D3", "disease_name": "Asthma", "violations": ["Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['NSAIDs']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['NSAIDs']", "severity": "warning", "reason": "Patient is receiving NSAIDs instead of the recommended 'Inhaled corticosteroid' for Asthma. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P32", "patient_name": "MIMIC-IV subject 10004720", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P33", "patient_name": "MIMIC-IV subject 10004733", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'HbA1c test', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'HbA1c test', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, HbA1c test, CBC draw, Iron studies, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P33", "patient_name": "MIMIC-IV subject 10004733", "disease_id": "D5", "disease_name": "Anxiety", "violations": ["Wrong or missing drug: recommended 'SSRI' (DRUG5), actual ['Lisinopril', 'Amlodipine']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'SSRI' (DRUG5), actual ['Lisinopril', 'Amlodipine']", "severity": "warning", "reason": "Patient is receiving Lisinopril, Amlodipine instead of the recommended 'SSRI' for Anxiety. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P34", "patient_name": "MIMIC-IV subject 10005348", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P35", "patient_name": "MIMIC-IV subject 10005817", "disease_id": "D8", "disease_name": "COPD", "violations": ["Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Lisinopril', 'Metformin']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Lisinopril', 'Metformin']", "severity": "warning", "reason": "Patient is receiving Lisinopril, Metformin instead of the recommended 'LABA/ICS combination' for COPD. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P35", "patient_name": "MIMIC-IV subject 10005817", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'HbA1c test', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'HbA1c test', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, HbA1c test, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P36", "patient_name": "MIMIC-IV subject 10005866", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P39", "patient_name": "MIMIC-IV subject 10006580", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P41", "patient_name": "MIMIC-IV subject 10007795", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P41", "patient_name": "MIMIC-IV subject 10007795", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['Short-acting beta-agonist']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['Short-acting beta-agonist']", "severity": "warning", "reason": "Patient is receiving Short-acting beta-agonist instead of the recommended 'Lisinopril' for Hypertension. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P41", "patient_name": "MIMIC-IV subject 10007795", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P42", "patient_name": "MIMIC-IV subject 10007818", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P42", "patient_name": "MIMIC-IV subject 10007818", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P47", "patient_name": "MIMIC-IV subject 10009049", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P47", "patient_name": "MIMIC-IV subject 10009049", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P48", "patient_name": "MIMIC-IV subject 10009628", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P48", "patient_name": "MIMIC-IV subject 10009628", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P49", "patient_name": "MIMIC-IV subject 10010471", "disease_id": "D8", "disease_name": "COPD", "violations": ["Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Short-acting beta-agonist', 'Omeprazole']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Short-acting beta-agonist', 'Omeprazole']", "severity": "warning", "reason": "Patient is receiving Short-acting beta-agonist, Omeprazole instead of the recommended 'LABA/ICS combination' for COPD. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P49", "patient_name": "MIMIC-IV subject 10010471", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P50", "patient_name": "MIMIC-IV subject 10010867", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P50", "patient_name": "MIMIC-IV subject 10010867", "disease_id": "D5", "disease_name": "Anxiety", "violations": ["Wrong or missing drug: recommended 'SSRI' (DRUG5), actual ['Short-acting beta-agonist']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'SSRI' (DRUG5), actual ['Short-acting beta-agonist']", "severity": "warning", "reason": "Patient is receiving Short-acting beta-agonist instead of the recommended 'SSRI' for Anxiety. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P53", "patient_name": "MIMIC-IV subject 10012853", "disease_id": "D8", "disease_name": "COPD", "violations": ["Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Lisinopril', 'Short-acting beta-agonist', 'Amlodipine']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Lisinopril', 'Short-acting beta-agonist', 'Amlodipine']", "severity": "warning", "reason": "Patient is receiving Lisinopril, Short-acting beta-agonist, Amlodipine instead of the recommended 'LABA/ICS combination' for COPD. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P53", "patient_name": "MIMIC-IV subject 10012853", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P53", "patient_name": "MIMIC-IV subject 10012853", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing drug: recommended 'Iron supplement' (DRUG7), actual ['Lisinopril', 'Short-acting beta-agonist', 'Amlodipine']", "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Iron supplement' (DRUG7), actual ['Lisinopril', 'Short-acting beta-agonist', 'Amlodipine']", "severity": "warning", "reason": "Patient is receiving Lisinopril, Short-acting beta-agonist, Amlodipine instead of the recommended 'Iron supplement' for Anemia. Using a non-recommended drug may reduce treatment efficacy."}, {"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P55", "patient_name": "MIMIC-IV subject 10014078", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P56", "patient_name": "MIMIC-IV subject 10014354", "disease_id": "D8", "disease_name": "COPD", "violations": ["Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['NSAIDs', 'SSRI', 'Ibuprofen']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['NSAIDs', 'SSRI', 'Ibuprofen']", "severity": "warning", "reason": "Patient is receiving NSAIDs, SSRI, Ibuprofen instead of the recommended 'LABA/ICS combination' for COPD. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P57", "patient_name": "MIMIC-IV subject 10014729", "disease_id": "D3", "disease_name": "Asthma", "violations": ["Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['NSAIDs', 'Ibuprofen']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['NSAIDs', 'Ibuprofen']", "severity": "warning", "reason": "Patient is receiving NSAIDs, Ibuprofen instead of the recommended 'Inhaled corticosteroid' for Asthma. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P60", "patient_name": "MIMIC-IV subject 10015931", "disease_id": "D8", "disease_name": "COPD", "violations": ["Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Iron supplement', 'Short-acting beta-agonist', 'Ferrous sulfate']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Iron supplement', 'Short-acting beta-agonist', 'Ferrous sulfate']", "severity": "warning", "reason": "Patient is receiving Iron supplement, Short-acting beta-agonist, Ferrous sulfate instead of the recommended 'LABA/ICS combination' for COPD. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P60", "patient_name": "MIMIC-IV subject 10015931", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P61", "patient_name": "MIMIC-IV subject 10016150", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['Metformin']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['Metformin']", "severity": "warning", "reason": "Patient is receiving Metformin instead of the recommended 'Lisinopril' for Hypertension. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P62", "patient_name": "MIMIC-IV subject 10016742", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P63", "patient_name": "MIMIC-IV subject 10016810", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P66", "patient_name": "MIMIC-IV subject 10018328", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing drug: recommended 'Iron supplement' (DRUG7), actual ['Amlodipine']", "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Iron supplement' (DRUG7), actual ['Amlodipine']", "severity": "warning", "reason": "Patient is receiving Amlodipine instead of the recommended 'Iron supplement' for Anemia. Using a non-recommended drug may reduce treatment efficacy."}, {"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P66", "patient_name": "MIMIC-IV subject 10018328", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['Amlodipine']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['Amlodipine']", "severity": "warning", "reason": "Patient is receiving Amlodipine instead of the recommended 'Lisinopril' for Hypertension. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P67", "patient_name": "MIMIC-IV subject 10018423", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'HbA1c test', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'HbA1c test', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, HbA1c test, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P70", "patient_name": "MIMIC-IV subject 10019003", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Iron studies, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P70", "patient_name": "MIMIC-IV subject 10019003", "disease_id": "D3", "disease_name": "Asthma", "violations": ["Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['SSRI', 'Short-acting beta-agonist', 'LABA/ICS combination']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['SSRI', 'Short-acting beta-agonist', 'LABA/ICS combination']", "severity": "warning", "reason": "Patient is receiving SSRI, Short-acting beta-agonist, LABA/ICS combination instead of the recommended 'Inhaled corticosteroid' for Asthma. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P72", "patient_name": "MIMIC-IV subject 10019385", "disease_id": "D5", "disease_name": "Anxiety", "violations": ["Wrong or missing drug: recommended 'SSRI' (DRUG5), actual ['NSAIDs', 'Ibuprofen']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'SSRI' (DRUG5), actual ['NSAIDs', 'Ibuprofen']", "severity": "warning", "reason": "Patient is receiving NSAIDs, Ibuprofen instead of the recommended 'SSRI' for Anxiety. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P73", "patient_name": "MIMIC-IV subject 10019568", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['NSAIDs', 'Ibuprofen']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['NSAIDs', 'Ibuprofen']", "severity": "warning", "reason": "Patient is receiving NSAIDs, Ibuprofen instead of the recommended 'Lisinopril' for Hypertension. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P74", "patient_name": "MIMIC-IV subject 10019777", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P74", "patient_name": "MIMIC-IV subject 10019777", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['SSRI', 'Short-acting beta-agonist', 'Sertraline']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['SSRI', 'Short-acting beta-agonist', 'Sertraline']", "severity": "warning", "reason": "Patient is receiving SSRI, Short-acting beta-agonist, Sertraline instead of the recommended 'Lisinopril' for Hypertension. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P75", "patient_name": "MIMIC-IV subject 10019917", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P77", "patient_name": "MIMIC-IV subject 10020306", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P77", "patient_name": "MIMIC-IV subject 10020306", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P78", "patient_name": "MIMIC-IV subject 10020640", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Iron studies, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P78", "patient_name": "MIMIC-IV subject 10020640", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Iron studies', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Iron studies, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P79", "patient_name": "MIMIC-IV subject 10020740", "disease_id": "D3", "disease_name": "Asthma", "violations": ["Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['NSAIDs', 'Short-acting beta-agonist', 'Ibuprofen']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['NSAIDs', 'Short-acting beta-agonist', 'Ibuprofen']", "severity": "warning", "reason": "Patient is receiving NSAIDs, Short-acting beta-agonist, Ibuprofen instead of the recommended 'Inhaled corticosteroid' for Asthma. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P80", "patient_name": "MIMIC-IV subject 10020786", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P80", "patient_name": "MIMIC-IV subject 10020786", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P81", "patient_name": "MIMIC-IV subject 10020944", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P82", "patient_name": "MIMIC-IV subject 10021118", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'HbA1c test', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'HbA1c test', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, HbA1c test, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P82", "patient_name": "MIMIC-IV subject 10021118", "disease_id": "D3", "disease_name": "Asthma", "violations": ["Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['Lisinopril', 'NSAIDs', 'Short-acting beta-agonist']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['Lisinopril', 'NSAIDs', 'Short-acting beta-agonist']", "severity": "warning", "reason": "Patient is receiving Lisinopril, NSAIDs, Short-acting beta-agonist instead of the recommended 'Inhaled corticosteroid' for Asthma. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P82", "patient_name": "MIMIC-IV subject 10021118", "disease_id": "D5", "disease_name": "Anxiety", "violations": ["Wrong or missing drug: recommended 'SSRI' (DRUG5), actual ['Lisinopril', 'NSAIDs', 'Short-acting beta-agonist']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'SSRI' (DRUG5), actual ['Lisinopril', 'NSAIDs', 'Short-acting beta-agonist']", "severity": "warning", "reason": "Patient is receiving Lisinopril, NSAIDs, Short-acting beta-agonist instead of the recommended 'SSRI' for Anxiety. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P84", "patient_name": "MIMIC-IV subject 10021487", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P85", "patient_name": "MIMIC-IV subject 10021666", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['SSRI', 'Short-acting beta-agonist', 'LABA/ICS combination', 'Sertraline']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['SSRI', 'Short-acting beta-agonist', 'LABA/ICS combination', 'Sertraline']", "severity": "warning", "reason": "Patient is receiving SSRI, Short-acting beta-agonist, LABA/ICS combination, Sertraline instead of the recommended 'Lisinopril' for Hypertension. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P85", "patient_name": "MIMIC-IV subject 10021666", "disease_id": "D3", "disease_name": "Asthma", "violations": ["Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['SSRI', 'Short-acting beta-agonist', 'LABA/ICS combination', 'Sertraline']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Inhaled corticosteroid' (DRUG3), actual ['SSRI', 'Short-acting beta-agonist', 'LABA/ICS combination', 'Sertraline']", "severity": "warning", "reason": "Patient is receiving SSRI, Short-acting beta-agonist, LABA/ICS combination, Sertraline instead of the recommended 'Inhaled corticosteroid' for Asthma. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P85", "patient_name": "MIMIC-IV subject 10021666", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing drug: recommended 'Iron supplement' (DRUG7), actual ['SSRI', 'Short-acting beta-agonist', 'LABA/ICS combination', 'Sertraline']", "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Iron supplement' (DRUG7), actual ['SSRI', 'Short-acting beta-agonist', 'LABA/ICS combination', 'Sertraline']", "severity": "warning", "reason": "Patient is receiving SSRI, Short-acting beta-agonist, LABA/ICS combination, Sertraline instead of the recommended 'Iron supplement' for Anemia. Using a non-recommended drug may reduce treatment efficacy."}, {"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P87", "patient_name": "MIMIC-IV subject 10022017", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P87", "patient_name": "MIMIC-IV subject 10022017", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P88", "patient_name": "MIMIC-IV subject 10022041", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual none"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual none", "severity": "critical", "reason": "Patient is not receiving any drug for Hypertension. Protocol requires 'Lisinopril'."}]}, {"patient_id": "P89", "patient_name": "MIMIC-IV subject 10022281", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P91", "patient_name": "MIMIC-IV subject 10023117", "disease_id": "D5", "disease_name": "Anxiety", "violations": ["Wrong or missing drug: recommended 'SSRI' (DRUG5), actual ['Lisinopril', 'Omeprazole']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'SSRI' (DRUG5), actual ['Lisinopril', 'Omeprazole']", "severity": "warning", "reason": "Patient is receiving Lisinopril, Omeprazole instead of the recommended 'SSRI' for Anxiety. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P92", "patient_name": "MIMIC-IV subject 10023239", "disease_id": "D6", "disease_name": "Pneumonia", "violations": ["Wrong or missing drug: recommended 'Amoxicillin' (DRUG6), actual ['SSRI', 'Azithromycin']", "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'HbA1c test', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Amoxicillin' (DRUG6), actual ['SSRI', 'Azithromycin']", "severity": "warning", "reason": "Patient is receiving SSRI, Azithromycin instead of the recommended 'Amoxicillin' for Pneumonia. Using a non-recommended drug may reduce treatment efficacy."}, {"text": "Wrong or missing procedure: recommended 'Chest X-ray' (PROC6), actual ['BP monitoring', 'HbA1c test', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, HbA1c test, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Chest X-ray' for Pneumonia."}]}, {"patient_id": "P94", "patient_name": "MIMIC-IV subject 10024043", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['Omeprazole']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['Omeprazole']", "severity": "warning", "reason": "Patient is receiving Omeprazole instead of the recommended 'Lisinopril' for Hypertension. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P94", "patient_name": "MIMIC-IV subject 10024043", "disease_id": "D2", "disease_name": "Type 2 Diabetes", "violations": ["Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'HbA1c test' (PROC2), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'HbA1c test' for Type 2 Diabetes."}]}, {"patient_id": "P96", "patient_name": "MIMIC-IV subject 10025612", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing drug: recommended 'Iron supplement' (DRUG7), actual ['Short-acting beta-agonist']", "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Iron supplement' (DRUG7), actual ['Short-acting beta-agonist']", "severity": "warning", "reason": "Patient is receiving Short-acting beta-agonist instead of the recommended 'Iron supplement' for Anemia. Using a non-recommended drug may reduce treatment efficacy."}, {"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'Iron studies' for Anemia."}]}, {"patient_id": "P97", "patient_name": "MIMIC-IV subject 10026255", "disease_id": "D8", "disease_name": "COPD", "violations": ["Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Short-acting beta-agonist']", "Wrong or missing procedure: recommended 'Spirometry' (PROC3), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'LABA/ICS combination' (DRUG11), actual ['Short-acting beta-agonist']", "severity": "warning", "reason": "Patient is receiving Short-acting beta-agonist instead of the recommended 'LABA/ICS combination' for COPD. Using a non-recommended drug may reduce treatment efficacy."}, {"text": "Wrong or missing procedure: recommended 'Spirometry' (PROC3), actual ['BP monitoring', 'CBC draw', 'Blood glucose test', 'Urinalysis']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test, Urinalysis instead of the recommended 'Spirometry' for COPD."}]}, {"patient_id": "P97", "patient_name": "MIMIC-IV subject 10026255", "disease_id": "D1", "disease_name": "Hypertension", "violations": ["Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['Short-acting beta-agonist']"], "violations_detail": [{"text": "Wrong or missing drug: recommended 'Lisinopril' (DRUG1), actual ['Short-acting beta-agonist']", "severity": "warning", "reason": "Patient is receiving Short-acting beta-agonist instead of the recommended 'Lisinopril' for Hypertension. Using a non-recommended drug may reduce treatment efficacy."}]}, {"patient_id": "P98", "patient_name": "MIMIC-IV subject 10026354", "disease_id": "D7", "disease_name": "Anemia", "violations": ["Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']"], "violations_detail": [{"text": "Wrong or missing procedure: recommended 'Iron studies' (PROC8), actual ['BP monitoring', 'CBC draw', 'Blood glucose test']", "severity": "warning", "reason": "Patient received BP monitoring, CBC draw, Blood glucose test instead of the recommended 'Iron studies' for Anemia."}]}]};
   var EXPLANATIONS = {"D1": {"name": "Hypertension", "icd10": "I10", "text": "<strong>Drug:</strong> ACE inhibitors (e.g. Lisinopril) are first-line for hypertension per ESC/ESH guidelines; they reduce cardiovascular risk and are evidence-based for I10.<br><strong>Procedure:</strong> BP monitoring is recommended to titrate therapy and confirm control (target <140/90 mmHg).", "references": "ESC/ESH Hypertension Guidelines; ICD-10 I10."}, "D2": {"name": "Type 2 Diabetes", "icd10": "E11", "text": "<strong>Drug:</strong> Metformin is first-line per ADA/EASD consensus; improves insulin sensitivity and has strong evidence for E11.<br><strong>Procedure:</strong> HbA1c testing every 3 months is standard to monitor glycaemic control and adjust treatment.", "references": "ADA Standards of Care; ICD-10 E11."}, "D3": {"name": "Asthma", "icd10": "J45", "text": "<strong>Drug:</strong> Inhaled corticosteroids are controller therapy per GINA guidelines; reduce exacerbations and inflammation in J45.<br><strong>Procedure:</strong> Spirometry confirms diagnosis and monitors lung function; recommended at diagnosis and periodically.", "references": "GINA Guidelines; ICD-10 J45."}, "D4": {"name": "Osteoarthritis", "icd10": "M17", "text": "<strong>Drug:</strong> NSAIDs are first-line for pain and inflammation in osteoarthritis per NICE; use with gastroprotection when indicated.<br><strong>Procedure:</strong> Joint imaging (X-ray/MRI) supports diagnosis and severity; guides need for referral or surgery.", "references": "NICE Osteoarthritis; ICD-10 M17."}, "D5": {"name": "Anxiety", "icd10": "F41", "text": "<strong>Drug:</strong> SSRIs are first-line pharmacological treatment per NICE for generalised anxiety (F41); evidence-based and well tolerated.<br><strong>Procedure:</strong> Psychological interventions (e.g. CBT) are recommended; counseling supports adherence and monitoring.", "references": "NICE Anxiety; ICD-10 F41."}, "DRUG1": {"name": "DRUG1", "text": "Lisinopril: ACE inhibitor; first-line for hypertension (I10). Evidence-based, reduces CV events (ESC/ESH).", "references": ""}, "DRUG2": {"name": "DRUG2", "text": "Metformin: First-line for type 2 diabetes (E11). ADA/EASD consensus; improves glycaemic control and outcomes.", "references": ""}, "DRUG3": {"name": "DRUG3", "text": "Inhaled corticosteroid: Controller for asthma (J45). GINA guidelines; reduces exacerbations and inflammation.", "references": ""}, "DRUG4": {"name": "DRUG4", "text": "NSAIDs: First-line for osteoarthritis pain (M17). NICE; use with PPI if GI risk.", "references": ""}, "DRUG5": {"name": "DRUG5", "text": "SSRI: First-line for anxiety (F41). NICE; evidence-based for GAD.", "references": ""}, "PROC1": {"name": "PROC1", "text": "BP monitoring: Standard for hypertension (I10). Titrate therapy to target; ESC/ESH.", "references": ""}, "PROC2": {"name": "PROC2", "text": "HbA1c test: Quarterly for diabetes (E11). ADA standard; monitors control.", "references": ""}, "PROC3": {"name": "PROC3", "text": "Spirometry: For asthma (J45). GINA; confirms diagnosis and monitors function.", "references": ""}, "PROC4": {"name": "PROC4", "text": "Joint imaging: For osteoarthritis (M17). NICE; severity and referral decisions.", "references": ""}, "PROC5": {"name": "PROC5", "text": "Counseling: For anxiety (F41). NICE; supports therapy and adherence.", "references": ""}};
   function graphPhysicsOptions(overrides) {
     var opts = {
@@ -1530,10 +1765,11 @@
   }
   function graphEdgeOptions() {
     return {
-      smooth: { type: 'cubicBezier', forceDirection: 'none', roundness: 0.45 },
-      arrows: { to: { enabled: true, scaleFactor: 0.72 } },
-      width: 1.35,
-      selectionWidth: 2,
+      smooth: false,
+      arrows: { to: { enabled: true, scaleFactor: 0.42 } },
+      width: 1.2,
+      selectionWidth: 1.5,
+      hoverWidth: 0.6,
       font: { size: 0, face: 'Inter, system-ui, sans-serif', color: '#64748b', strokeWidth: 0, align: 'middle' }
     };
   }
@@ -1625,8 +1861,8 @@
       net.body.data.edges.update({
         id: e.id,
         opacity: 1,
-        width: e.is_violation ? 2.6 : (rel && ['HAS_DISEASE', 'HAS_SYMPTOM', 'HAD_PROCEDURE'].indexOf(rel) >= 0 ? 1.75 : 1.35),
-        color: edgeColorForRel(rel, !!e.is_violation)
+        width: e.is_violation ? 2 : 1.2,
+        color: (rel === 'HAS_VIOLATION' && e.color && typeof e.color === 'object') ? e.color : edgeColorForRel(rel, !!e.is_violation)
       });
     });
     window._violationPathActive = false;
@@ -1644,7 +1880,7 @@
     net.body.data.nodes.getIds().forEach(function(id) {
       var n = net.body.data.nodes.get(id);
       var onPath = !!pathNodes[id];
-      var isViolationNode = n && n.node_type === 'Violation';
+      var isViolationNode = n && n.node_type === 'Violation' && n.violation_severity !== 'held';
       var upd = { id: id, opacity: 1 };
       if (isViolationNode) {
         upd.borderWidth = 4;
@@ -1684,8 +1920,8 @@
       net.body.data.edges.update({
         id: e.id,
         opacity: 1,
-        width: e.is_violation ? 2.6 : (rel && ['HAS_DISEASE', 'HAS_SYMPTOM', 'HAD_PROCEDURE'].indexOf(rel) >= 0 ? 1.75 : 1.35),
-        color: edgeColorForRel(rel, !!e.is_violation)
+        width: e.is_violation ? 2 : 1.2,
+        color: (rel === 'HAS_VIOLATION' && e.color && typeof e.color === 'object') ? e.color : edgeColorForRel(rel, !!e.is_violation)
       });
     });
     window._violationPathActive = false;
@@ -1974,6 +2210,20 @@
       net.body.data.edges.update({ id: e.id, opacity: lit ? 0.95 : 0.18 });
     });
   }
+  /* Short on-canvas label; the full text stays in full_label (detail card, tooltip). */
+  function graphNodeLabel(n) {
+    var full = String(n.full_label || n.label || '');
+    if (n.node_type === 'ClinicalState') return 'Clinical state';
+    if ((n.node_type === 'Encounter' || n.node_type === 'PatientNote') && full.indexOf(' ') < 0) return n.node_type === 'Encounter' ? 'Encounter' : 'Clinical note';
+    if (n.node_type === 'Violation') {
+      var q = full.match(/'([^']+)'/);
+      var held = /^held/i.test(full) || n.violation_severity === 'held';
+      var kind = /procedure/i.test(full) ? 'procedure' : 'drug';
+      if (q) return (held ? 'Held: ' : 'Missing ' + kind + ': ') + q[1];
+      return full.length > 34 ? full.slice(0, 32) + '…' : full;
+    }
+    return full;
+  }
   function normalizeGraphNodes(nodes) {
     return (nodes || []).map(function(n) {
       var c = Object.assign({}, n);
@@ -1983,18 +2233,29 @@
       if (c.full_label == null) c.full_label = c.label;
       if (c.short_label == null) c.short_label = c.label;
       c.shape = 'dot';
-      var fs = c.node_type === 'Patient' ? 18 : 17;
-      c.font = Object.assign({}, c.font || {}, {
-        size: fs, face: 'Inter, system-ui, sans-serif', color: '#0f172a',
-        background: 'rgba(255,255,255,0.92)', strokeWidth: 2, strokeColor: '#ffffff'
-      });
+      var t = c.node_type, isPt = t === 'Patient';
+      var col = c.glow_color || bg || '#94a3b8';
+      c.size = isPt ? 26 : (t === 'Violation' ? 13 : 12);
+      c.base_size = c.size;
+      c.borderWidth = isPt ? 4 : 3;
+      c.color = { background: col, border: '#ffffff',
+                  highlight: { background: col, border: '#0f172a' }, hover: { background: col, border: '#0f172a' } };
+      c.shadow = { enabled: true, size: 6, x: 0, y: 1, color: 'rgba(15,23,42,0.22)' };
+      c.graph_label = graphNodeLabel(c);
+      c.label = c.graph_label;
+      c.short_label = c.label;
+      c.widthConstraint = { maximum: isPt ? 180 : 120 };
+      c.font = {
+        size: isPt ? 14 : 12, face: 'Inter, system-ui, sans-serif', color: isPt ? '#0f172a' : '#334155',
+        background: 'rgba(248,250,252,0.85)', strokeWidth: 0, vadjust: 2
+      };
       return c;
     });
   }
   var ZOOM_FULL_LABEL_THRESHOLD = 1.2;
   var _graphHoveredNodeId = null;
   var ADMIN_NODE_TYPES = { Hospital: 1, Appointment: 1, FollowUp: 1 };
-  var ADMIN_ONLY_REL_TYPES = { HAS_APPOINTMENT: 1, AT_HOSPITAL: 1, VISITS: 1, FOLLOW_UP: 1 };
+  var ADMIN_ONLY_REL_TYPES = { HAS_APPOINTMENT: 1, AT_HOSPITAL: 1, FOLLOW_UP: 1 };
   var FOCUS_NEIGHBOR_TYPES = { Disease: 1, Doctor: 1, Violation: 1, Symptom: 1, ClinicalState: 1 };
   function buildNodeMap(nodes) {
     var m = {};
@@ -2124,9 +2385,12 @@
   window.applyGraphViewModes = applyGraphViewModes;
   function graphFitWithPadding(net, zoomBoost) {
     if (!net || !net.fit) return;
+    window._ncShift = 0;
+    var ncPanel = document.getElementById('explainPanel');
+    if (ncPanel) ncPanel.classList.add('empty');
     var boost = zoomBoost == null ? 1.35 : zoomBoost;
     try {
-      net.fit({ animation: { duration: 320, easingFunction: 'easeInOutQuad' }, padding: 28 });
+      net.fit({ animation: { duration: 320, easingFunction: 'easeInOutQuad' }, padding: 48 });
       if (boost !== 1) {
         setTimeout(function() {
           try {
@@ -2143,11 +2407,10 @@
     } catch (e) {}
   }
   function edgeColorForRel(rel, isViolation) {
-    if (rel === 'HAS_VIOLATION' || isViolation) return { color: '#dc2626', highlight: '#991b1b' };
-    if (['HAS_DISEASE', 'HAS_SYMPTOM', 'HAD_PROCEDURE'].indexOf(rel) >= 0) return { color: 'rgba(59,130,246,0.72)', highlight: '#2563eb' };
-    if (['HAS_APPOINTMENT', 'AT_HOSPITAL', 'VISITS', 'FOLLOW_UP', 'RECOMMENDED_DRUG', 'RECOMMENDED_PROCEDURE', 'TREATED_WITH', 'ORDERED_LAB'].indexOf(rel) >= 0)
-      return { color: 'rgba(148,163,184,0.65)', highlight: '#64748b' };
-    return { color: 'rgba(148,163,184,0.42)', highlight: '#64748b' };
+    if (rel === 'HAS_VIOLATION' || isViolation) return { color: 'rgba(220,60,61,0.85)', highlight: '#b91c1c', hover: '#b91c1c' };
+    if (['RECOMMENDED_DRUG', 'RECOMMENDED_PROCEDURE', 'FOLLOW_UP'].indexOf(rel) >= 0)
+      return { color: 'rgba(148,163,184,0.45)', highlight: '#64748b', hover: '#64748b' };
+    return { color: 'rgba(100,116,139,0.38)', highlight: '#64748b', hover: '#64748b' };
   }
   function normalizeGraphEdges(edges) {
     return (edges || []).map(function(e) {
@@ -2155,14 +2418,94 @@
       var rel = c.rel_type || c.label || '';
       c.label = '';
       if (!c.title && rel) c.title = rel;
-      if (!c.color || typeof c.color === 'string') {
+      if (!c.color || typeof c.color === 'string' || (rel !== 'HAS_VIOLATION' && !c.is_violation)) {
         c.color = edgeColorForRel(rel, !!c.is_violation);
       }
+      if (rel === 'RECOMMENDED_DRUG' || rel === 'RECOMMENDED_PROCEDURE') c.dashes = [4, 4];
+      c.width = c.is_violation || rel === 'HAS_VIOLATION' ? 2 : 1.2;
       return c;
     });
   }
+  var GRAPH_TYPE_ORDER = ['Violation', 'Disease', 'Symptom', 'ClinicalState', 'Lab', 'Drug', 'Procedure',
+    'Doctor', 'Encounter', 'PatientNote', 'Appointment', 'FollowUp', 'Hospital'];
+  function _graphTypeRank(t) { var i = GRAPH_TYPE_ORDER.indexOf(t); return i < 0 ? GRAPH_TYPE_ORDER.length : i; }
+  function _graphName(n) { return String(n.full_label || n.label || ''); }
+  function graphLayoutCentreId(net) {
+    if (window._compareActive || !net || !net.body) return null;
+    var pid = getEffectiveIsolationPatientId(), pts = [], hit = null;
+    net.body.data.nodes.get().forEach(function(n) {
+      if (n.node_type !== 'Patient') return;
+      pts.push(n.id);
+      if (pid && String(n.id_prop) === String(pid)) hit = n.id;
+    });
+    return hit != null ? hit : (pts.length === 1 ? pts[0] : null);
+  }
+  /* Patient in the centre; its direct neighbours on a ring, grouped by type (gap between groups);
+     everything else on an outer ring, next to the neighbour it hangs off. Deterministic: the
+     same patient always draws the same way. Returns [{id, x, y}]. */
+  function radialGraphPositions(nodes, edges, centreId) {
+    var byId = {}, adj = {}, out = [], ang = {};
+    nodes.forEach(function(n) { byId[n.id] = n; });
+    edges.forEach(function(e) {
+      if (!byId[e.from] || !byId[e.to]) return;
+      (adj[e.from] = adj[e.from] || []).push(e.to);
+      (adj[e.to] = adj[e.to] || []).push(e.from);
+    });
+    var order = function(a, b) {
+      var A = byId[a], B = byId[b];
+      return _graphTypeRank(A.node_type) - _graphTypeRank(B.node_type) || _graphName(A).localeCompare(_graphName(B));
+    };
+    var ring1 = (adj[centreId] || []).filter(function(id, i, a) { return id !== centreId && a.indexOf(id) === i; }).sort(order);
+    var slots = [], prev = null;
+    ring1.forEach(function(id) {
+      var t = byId[id].node_type;
+      if (prev !== null && t !== prev) slots.push(null);
+      slots.push(id); prev = t;
+    });
+    if (ring1.length > 2 && byId[ring1[0]].node_type !== prev) slots.push(null);
+    var n1 = Math.max(slots.length, 1);
+    var gap = 118;
+    var r1 = Math.max(200, n1 * gap / (2 * Math.PI));
+    out.push({ id: centreId, x: 0, y: 0 });
+    slots.forEach(function(id, i) {
+      if (id == null) return;
+      var a = -Math.PI / 2 + 2 * Math.PI * i / n1;
+      ang[id] = a;
+      out.push({ id: id, x: r1 * Math.cos(a), y: r1 * Math.sin(a) });
+    });
+    var rest = nodes.map(function(n) { return n.id; }).filter(function(id) { return id !== centreId && ang[id] == null; }).sort(order);
+    var r2 = r1 + 190, step = gap / r2, used = {};
+    var placeOuter = function(id, a) {
+      var base = Math.round(a / step), k = 0, tries = 0, key = base;
+      while (used[key] && tries < 400) { tries++; k = k > 0 ? -k : -k + 1; key = base + k; }
+      used[key] = true;
+      ang[id] = key * step;
+      out.push({ id: id, x: r2 * Math.cos(ang[id]), y: r2 * Math.sin(ang[id]) });
+    };
+    for (var pass = 0; pass < 4 && rest.length; pass++) {
+      rest = rest.filter(function(id) {
+        var anchor = (adj[id] || []).filter(function(o) { return ang[o] != null; })[0];
+        if (anchor == null && pass < 3) return true;
+        placeOuter(id, anchor != null ? ang[anchor] : -Math.PI / 2);
+        return false;
+      });
+    }
+    return out;
+  }
   function runGraphLayout(net, done) {
     if (!net) { if (done) done(); return; }
+    var centre = null;
+    try { centre = graphLayoutCentreId(net); } catch (eC) { centre = null; }
+    if (centre != null) {
+      try {
+        unfreezeGraphLayout(net);
+        net.setOptions({ physics: { enabled: false } });
+        net.body.data.nodes.update(radialGraphPositions(net.body.data.nodes.get(), net.body.data.edges.get(), centre));
+        finishGraphViewport(net, { patientCenter: false, zoomBoost: 1 });
+        if (done) done();
+        return;
+      } catch (eR) { console.warn('radial layout failed, using physics', eR); }
+    }
     var finished = false;
     function finish() {
       if (finished) return;
@@ -2225,32 +2568,145 @@
     var n = (typeof window !== 'undefined' && window.network && window.network.body) ? window.network : (typeof network !== 'undefined' && network && network.body ? network : null);
     return n || null;
   }
+  var NODE_TYPE_NAMES = { ClinicalState: 'Clinical state', FollowUp: 'Follow-up', PatientNote: 'Patient note', Violation: 'Alert' };
+  var REL_NAMES = { HAS_DISEASE: 'diagnosis', HAS_SYMPTOM: 'symptom', TREATED_WITH: 'treated with', HAD_PROCEDURE: 'procedure',
+    VISITS: 'doctor', HAS_VIOLATION: 'alert', HAS_CLINICAL_STATE: 'clinical state', ORDERED_LAB: 'lab', HAS_ENCOUNTER: 'encounter',
+    RECOMMENDED_DRUG: 'recommended drug', RECOMMENDED_PROCEDURE: 'recommended procedure', HAS_APPOINTMENT: 'appointment',
+    AT_HOSPITAL: 'hospital', FOLLOW_UP: 'follow-up', HAS_NOTE: 'note' };
+  function _ncEsc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function(ch) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  /* Node titles are "Type — Name", a blank line, a description, then optional "Key: value" lines. */
+  function _ncParseTitle(title, name, type) {
+    var NL = String.fromCharCode(10);
+    var lines = String(title || '').split(NL).map(function(l) { return l.trim(); });
+    var desc = [], kv = [], severity = null;
+    lines.slice(1).forEach(function(l) {
+      if (!l || l === name) return;
+      var head = l.match(/^([A-Za-z -]+) — (.+)$/);
+      if (head && head[1].replace(/[ -]/g, '').toLowerCase() === String(type).toLowerCase()) {
+        if (head[2] !== name) severity = head[2];
+        return;
+      }
+      var m = l.match(/^([A-Za-z][A-Za-z0-9 ()/%._-]{0,28}):[ ](.+)$/);
+      if (m) kv.push([m[1], m[2]]); else desc.push(l);
+    });
+    return { desc: desc.join(' '), kv: kv, severity: severity };
+  }
+  window._ncShift = 0;
+  function _ncShiftView(on) {
+    var net = getNet(), panel = document.getElementById('explainPanel');
+    if (!net || !panel) return;
+    try {
+      var sc = net.getScale(), pos = net.getViewPosition();
+      var want = on ? (panel.offsetWidth + 76) / 2 / sc : 0;
+      var dx = want - window._ncShift;
+      if (Math.abs(dx) < 1) return;
+      window._ncShift = want;
+      net.moveTo({ position: { x: pos.x + dx, y: pos.y }, scale: sc, animation: { duration: 260, easingFunction: 'easeInOutQuad' } });
+    } catch (e) {}
+  }
+  function closeNodeCard() {
+    var panel = document.getElementById('explainPanel');
+    if (!panel || panel.classList.contains('empty')) return;
+    panel.classList.add('empty');
+    _ncShiftView(false);
+  }
+  window.closeNodeCard = closeNodeCard;
+  function _ncFocusNode(id) {
+    var net = getNet(); if (!net) return;
+    try { net.selectNodes([id]); } catch (e) {}
+    applyEgoHighlight(id);
+    showExplanation(id);
+  }
+  window._ncFocusNode = _ncFocusNode;
   function showExplanation(nodeId) {
     var net = getNet(); if (!net) return;
     var nodeData = net.body.data.nodes.get(nodeId);
-    if (!nodeData) { document.getElementById('explainPanel').classList.add('empty'); return; }
-    var displayName = nodeData.full_label || nodeData.label;
-    var expl = nodeData.id_prop ? EXPLANATIONS[nodeData.id_prop] : null;
     var panel = document.getElementById('explainPanel');
-    var title = document.getElementById('explainTitle');
-    var content = document.getElementById('explainContent');
-    panel.classList.remove('empty');
-    if (expl && (expl.text || expl.name)) {
-      title.textContent = (expl.name || displayName) + ' — Protocol explanation';
-      var html = (expl.text || '').replace(/\n/g, '<br>');
-      if (expl.references) html += '<br><small>Refs: ' + expl.references + '</small>';
-      content.innerHTML = html || 'No explanation available.';
-    } else {
-      title.textContent = displayName + ' — Info';
-      content.innerHTML = 'Node type: <strong>' + (nodeData.node_type || '') + '</strong>. Click a Disease, Drug, or Procedure node for protocol explanation (why recommended).';
+    if (!nodeData) { panel.classList.add('empty'); return; }
+    var type = nodeData.node_type || 'Node';
+    var displayName = String(nodeData.full_label || nodeData.label || '').replace(/^[*]|[*]$/g, '');
+    var expl = nodeData.id_prop ? EXPLANATIONS[nodeData.id_prop] : null;
+    var parsed = _ncParseTitle(nodeData.title, displayName, type);
+    try { var tip = document.querySelector('div.vis-tooltip'); if (tip) tip.style.visibility = 'hidden'; } catch (eTip) {}
+    document.getElementById('explainDot').style.background = nodeData.glow_color || '#94a3b8';
+    document.getElementById('explainType').textContent = NODE_TYPE_NAMES[type] || type;
+    document.getElementById('explainTitle').textContent = displayName;
+    var html = '';
+    if (type === 'Patient') {
+      var bits = [];
+      if (nodeData.id_prop) bits.push(['Patient ID', nodeData.id_prop]);
+      if (nodeData.patient_age != null) bits.push(['Age', nodeData.patient_age]);
+      if (nodeData.patient_sex) bits.push(['Sex', nodeData.patient_sex]);
+      var seenKeys = {};
+      parsed.kv = bits.concat(parsed.kv).filter(function(p) {
+        var k = String(p[0]).toLowerCase().replace('patient identifier', 'patient id');
+        if (seenKeys[k]) return false;
+        seenKeys[k] = true;
+        return true;
+      });
+      parsed.desc = '';
     }
-    if (nodeData.node_type === 'Patient' && nodeData.id_prop) {
-      content.innerHTML += '<button type="button" class="view-timeline-btn" onclick="openTimeline(\'' + nodeData.id_prop + '\')">'
-        + '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>'
-        + 'View Timeline</button>';
+    if (type === 'Violation') {
+      var held = nodeData.violation_severity === 'held';
+      var sev = String(parsed.severity || nodeData.violation_severity || 'alert');
+      html += '<p class="nc-alert' + (held ? ' held' : '') + '"><b>' + (held ? 'Appropriately held' : _ncEsc(sev.charAt(0).toUpperCase() + sev.slice(1).toLowerCase()) + ' alert') +
+        '</b> — ' + (held ? 'the protocol recommendation was deliberately not given; no action needed.' : 'documented care differs from the protocol for this patient.') + '</p>';
+    } else if (parsed.desc) {
+      html += '<p class="nc-desc">' + _ncEsc(parsed.desc) + '</p>';
+    }
+    if (parsed.kv.length) {
+      html += '<dl class="nc-kv">' + parsed.kv.map(function(p) { return '<dt>' + _ncEsc(p[0]) + '</dt><dd>' + _ncEsc(p[1]) + '</dd>'; }).join('') + '</dl>';
+    }
+    if (expl && expl.text) {
+      html += '<div class="nc-sec">Why the protocol recommends it</div><p class="nc-proto">' +
+        String(expl.text).split(String.fromCharCode(10)).join('<br>') +
+        (expl.references ? '<span class="nc-refs">' + _ncEsc(expl.references) + '</span>' : '') + '</p>';
+    }
+    var links = [];
+    net.body.data.edges.get().forEach(function(e) {
+      var other = e.from === nodeId ? e.to : (e.to === nodeId ? e.from : null);
+      if (other == null) return;
+      var o = net.body.data.nodes.get(other);
+      if (!o) return;
+      var rel = e.rel_type || e.title || '';
+      links.push({ id: other, name: String(o.full_label || o.label || '').replace(/^[*]|[*]$/g, ''), type: o.node_type,
+                   color: o.glow_color || '#94a3b8', rel: REL_NAMES[rel] || String(rel).toLowerCase().replace(/_/g, ' ') });
+    });
+    links.sort(function(a, b) { return _graphTypeRank(a.type) - _graphTypeRank(b.type) || a.name.localeCompare(b.name); });
+    if (links.length) {
+      html += '<div class="nc-sec">Connected (' + links.length + ')</div><ul class="nc-links">' + links.map(function(l) {
+        return '<li data-node="' + _ncEsc(l.id) + '" title="Show ' + _ncEsc(l.name) + '"><span class="nc-ldot" style="background:' + l.color + '"></span>' +
+          '<span class="nc-lname">' + _ncEsc(l.name) + '</span><span class="nc-lrel">' + _ncEsc(l.rel) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    var content = document.getElementById('explainContent');
+    content.innerHTML = html || '<p class="nc-desc">No further details for this node.</p>';
+    content.querySelectorAll('.nc-links li').forEach(function(li) {
+      li.addEventListener('click', function() {
+        var id = li.getAttribute('data-node');
+        var hit = links.filter(function(l) { return String(l.id) === id; })[0];
+        if (hit) _ncFocusNode(hit.id);
+      });
+    });
+    var actions = document.getElementById('explainActions');
+    actions.innerHTML = '';
+    actions.style.display = 'none';
+    if (type === 'Patient' && nodeData.id_prop) {
+      actions.style.display = '';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'view-timeline-btn';
+      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>View timeline';
+      btn.addEventListener('click', function() { openTimeline(nodeData.id_prop); });
+      actions.appendChild(btn);
       renderPatientSummary(nodeData.id_prop);
       renderInsightPanel(nodeData.id_prop);
     }
+    var wasOpen = !panel.classList.contains('empty');
+    panel.classList.remove('empty');
+    if (!wasOpen) { panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = ''; }
+    _ncShiftView(true);
   }
   function getConnectedNodeIds(startId) {
     var net = getNet(); if (!net) return [];
@@ -2321,19 +2777,8 @@
     net.body.data.nodes.get().forEach(function(nd) {
       var short = nd.short_label != null ? nd.short_label : nd.label;
       var full = nd.full_label || nd.label || short;
-      var useFull = showFull || nd.id === _graphHoveredNodeId || selectedIds[nd.id];
-      var label = useFull ? full : short;
-      var fs = nd.node_type === 'Patient' ? 18 : 17;
-      if (nd.label !== label || !(nd.font && nd.font.size === fs)) {
-        net.body.data.nodes.update({
-          id: nd.id,
-          label: label,
-          font: Object.assign({}, nd.font || {}, {
-            size: fs, face: 'Inter, system-ui, sans-serif',
-            background: 'rgba(255,255,255,0.92)', strokeWidth: 2, strokeColor: '#ffffff', color: '#0f172a'
-          })
-        });
-      }
+      var lab = nd.graph_label || full;
+      if (nd.label !== lab) net.body.data.nodes.update({ id: nd.id, label: lab });
     });
   }
   function onGraphZoom(params) {
@@ -5128,10 +5573,10 @@
     if (twoGroups) {
       html += '<div class="ps-group-label">Real patients</div>';
       real.forEach(function(p) { html += row(p); });
-      html += '<div class="ps-group-label">Sample patients (MIMIC)</div>';
+      html += '<div class="ps-group-label">MIMIC patients</div>';
       sample.forEach(function(p) { html += row(p); });
     } else {
-      if (onlySample) html += '<div class="ps-group-label">Sample patients (MIMIC)</div>';
+      if (onlySample) html += '<div class="ps-group-label">MIMIC patients</div>';
       real.forEach(function(p) { html += row(p); });
       sample.forEach(function(p) { html += row(p); });
     }
@@ -5151,6 +5596,7 @@
   }
 
   function runComparison() {
+    try { closeNodeCard(); } catch (eNc) {}
     var cbs = document.querySelectorAll('#comparePatientList input[type="checkbox"]:checked');
     var ids = [];
     cbs.forEach(function(c) { ids.push(c.value); });
@@ -6201,6 +6647,219 @@
   }
 
   window.runBenchmark = runBenchmark;
+
+  /* ---- Graph vs FHIR ---- */
+  var _gvfChart = null;
+  function _esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+
+  function openFhirCompare() {
+    var m = document.getElementById('fhirModal');
+    m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+    document.getElementById('fhirLoading').classList.add('visible');
+    document.getElementById('fhirContent').style.display = 'none';
+    var apiUrl = (document.getElementById('aiApiUrl') && document.getElementById('aiApiUrl').value || 'http://localhost:8000').replace(/\/$/, '');
+    fetch(apiUrl + '/graph-vs-fhir')
+      .then(function(r) { if (!r.ok) throw new Error('API error ' + r.status); return r.json(); })
+      .then(renderFhirCompare)
+      .catch(function(err) {
+        document.getElementById('fhirLoading').innerHTML = '<span>Could not run the comparison: ' + _esc(err.message) +
+          '. Start the API with: uvicorn api_server:app --port 8000</span>';
+      });
+  }
+
+  function closeFhirCompare() {
+    var m = document.getElementById('fhirModal');
+    m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+    if (_gvfChart) { _gvfChart.destroy(); _gvfChart = null; }
+  }
+
+  function renderFhirCompare(d) {
+    document.getElementById('fhirLoading').classList.remove('visible');
+    document.getElementById('fhirContent').style.display = '';
+    var qs = d.questions || [];
+    var same = qs.filter(function(q) { return q.same_answer; }).length;
+    var fReq = qs.reduce(function(a, q) { return a + q.fhir.requests; }, 0);
+    var fRes = qs.reduce(function(a, q) { return a + q.fhir.resources_transferred; }, 0);
+    var joins = qs.filter(function(q) { return q.fhir.client_side_join; }).length;
+    var tiles = [
+      [same + ' / ' + qs.length, 'questions with identical answers'],
+      [qs.length + ' vs ' + fReq, 'graph queries vs FHIR requests'],
+      [fRes.toLocaleString(), 'FHIR resources sent to the client'],
+      [joins + ' / ' + qs.length, 'questions where the FHIR client must join data itself']
+    ];
+    document.getElementById('gvfTiles').innerHTML = tiles.map(function(t) {
+      return '<div class="gvf-tile"><div class="gvf-tile-v">' + _esc(t[0]) + '</div><div class="gvf-tile-k">' + _esc(t[1]) + '</div></div>'; }).join('');
+    document.getElementById('gvfLead').textContent = d.patients + ' patients: ' + d.graph_size.nodes + ' nodes and ' +
+      d.graph_size.relationships + ' relationships in the graph; ' + d.fhir_size.resources + ' FHIR resources (' +
+      Object.keys(d.fhir_size.by_type).map(function(k) { return d.fhir_size.by_type[k] + ' ' + k; }).join(', ') + ').';
+    document.getElementById('gvfRows').innerHTML = qs.map(function(q) {
+      var f = q.fhir;
+      var tie = f.requests === 1 && !f.client_side_join;
+      var log = (f.request_log || []).map(function(x) {
+        return x.request + '\n    -> ' + x.matches + ' matches' + (x.included ? ' + ' + x.included + ' included' : '') + ', ' + (x.bytes / 1024).toFixed(1) + ' KB'; }).join('\n');
+      return '<tr><td><div class="gvf-q">' + _esc(q.id + '. ' + q.title) + '</div><div class="gvf-why">' + _esc(q.why) + '</div>' +
+        '<details class="gvf-details"><summary>Show the Cypher and the FHIR requests</summary>' +
+        '<div class="gvf-lbl">Cypher (one query)</div><pre>' + _esc(q.cypher) + '</pre>' +
+        '<div class="gvf-lbl">FHIR REST requests</div><pre>' + _esc(log) + '</pre>' +
+        '<div class="gvf-why">' + _esc(q.fhir_note) + '</div></details></td>' +
+        '<td>' + (q.same_answer ? '&#10003; ' + q.answer_rows + ' row' + (q.answer_rows === 1 ? '' : 's') : '&#10007; differs') + '</td>' +
+        '<td>1 query<br><span class="gvf-why">' + q.graph.relationships_traversed + ' relationships traversed</span></td>' +
+        '<td>' + f.requests + ' request' + (f.requests === 1 ? '' : 's') + '<br><span class="gvf-why">' + f.resources_transferred +
+        ' resources, ' + f.kb_transferred + ' KB' + (f.client_side_join ? ', joined on the client' : '') + '</span></td>' +
+        '<td><span class="gvf-tag ' + (tie ? 'tie' : 'graph') + '">' + (tie ? 'Tie' : 'Graph simpler') + '</span></td></tr>';
+    }).join('');
+    document.getElementById('gvfPage').textContent = d.page_size;
+    var sc = d.scaling;
+    if (sc && window.Chart) {
+      var colors = ['#257de0', '#f47230', '#00b894'];
+      var titles = {}; qs.forEach(function(q) { titles[q.id] = q.title; });
+      var ids = Object.keys(sc.series);
+      var datasets = ids.map(function(id, i) {
+        return { label: id + ' ' + titles[id], data: sc.series[id].map(function(p) { return { x: p.patients, y: p.fhir_requests }; }),
+                 borderColor: colors[i], backgroundColor: colors[i], borderWidth: 2, pointRadius: 4, tension: 0 };
+      });
+      datasets.push({ label: 'Graph: 1 query at every size', data: sc.sizes.map(function(n) { return { x: n, y: 1 }; }),
+                      borderColor: '#64748b', backgroundColor: '#64748b', borderDash: [5, 4], borderWidth: 2, pointRadius: 0 });
+      if (_gvfChart) _gvfChart.destroy();
+      _gvfChart = new Chart(document.getElementById('gvfScaling'), {
+        type: 'line', data: { datasets: datasets },
+        options: { responsive: true, maintainAspectRatio: false, animation: false, parsing: false,
+          interaction: { mode: 'nearest', intersect: false },
+          scales: { x: { type: 'linear', title: { display: true, text: 'patients', font: { size: 10 } }, ticks: { font: { size: 10 } }, grid: { color: '#f1f5f9' } },
+                    y: { beginAtZero: true, title: { display: true, text: 'requests', font: { size: 10 } }, ticks: { font: { size: 10 } }, grid: { color: '#f1f5f9' } } },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } },
+                     tooltip: { callbacks: { label: function(c) { return c.dataset.label + ': ' + c.parsed.y + ' request' + (c.parsed.y === 1 ? '' : 's') + ' at ' + c.parsed.x + ' patients'; } } } } }
+      });
+      var head = '<tr><th>Patients</th>' + ids.map(function(id) { return '<th>' + _esc(id) + ' FHIR requests / resources</th>'; }).join('') + '<th>Graph</th></tr>';
+      var body = sc.sizes.map(function(n, i) {
+        return '<tr><td>' + n.toLocaleString() + '</td>' + ids.map(function(id) { var p = sc.series[id][i];
+          return '<td>' + p.fhir_requests + ' / ' + p.fhir_resources.toLocaleString() + '</td>'; }).join('') + '<td>1 query</td></tr>'; }).join('');
+      document.getElementById('gvfScaleTable').innerHTML = '<thead>' + head + '</thead><tbody>' + body + '</tbody>';
+    }
+    document.getElementById('gvfFoot').textContent = 'FHIR side: ' + (d.mode === 'live' ? 'a live FHIR server.' :
+      'an in-memory server implementing the R4 search features used (chaining, _has, _include, $everything, paging at _count=' + d.page_size + ').') +
+      ' Graph side: the app\'s property graph (same model as Neo4j). Speed is not compared: both run in memory here. ' +
+      'Run python graph_vs_fhir.py --fhir-url <server> against a real FHIR server (e.g. HAPI) for live numbers.';
+  }
+  window.openFhirCompare = openFhirCompare;
+
+  /* ---- Context-format benchmark ---- */
+  var _cfbChart = null, _cfbSizeChart = null;
+  var CFB_COLORS = { graph: '#257de0', json: '#f47230', fhir: '#00b894', table: '#f2a600', flat: '#ee7fac' };
+  var CFB_LABELS = { graph: 'Graph', json: 'Nested JSON', fhir: 'FHIR Bundle', table: 'Tables (CSV)', flat: 'Shuffled lines' };
+  function openFormatBench() {
+    var m = document.getElementById('formatModal');
+    m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+    var apiUrl = (document.getElementById('aiApiUrl') && document.getElementById('aiApiUrl').value || 'http://localhost:8000').replace(/[/]$/, '');
+    fetch(apiUrl + '/context-format-benchmark')
+      .then(function(r) { if (!r.ok) throw new Error('API error ' + r.status); return r.json(); })
+      .then(renderFormatBench)
+      .catch(function(err) {
+        document.getElementById('cfbLoading').innerHTML = '<span>No results available: ' + _esc(err.message) + '. Run python context_format_benchmark.py</span>';
+      });
+  }
+  function closeFormatBench() {
+    var m = document.getElementById('formatModal');
+    m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+    if (_cfbChart) { _cfbChart.destroy(); _cfbChart = null; }
+    if (_cfbSizeChart) { _cfbSizeChart.destroy(); _cfbSizeChart = null; }
+  }
+  function _pval(p) { return p < 0.001 ? 'p<0.001' : 'p=' + Number(p).toFixed(3); }
+  function _cfbDiff(p) {
+    if (!p || p.mean_f1_minus_graph == null) return '—';
+    var sig = p.ci95[0] > 0 || p.ci95[1] < 0;
+    return (sig ? '<b>' : '') + (p.mean_f1_minus_graph >= 0 ? '+' : '') + _pct(p.mean_f1_minus_graph) + (sig ? '</b>' : '') +
+      ' <span class="cfb-sig">(' + _pct(p.ci95[0]) + ' to ' + _pct(p.ci95[1]) + ', ' + _pval(p.sign_test_p) + ')</span>';
+  }
+  function _renderCfbSizes(d) {
+    var sizes = d.sizes || [], fm = d.formats;
+    var sec = document.getElementById('cfbSizeSection');
+    if (!d.by_size || sizes.length < 2) { sec.style.display = 'none'; return; }
+    sec.style.display = '';
+    if (window.Chart) {
+      if (_cfbSizeChart) _cfbSizeChart.destroy();
+      _cfbSizeChart = new Chart(document.getElementById('cfbSizes'), {
+        type: 'line',
+        data: { labels: sizes.map(function(k) { return k + ' patients'; }),
+                datasets: fm.map(function(f) { return { label: CFB_LABELS[f], borderColor: CFB_COLORS[f], backgroundColor: CFB_COLORS[f],
+                  borderWidth: f === 'graph' || f === 'json' ? 2.5 : 1.5, pointRadius: 3,
+                  data: sizes.map(function(k) { var v = d.by_size[String(k)].overall.all[f].f1; return v == null ? null : Math.round(v * 1000) / 10; }) }; }) },
+        options: { responsive: true, maintainAspectRatio: false, animation: false,
+          scales: { y: { min: 0, max: 100, title: { display: true, text: 'F1 (%)', font: { size: 10 } }, ticks: { font: { size: 10 } }, grid: { color: '#f1f5f9' } },
+                    x: { ticks: { font: { size: 11 } }, grid: { display: false } } },
+          plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } },
+                     tooltip: { callbacks: { label: function(c) { return c.dataset.label + ': F1 ' + c.parsed.y + '%'; } } } } }
+      });
+    }
+    var head = '<thead><tr><th>Patients</th><th>Questions</th>' + fm.map(function(f) { return '<th>' + CFB_LABELS[f] + '</th>'; }).join('') +
+      '<th>JSON minus graph</th><th>Graph prompt tokens</th><th>FHIR prompt tokens</th></tr></thead>';
+    var body = sizes.map(function(k) {
+      var b = d.by_size[String(k)], o = b.overall.all;
+      return '<tr><td><b>' + k + '</b></td><td>' + b.n_items + '</td>' + fm.map(function(f) { return '<td>' + _pct(o[f].f1) + '</td>'; }).join('') +
+        '<td>' + _cfbDiff(b.paired_vs_graph.json) + '</td><td>' + Math.round(o.graph.prompt_tokens).toLocaleString() + '</td><td>' +
+        Math.round(o.fhir.prompt_tokens).toLocaleString() + '</td></tr>';
+    }).join('');
+    document.getElementById('cfbSizeTable').innerHTML = head + '<tbody>' + body + '</tbody>';
+  }
+  function _pct(x) { return x == null ? '—' : (x * 100).toFixed(1); }
+  function renderFormatBench(d) {
+    document.getElementById('cfbLoading').classList.remove('visible');
+    document.getElementById('cfbContent').style.display = '';
+    var all = d.overall.all, fm = d.formats;
+    var nAns = fm.reduce(function(a, f) { return a + all[f].n; }, 0);
+    var sizes = d.sizes || [d.sample_size];
+    document.getElementById('cfbLead').textContent = d.n_items + ' questions (7 types' + (sizes.length > 1 ? ', ' + sizes.length + ' context sizes' : '') +
+      ') x ' + fm.length + ' formats x ' + d.models.length + ' models (' + d.models.join(', ') + ') = ' + nAns.toLocaleString() +
+      ' answers. Each question shows the model ' + (sizes.length > 1 ? sizes.join(', ') + ' patients' : d.sample_size + ' patients') + ' plus the protocols.';
+    if (window.Chart) {
+      if (_cfbChart) _cfbChart.destroy();
+      _cfbChart = new Chart(document.getElementById('cfbBars'), {
+        type: 'bar',
+        data: { labels: fm.map(function(f) { return CFB_LABELS[f]; }),
+                datasets: [{ data: fm.map(function(f) { return Math.round(all[f].f1 * 1000) / 10; }), backgroundColor: '#257de0', borderRadius: 4, barThickness: 18 }] },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
+          scales: { x: { min: 0, max: 100, title: { display: true, text: 'F1 (%)', font: { size: 10 } }, ticks: { font: { size: 10 } }, grid: { color: '#f1f5f9' } },
+                    y: { ticks: { font: { size: 11 } }, grid: { display: false } } },
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(c) { return 'F1 ' + c.parsed.x + '%'; } } } } }
+      });
+    }
+    var head = '<thead><tr><th>Format</th><th>F1</th><th>Exact answer</th><th>Prompt tokens</th><th>Difference vs graph (F1)</th></tr></thead>';
+    var body = fm.map(function(f) {
+      var o = all[f], p = d.paired_vs_graph[f];
+      var diff = f === 'graph' ? 'reference' : (p.mean_f1_minus_graph >= 0 ? '+' : '') + _pct(p.mean_f1_minus_graph) + ' pts <span class="cfb-sig">(95% CI ' +
+        _pct(p.ci95[0]) + ' to ' + _pct(p.ci95[1]) + '; sign test ' + _pval(p.sign_test_p) + '; better ' + p.better + ', worse ' + p.worse + ' of ' + p.n_pairs + ')</span>';
+      return '<tr><td><b>' + CFB_LABELS[f] + '</b></td><td>' + _pct(o.f1) + '%</td><td>' + _pct(o.exact) + '%</td><td>' +
+        Math.round(o.prompt_tokens).toLocaleString() + '</td><td>' + diff + '</td></tr>';
+    }).join('');
+    document.getElementById('cfbTable').innerHTML = head + '<tbody>' + body + '</tbody>';
+    _renderCfbSizes(d);
+    var pq = d.paired_by_qtype;
+    var th = '<thead><tr><th>Question type</th>' + fm.map(function(f) { return '<th>' + CFB_LABELS[f] + '</th>'; }).join('') +
+      (pq ? '<th>JSON minus graph</th>' : '') + '</tr></thead>';
+    var shade = function(v) {
+      if (v == null) return '';
+      var steps = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac'];
+      var i = Math.max(0, Math.min(steps.length - 1, Math.floor(v * steps.length - 0.0001)));
+      return 'background:' + steps[i] + ';color:' + (i >= 3 ? '#ffffff' : '#0f172a');
+    };
+    var tb = d.qtypes.map(function(q) {
+      return '<tr><td>' + _esc(d.qtype_names[q]) + '</td>' + fm.map(function(f) { var v = d.per_qtype_f1[q][f];
+        return '<td class="cfb-cell" style="' + shade(v) + '">' + _pct(v) + '</td>'; }).join('') +
+        (pq ? '<td>' + _cfbDiff(pq[q].json) + '</td>' : '') + '</tr>'; }).join('');
+    document.getElementById('cfbTypes').innerHTML = th + '<tbody>' + tb + '</tbody>';
+    var mh = '<thead><tr><th>Model</th>' + fm.map(function(f) { return '<th>' + CFB_LABELS[f] + '</th>'; }).join('') + '</tr></thead>';
+    var mb = d.models.map(function(m) { return '<tr><td>' + _esc(m) + '</td>' + fm.map(function(f) { return '<td>' + _pct(d.overall[m][f].f1) + '</td>'; }).join('') + '</tr>'; }).join('');
+    document.getElementById('cfbModels').innerHTML = mh + '<tbody>' + mb + '</tbody>';
+    if (d.example) {
+      document.getElementById('cfbExample').innerHTML = '<div class="gvf-why">Patient ' + _esc(d.example.patient) + ', for the question: ' + _esc(d.example.question) + '</div>' +
+        fm.map(function(f) { return '<div class="gvf-lbl">' + CFB_LABELS[f] + '</div><pre>' + _esc(d.example.contexts[f]) + '</pre>'; }).join('');
+    }
+    document.getElementById('cfbFoot').textContent = 'Temperature 0, JSON answers, exact answers computed from the same facts. ' +
+      'One run per model and question; differences are paired by question and model; bold differences have a 95% CI that excludes 0. Results file: data/context_format_results.json; every model answer is in data/context_format_runs.jsonl.';
+  }
+  window.openFormatBench = openFormatBench;
+  window.closeFormatBench = closeFormatBench;
+  window.closeFhirCompare = closeFhirCompare;
   window.closeBenchmarkModal = closeBenchmarkModal;
 
   /* ---- Clinical Timeline ---- */
@@ -6305,6 +6964,308 @@
     document.getElementById('timelineEvents').innerHTML = eventsHtml;
     var scrubEl = document.getElementById('timelineScrubber');
     if (scrubEl) updateTimelineAtIndex(parseInt(scrubEl.value, 10) || 0);
+    renderIcuTrends(data.icu_trends, data.ecg);
+  }
+
+  /* ---- Real ICU trends (MIMIC-IV charted data) ----
+     One measure per chart (no dual axes); a shared x axis in hours from ICU admission. */
+  var ICU_SERIES = '#257de0', ICU_ALERT = '#dc3c3d', ICU_VASO = '#f47230', ICU_CULT = '#00b894';
+  var ICU_VITALS = [
+    { key: 'map', canvas: 'icuMap', stat: 'icuStatMap', unit: 'mmHg', lines: [{ y: 65, label: '65' }],
+      alert: function(v) { return v < 65; }, alertText: 'below 65 mmHg', worst: 'min' },
+    { key: 'hr', canvas: 'icuHr', stat: 'icuStatHr', unit: 'bpm', lines: [{ y: 100, label: '100' }],
+      alert: function(v) { return v > 100; }, alertText: 'tachycardia > 100', worst: 'max' },
+    { key: 'spo2', canvas: 'icuSpo2', stat: 'icuStatSpo2', unit: '%', lines: [{ y: 92, label: '92' }],
+      alert: function(v) { return v < 92; }, alertText: 'below 92%', worst: 'min' },
+    { key: 'temp', canvas: 'icuTemp', stat: 'icuStatTemp', unit: '°C', lines: [{ y: 38, label: '38' }, { y: 36, label: '36' }],
+      alert: function(v) { return v >= 38 || v < 36; }, alertText: 'fever or hypothermia', worst: 'max' }
+  ];
+
+  var icuThresholdPlugin = {
+    id: 'icuThresholds',
+    afterDatasetsDraw: function(chart) {
+      var lines = (chart.options.plugins && chart.options.plugins.icuThresholds) || [];
+      var y = chart.scales.y, area = chart.chartArea, ctx = chart.ctx;
+      lines.forEach(function(l) {
+        if (l.y < y.min || l.y > y.max) return;
+        var py = y.getPixelForValue(l.y);
+        ctx.save();
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(area.left, py); ctx.lineTo(area.right, py); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = '#475569'; ctx.font = '10px sans-serif';
+        ctx.textAlign = 'right'; ctx.fillText(l.label, area.right - 2, py - 3);
+        ctx.restore();
+      });
+    }
+  };
+
+  function _icuX(win) {
+    return { type: 'linear', min: win[0], max: win[1], grid: { color: '#e2e8f0' },
+             ticks: { stepSize: 12, font: { size: 10 }, color: '#475569', callback: function(v) { return v + ' h'; } } };
+  }
+  function _icuFmtH(h) { return (h < 0 ? '' : '+') + (Math.round(h * 10) / 10) + ' h'; }
+
+  function _icuLineChart(canvasId, points, unit, lines, alertFn, alertText, win, sparse) {
+    var el = document.getElementById(canvasId);
+    if (!el) return;
+    var data = points.map(function(p) { return { x: p[0], y: p[1] }; });
+    var ys = data.map(function(p) { return p.y; }).concat(lines.map(function(l) { return l.y; }));
+    var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys), pad = Math.max((hi - lo) * 0.1, 1);
+    var step = hi - lo > 30 ? 10 : (hi - lo > 8 ? 2 : 0.5);
+    var yMin = Math.max(0, Math.floor((lo - pad) / step) * step), yMax = Math.ceil((hi + pad) / step) * step;
+    if (unit === '%') yMax = Math.min(yMax, 100);
+    var isAlert = function(c) { return c.raw && alertFn(c.raw.y); };
+    _tlCharts[canvasId] = new Chart(el, {
+      type: 'line',
+      data: { datasets: [{
+        data: data, borderColor: ICU_SERIES, borderWidth: 2, tension: 0, fill: false,
+        pointRadius: function(c) { return isAlert(c) ? 3.5 : (sparse ? 4 : 0); },
+        pointHoverRadius: 5,
+        pointBackgroundColor: function(c) { return isAlert(c) ? ICU_ALERT : ICU_SERIES; },
+        pointBorderColor: '#ffffff', pointBorderWidth: 1
+      }] },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false, parsing: false,
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        scales: { x: _icuX(win), y: { min: yMin, max: yMax, grid: { color: '#f1f5f9' },
+                                      ticks: { stepSize: step, font: { size: 10 }, color: '#475569' } } },
+        plugins: {
+          legend: { display: false }, icuThresholds: lines,
+          tooltip: { callbacks: {
+            title: function(items) { return items.length ? _icuFmtH(items[0].parsed.x) + ' from ICU admission' : ''; },
+            label: function(c) { return c.parsed.y + ' ' + unit + (alertFn(c.parsed.y) ? '  (' + alertText + ')' : ''); }
+          } }
+        }
+      },
+      plugins: [icuThresholdPlugin]
+    });
+  }
+
+  function _icuStat(points, worst, unit, alertFn) {
+    if (!points.length) return 'not charted';
+    var vals = points.map(function(p) { return p[1]; });
+    var w = worst === 'min' ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
+    var n = vals.filter(alertFn).length;
+    return (worst === 'min' ? 'lowest ' : 'highest ') + w + ' · last ' + vals[vals.length - 1] + ' ' + unit +
+      (n ? ' · ' + n + ' of ' + vals.length + ' out of range' : '');
+  }
+
+  /* MIMIC charts a new infusion row at every rate change: join back-to-back rows of one drug
+     (gap under 15 min) into one run that keeps its peak rate. */
+  function _icuMergeRuns(items) {
+    var out = [];
+    items.slice().sort(function(a, b) { return a.drug < b.drug ? -1 : a.drug > b.drug ? 1 : a.start_h - b.start_h; })
+      .forEach(function(it) {
+        var last = out.length ? out[out.length - 1] : null;
+        if (last && last.drug === it.drug && it.start_h <= last.end_h + 0.25) {
+          last.end_h = Math.max(last.end_h, it.end_h);
+          if (it.rate != null && (last.rate == null || it.rate > last.rate)) last.rate = it.rate;
+        } else {
+          out.push(Object.assign({}, it));
+        }
+      });
+    return out;
+  }
+
+  function _icuTreatments(t, win, ecg) {
+    var rows = [], vaso = [], abx = [], cult = [], peak = {};
+    var vasoRuns = _icuMergeRuns(t.vasopressors || []), abxRuns = _icuMergeRuns(t.antibiotics || []);
+    vasoRuns.forEach(function(v) {
+      if (v.rate != null && (!peak[v.drug] || v.rate > peak[v.drug].rate)) peak[v.drug] = v;
+    });
+    vasoRuns.forEach(function(v) {
+      var p = peak[v.drug];
+      var label = v.drug + (p ? ' (max ' + p.rate + ' ' + p.rate_unit + ')' : '');
+      if (rows.indexOf(label) < 0) rows.push(label);
+      vaso.push({ x: [v.start_h, v.end_h], y: label, info: v });
+    });
+    abxRuns.forEach(function(a) {
+      if (rows.indexOf(a.drug) < 0) rows.push(a.drug);
+      abx.push({ x: [a.start_h, a.end_h], y: a.drug, info: a });
+    });
+    if ((t.cultures || []).length) rows.push('Cultures');
+    var ecgIn = ecg && ecg.hours_from_icu_admit >= win[0] && ecg.hours_from_icu_admit <= win[1];
+    if (ecgIn) rows.push('ECG');
+    (t.cultures || []).forEach(function(c) { cult.push({ x: c.h, y: 'Cultures', info: c }); });
+    var wrap = document.getElementById('icuTxWrap'), empty = document.getElementById('icuTxEmpty');
+    document.getElementById('icuStatTx').textContent =
+      Object.keys(peak).length || vaso.length ? 'on vasopressors' : 'no vasopressors';
+    if (!rows.length) { wrap.style.display = 'none'; empty.style.display = ''; return; }
+    wrap.style.display = ''; empty.style.display = 'none';
+    wrap.style.height = (rows.length * 26 + 70) + 'px';
+    var firstAbx = abx.length ? Math.min.apply(null, abx.map(function(a) { return a.x[0]; })) : null;
+    if (firstAbx != null) document.getElementById('icuStatTx').textContent += ' · first antibiotic ' + _icuFmtH(firstAbx);
+    var datasets = [];
+    if (vaso.length) datasets.push({ label: 'Vasopressor infusion', data: vaso, backgroundColor: ICU_VASO,
+      borderRadius: 4, borderSkipped: false, barThickness: 14 });
+    if (abx.length) datasets.push({ label: 'Antibiotic', data: abx, backgroundColor: ICU_SERIES,
+      borderRadius: 4, borderSkipped: false, barThickness: 14 });
+    if (cult.length) datasets.push({ type: 'scatter', label: 'Culture drawn (red = positive)', data: cult,
+      pointStyle: 'triangle', pointRadius: 7, pointHoverRadius: 8, borderColor: '#ffffff', borderWidth: 1,
+      backgroundColor: function(c) { return c.raw && c.raw.info && c.raw.info.positive ? ICU_ALERT : ICU_CULT; } });
+    if (ecgIn) datasets.push({ type: 'scatter', label: '12-lead ECG', data: [{ x: ecg.hours_from_icu_admit, y: 'ECG',
+      info: { ecg: true, h: ecg.hours_from_icu_admit, read: (ecg.machine_read || [])[0] } }],
+      pointStyle: 'rectRot', pointRadius: 7, pointHoverRadius: 8, backgroundColor: '#f2a600', borderColor: '#ffffff', borderWidth: 1 });
+    _tlCharts.icuTx = new Chart(document.getElementById('icuTx'), {
+      type: 'bar',
+      data: { labels: rows, datasets: datasets },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
+        scales: { x: _icuX(win), y: { type: 'category', labels: rows, grid: { display: false },
+                                      ticks: { font: { size: 10 }, color: '#0f172a', autoSkip: false } } },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 }, color: '#475569' } },
+          tooltip: { callbacks: {
+            title: function(items) { return items.length ? items[0].raw.y : ''; },
+            label: function(c) {
+              var i = c.raw.info || {};
+              if (i.ecg) return 'ECG at ' + _icuFmtH(i.h) + (i.read ? ': ' + i.read : '');
+              if (c.dataset.type === 'scatter') return (i.specimen || 'Culture') + ' at ' + _icuFmtH(i.h) + (i.positive ? ' — positive' : ' — no growth reported');
+              var span = _icuFmtH(i.start_h) + ' to ' + _icuFmtH(i.end_h);
+              return i.rate != null ? span + ': up to ' + i.rate + ' ' + (i.rate_unit || '') : span;
+            }
+          } }
+        }
+      }
+    });
+  }
+
+  /* ---- 12-lead ECG (MIMIC-IV-ECG), drawn on standard paper: 25 mm/s, 10 mm/mV ---- */
+  var QT_DRUGS = ['azithromycin', 'erythromycin', 'clarithromycin', 'levofloxacin', 'ciprofloxacin', 'moxifloxacin'];
+
+  function _ecgDecode(d) {
+    var out = [], acc = 0;
+    for (var i = 0; i < d.length; i++) { acc += d[i]; out.push(acc); }
+    return out;
+  }
+
+  function _drawEcg(ecg) {
+    var wrap = document.getElementById('icuEcgWrap'), cv = document.getElementById('icuEcgCanvas');
+    var cssW = wrap.clientWidth || 900;
+    var mm = cssW / 250;                       /* 10 s at 25 mm/s fills the width */
+    var rowMm = 30, rows = 4, cssH = Math.round(rows * rowMm * mm);
+    wrap.style.height = cssH + 'px';
+    var dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+    cv.style.width = cssW + 'px';
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#fff7f7'; ctx.fillRect(0, 0, cssW, cssH);
+    for (var x = 0; x <= 250; x++) {
+      ctx.strokeStyle = x % 5 === 0 ? '#f0a3a3' : '#fbdada'; ctx.lineWidth = x % 5 === 0 ? 0.8 : 0.5;
+      ctx.beginPath(); ctx.moveTo(x * mm, 0); ctx.lineTo(x * mm, cssH); ctx.stroke();
+    }
+    for (var y = 0; y <= rows * rowMm; y++) {
+      ctx.strokeStyle = y % 5 === 0 ? '#f0a3a3' : '#fbdada'; ctx.lineWidth = y % 5 === 0 ? 0.8 : 0.5;
+      ctx.beginPath(); ctx.moveTo(0, y * mm); ctx.lineTo(cssW, y * mm); ctx.stroke();
+    }
+    var fs = ecg.fs || 250, colS = ecg.column_seconds || 2.5;
+    function trace(samples, x0mm, rowIdx) {
+      var mid = (rowIdx + 0.5) * rowMm * mm;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x0mm * mm, rowIdx * rowMm * mm - 8 * mm, cssW, (rowMm + 16) * mm); ctx.clip();
+      ctx.strokeStyle = '#111827'; ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      for (var i = 0; i < samples.length; i++) {
+        var px = (x0mm + (i / fs) * 25) * mm, py = mid - (samples[i] / 1000) * 10 * mm;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke(); ctx.restore();
+    }
+    function label(text, xmm, rowIdx) {
+      ctx.fillStyle = '#111827'; ctx.font = '600 ' + Math.max(10, 3.2 * mm) + 'px sans-serif';
+      ctx.fillText(text, xmm * mm + 3, rowIdx * rowMm * mm + 4.5 * mm);
+    }
+    (ecg.layout || []).forEach(function(row, r) {
+      row.forEach(function(name, c) {
+        var x0 = c * colS * 25;
+        if (ecg.leads && ecg.leads[name]) trace(_ecgDecode(ecg.leads[name]), x0, r);
+        label(name, x0, r);
+        if (c > 0) { ctx.strokeStyle = '#111827'; ctx.lineWidth = 1; ctx.beginPath();
+          var mid = (r + 0.5) * rowMm * mm; ctx.moveTo(x0 * mm, mid - 3 * mm); ctx.lineTo(x0 * mm, mid + 3 * mm); ctx.stroke(); }
+      });
+    });
+    if (ecg.rhythm && ecg.rhythm.length) { trace(_ecgDecode(ecg.rhythm), 0, 3); label((ecg.rhythm_lead || 'II') + ' rhythm', 0, 3); }
+  }
+
+  function _renderEcg(ecg, t) {
+    var none = document.getElementById('icuEcgNone'), body = document.getElementById('icuEcgBody');
+    if (!ecg) { none.style.display = ''; body.style.display = 'none'; document.getElementById('icuEcgWhen').textContent = ''; return; }
+    none.style.display = 'none'; body.style.display = '';
+    var h = ecg.hours_from_icu_admit;
+    var when = Math.abs(h) < 1 ? 'at ICU admission' : (Math.round(Math.abs(h) * 10) / 10) + ' h ' + (h < 0 ? 'before' : 'after') + ' ICU admission';
+    document.getElementById('icuEcgWhen').textContent = 'recorded ' + when + ' · closest of ' + ecg.ecgs_on_file + ' on file';
+    var iv = ecg.intervals || {};
+    var qtcLimit = 470;
+    var cells = [
+      ['Heart rate', iv.heart_rate, 'bpm', iv.heart_rate > 100 ? 'tachycardia' : (iv.heart_rate && iv.heart_rate < 50 ? 'bradycardia' : '')],
+      ['PR', iv.pr_ms, 'ms', iv.pr_ms > 200 ? 'prolonged' : ''],
+      ['QRS', iv.qrs_ms, 'ms', iv.qrs_ms >= 120 ? 'wide' : ''],
+      ['QT', iv.qt_ms, 'ms', ''],
+      ['QTc', iv.qtc_ms, 'ms', iv.qtc_ms >= 500 ? 'high risk ≥ 500' : (iv.qtc_ms > qtcLimit ? 'prolonged' : '')],
+      ['QRS axis', iv.qrs_axis, '°', iv.qrs_axis != null && iv.qrs_axis < -30 ? 'left deviation' : (iv.qrs_axis > 90 ? 'right deviation' : '')]
+    ];
+    document.getElementById('icuEcgIntervals').innerHTML = cells.map(function(c) {
+      var v = c[1] == null ? '—' : c[1] + (c[2] === '°' ? '°' : ' ' + c[2]);
+      return '<div class="ecg-iv"><div class="ecg-iv-k">' + c[0] + '</div><div class="ecg-iv-v">' + v + '</div>' +
+        (c[3] ? '<div class="ecg-iv-flag">' + c[3] + '</div>' : '') + '</div>';
+    }).join('');
+    document.getElementById('icuEcgRead').innerHTML = (ecg.machine_read || []).map(function(l) {
+      var d = document.createElement('li'); d.textContent = l; return d.outerHTML; }).join('') || '<li>No machine read</li>';
+    /* cross-check: prolonged QTc while a QT-prolonging antibiotic is given in the same window */
+    var flags = [];
+    if (iv.qtc_ms > qtcLimit && t && t.antibiotics) {
+      var during = {}, later = {};
+      t.antibiotics.forEach(function(a) {
+        var n = (a.drug || '').toLowerCase();
+        if (!QT_DRUGS.some(function(q) { return n.indexOf(q) >= 0; })) return;
+        if (a.start_h <= h && a.end_h >= h) during[a.drug] = true;
+        else if (a.start_h > h && !(a.drug in later)) later[a.drug] = a.start_h;
+      });
+      var dn = Object.keys(during), ln = Object.keys(later);
+      if (dn.length) flags.push('QTc ' + iv.qtc_ms + ' ms recorded while ' + dn.join(', ') +
+        ' (QT-prolonging) was being given: consider a repeat ECG and checking potassium and magnesium.');
+      if (ln.length) flags.push('QTc ' + iv.qtc_ms + ' ms before ' + ln.map(function(n) { return n + ' (started ' + _icuFmtH(later[n]) + ')'; }).join(', ') +
+        ', which prolongs QT: consider a repeat ECG on treatment and checking potassium and magnesium.');
+    }
+    var fe = document.getElementById('icuEcgFlags');
+    fe.innerHTML = flags.map(function(f) { var d = document.createElement('div'); d.className = 'ecg-flag'; d.textContent = '⚠ ' + f; return d.outerHTML; }).join('');
+    _drawEcg(ecg);
+  }
+
+  function renderIcuTrends(t, ecg) {
+    var box = document.getElementById('tlIcuTrends');
+    var sim = document.getElementById('tlSimulated');
+    var scrubWrap = document.getElementById('timelineScrubberWrap');
+    if (!box) return;
+    if (!t || !t.vitals) {
+      box.style.display = 'none';
+      if (sim) sim.style.display = '';
+      return;
+    }
+    box.style.display = '';
+    /* charted data replaces the simulated course and its scrubber for MIMIC patients */
+    if (sim) sim.style.display = 'none';
+    if (scrubWrap) scrubWrap.style.display = 'none';
+    var win = t.window_h || [-6, 72];
+    ICU_VITALS.forEach(function(def) {
+      var pts = (t.vitals[def.key] || []);
+      document.getElementById(def.stat).textContent = _icuStat(pts, def.worst, def.unit, def.alert);
+      if (pts.length) _icuLineChart(def.canvas, pts, def.unit, def.lines, def.alert, def.alertText, win, pts.length < 12);
+    });
+    var lac = t.lactate || [];
+    var lacAlert = function(v) { return v >= 2; };
+    document.getElementById('icuStatLactate').textContent = lac.length
+      ? _icuStat(lac, 'max', 'mmol/L', lacAlert) + (lac.length > 1 ? ' · ' + (lac[lac.length - 1][1] < lac[0][1] ? 'clearing' : 'not clearing') : '')
+      : 'not measured in this window';
+    if (lac.length) _icuLineChart('icuLactate', lac, 'mmol/L', [{ y: 2, label: '2' }, { y: 4, label: '4 (shock)' }],
+                                  lacAlert, 'at or above 2 mmol/L', win, true);
+    _icuTreatments(t, win, ecg);
+    _renderEcg(ecg, t);
+    var stayEnd = win[1] < 72 ? ' The ICU stay ended at ' + _icuFmtH(win[1]) + '.' : '';
+    document.getElementById('icuSource').textContent = 'Source: ' + (t.dataset === 'mimic_iv_full' ? 'MIMIC-IV (credentialed, local)' : 'MIMIC-IV Clinical Database Demo v2.2, ODbL') +
+      (ecg ? '; ECG: MIMIC-IV-ECG v1.0, ODbL' : '') +
+      '. Dates are shifted for de-identification; times are relative to ICU admission.' + stayEnd;
   }
 
   window.openTimeline = openTimeline;
@@ -6325,7 +7286,7 @@
       if (n.node_type === 'Patient' && n.id_prop != null && String(n.id_prop) === String(pid)) visId = n.id;
     });
     var empty = {
-      diseases: [], symptoms: [], violations: [], drugs: [], clinical: null,
+      diseases: [], symptoms: [], violations: [], holds: [], drugs: [], clinical: null,
       doctors: [], procedures: [], hospitals: [], notes: [], appointments: [], labs: [],
       name: pid || '', age: '', sex: ''
     };
@@ -6350,7 +7311,7 @@
         if (connIds.hasOwnProperty(e.from)) summaryConn[e.to] = summaryConn[e.to] || '';
       }
     });
-    var diseases = [], symptoms = [], violations = [], drugs = [], clinical = null;
+    var diseases = [], symptoms = [], violations = [], holds = [], drugs = [], clinical = null;
     var doctors = [], procedures = [], hospitals = [], notes = [], appointments = [], labs = [];
     var procSeen = {}, hospSeen = {}, labSeen = {};
     allN.forEach(function(n) {
@@ -6358,7 +7319,8 @@
       if (n.node_type === 'Disease') diseases.push(_pscNodeName(n));
       else if (n.node_type === 'Symptom') symptoms.push(_pscNodeName(n));
       else if (n.node_type === 'Violation') {
-        violations.push(_extractViolationFromNode(n));
+        var vx = _extractViolationFromNode(n);
+        if (vx.severity === 'held') holds.push(vx); else violations.push(vx);
       }
       else if (n.node_type === 'Drug') drugs.push(_pscNodeName(n));
       else if (n.node_type === 'ClinicalState') {
@@ -6404,7 +7366,7 @@
       if (!sexStr && sexM) sexStr = sexM[1].trim();
     }
     return {
-      diseases: diseases, symptoms: symptoms, violations: violations, drugs: drugs, clinical: clinical,
+      diseases: diseases, symptoms: symptoms, violations: violations, holds: holds, drugs: drugs, clinical: clinical,
       doctors: doctors, procedures: procedures, hospitals: hospitals, notes: notes, appointments: appointments, labs: labs,
       name: pname,
       age: ageStr,
@@ -6424,9 +7386,9 @@
   }
   function _extractViolationFromNode(n) {
     var sev = (n.violation_severity || 'warning').toLowerCase();
-    if (sev !== 'critical' && sev !== 'warning' && sev !== 'normal') sev = 'warning';
+    if (sev !== 'critical' && sev !== 'warning' && sev !== 'normal' && sev !== 'held') sev = 'warning';
     var t = n.title || '';
-    if (t.indexOf('CRITICAL') >= 0) sev = 'critical';
+    if (sev !== 'held' && t.indexOf('CRITICAL') >= 0) sev = 'critical';
     else if (t.indexOf('WARNING') >= 0 && sev === 'normal') sev = 'warning';
     var reason = (n.violation_reason || '').trim();
     if (!reason && t) {
@@ -6443,7 +7405,11 @@
         }
       }
     }
-    return { text: text || 'Protocol violation', severity: sev, title: t, reason: reason };
+    var prio = parseInt(n.violation_priority, 10);
+    if (!(prio >= 1 && prio <= 3)) prio = sev === 'critical' ? 1 : (sev === 'warning' ? 2 : 3);
+    return { text: text || 'Protocol violation', severity: sev, title: t, reason: reason,
+             priority: prio, priorityLabel: n.violation_priority_label || ['', 'Urgent', 'Important', 'Routine'][prio],
+             triageNote: (n.violation_triage_note || '').trim() };
   }
 
   function renderPatientSummary(pid) {
@@ -6462,7 +7428,8 @@
     var hasSepsis = d.diseases.some(function(x) { return x.toLowerCase().indexOf('sepsis') >= 0; });
     var hasFever = d.symptoms.some(function(x) { return x.toLowerCase().indexOf('fever') >= 0; });
     var hasHypotension = d.symptoms.some(function(x) { return x.toLowerCase().indexOf('hypotension') >= 0; });
-    var critCount = d.violations.filter(function(v) { return v.severity === 'critical'; }).length;
+    var critCount = d.violations.filter(function(v) { return v.priority === 1; }).length;
+    var otherAlertCount = d.violations.length - critCount;
     if (hasSepsis) summaryParts.push('diagnosed with sepsis');
     else if (d.diseases.length === 1) summaryParts.push('diagnosed with ' + d.diseases[0].toLowerCase());
     else if (d.diseases.length > 1) summaryParts.push(d.diseases.length + ' active diagnoses');
@@ -6472,7 +7439,9 @@
     else if (c && c.sofa != null && c.sofa >= 2) summaryParts.push('elevated SOFA (' + c.sofa + ')');
     if (c && c.lactate != null && c.lactate > 4) summaryParts.push('high lactate (' + c.lactate + ')');
     if (hasFever && !hasSepsis && c && c.sofa != null && c.sofa >= 2) summaryParts.push('possible early sepsis pattern');
-    if (critCount) summaryParts.push(critCount + ' critical protocol violation' + (critCount > 1 ? 's' : ''));
+    if (critCount) summaryParts.push(critCount + ' urgent alert' + (critCount > 1 ? 's' : ''));
+    if (otherAlertCount) summaryParts.push(otherAlertCount + (critCount ? ' other' : '') + ' alert' + (otherAlertCount > 1 ? 's' : '') + ' to review');
+    if (d.holds && d.holds.length) summaryParts.push(d.holds.length + ' recommendation' + (d.holds.length > 1 ? 's' : '') + ' appropriately held');
     else if (!d.violations.length && d.diseases.length) summaryParts.push('protocol-compliant');
     var summaryText = '';
     if (summaryParts.length) {
@@ -6487,6 +7456,23 @@
       summaryText = 'No significant clinical findings for this patient.';
     }
     html += '<p class="psc-clinical-summary">' + summaryText + '</p>';
+    if (d.violations.length) {
+      var sortedV = d.violations.slice().sort(function(a, b) { return a.priority - b.priority; });
+      var topV = sortedV.slice(0, 3), restV = sortedV.slice(3);
+      var alertHtml = function(v) {
+        return '<div class="psc-alert p' + v.priority + '"><span class="psc-alert-badge">' + _escHtml(v.priorityLabel) + '</span>' +
+          '<span class="psc-alert-text">' + _escHtml(v.text) + '</span>' +
+          (v.triageNote ? '<span class="psc-alert-note">' + _escHtml(v.triageNote) + '</span>' : '') + '</div>';
+      };
+      html += '<div class="psc-section"><p class="psc-section-label">Alerts (most urgent first)</p>';
+      topV.forEach(function(v) { html += alertHtml(v); });
+      if (restV.length) {
+        html += '<details class="psc-alert-more"><summary>' + restV.length + ' more alert' + (restV.length > 1 ? 's' : '') + '</summary>';
+        restV.forEach(function(v) { html += alertHtml(v); });
+        html += '</details>';
+      }
+      html += '</div>';
+    }
     html += '<div class="psc-section"><p class="psc-section-label">Diseases</p><div class="psc-tags">';
     if (d.diseases.length) d.diseases.forEach(function(x) { html += '<span class="psc-tag disease">' + x + '</span>'; });
     else html += '<span class="psc-none">None</span>';
@@ -6511,6 +7497,15 @@
     if (d.procedures && d.procedures.length) d.procedures.forEach(function(x) { html += '<span class="psc-tag procedure">' + x + '</span>'; });
     else html += '<span class="psc-none">None</span>';
     html += '</div></div>';
+    if (d.holds && d.holds.length) {
+      html += '<div class="psc-section"><p class="psc-section-label">Held appropriately</p>';
+      d.holds.forEach(function(h) {
+        var t = String(h.text || '').replace(/^(Held|Deferred) appropriately:\s*/, '');
+        html += '<p class="psc-hold"><span class="psc-hold-item">' + _escHtml(t) + '</span>' +
+          (h.reason ? '<span class="psc-hold-reason">' + _escHtml(h.reason) + '</span>' : '') + '</p>';
+      });
+      html += '</div>';
+    }
     html += '<div class="psc-section"><p class="psc-section-label">Facilities</p><div class="psc-tags">';
     if (d.hospitals && d.hospitals.length) d.hospitals.forEach(function(x) { html += '<span class="psc-tag facility">' + x + '</span>'; });
     else html += '<span class="psc-none">None</span>';
@@ -6596,7 +7591,7 @@
     }
     if (hasHypotension && (!c || c.map == null || c.map >= 65)) insights.push({ icon: '\u2139', text: '<strong>Hypotension symptom noted</strong> &mdash; verify current MAP', cls: 'info',
       reasons: ['Symptom: <span class="reason-val">hypotension</span> documented', c && c.map != null ? 'Current MAP reading: <span class="reason-val">' + c.map + ' mmHg</span>' : 'No current MAP reading available', 'Verify latest vitals and reassess fluid status'] });
-    var critViolations = d.violations.filter(function(v) { return v.severity === 'critical'; });
+    var critViolations = d.violations.filter(function(v) { return v.priority === 1; });
     if (critViolations.length) {
       var vReasons = critViolations.map(function(v) {
         var line = '<span class="reason-val">' + _escHtml(v.text) + '</span>';
@@ -6604,8 +7599,8 @@
         if (expl) line += ' — ' + _escHtml(expl);
         return line;
       });
-      vReasons.push('Critical violations indicate missed mandatory protocol steps');
-      insights.push({ icon: '\u26d4', text: '<strong>' + critViolations.length + ' critical violation' + (critViolations.length > 1 ? 's' : '') + '</strong> &mdash; review protocol', cls: 'critical', reasons: vReasons });
+      vReasons.push('Urgent alerts are time-critical gaps (possible sepsis without antibiotics, untreated shock)');
+      insights.push({ icon: '\u26d4', text: '<strong>' + critViolations.length + ' urgent alert' + (critViolations.length > 1 ? 's' : '') + '</strong> &mdash; act now', cls: 'critical', reasons: vReasons });
     }
     if (!d.violations.length && d.diseases.length) insights.push({ icon: '\u2705', text: '<strong>No violations detected</strong> &mdash; protocol-compliant', cls: 'good',
       reasons: ['All ' + d.diseases.length + ' disease protocol(s) checked', 'No missing treatments or procedures identified', 'Patient is following recommended clinical pathways'] });
@@ -6666,7 +7661,7 @@
   }
 
   function _patientSourceIsMimic(src) {
-    return src === 'mimic_sample';
+    return typeof src === 'string' && src.indexOf('mimic') === 0;
   }
 
   function _buildPsList(filter) {
@@ -6703,14 +7698,14 @@
       real.forEach(addRow);
       var hs = document.createElement('div');
       hs.className = 'ps-group-label';
-      hs.textContent = 'Sample patients (MIMIC)';
+      hs.textContent = 'MIMIC patients';
       el.appendChild(hs);
       sample.forEach(addRow);
     } else {
       if (onlySampleGroup) {
         var hx = document.createElement('div');
         hx.className = 'ps-group-label';
-        hx.textContent = 'Sample patients (MIMIC)';
+        hx.textContent = 'MIMIC patients';
         el.appendChild(hx);
       }
       real.forEach(addRow);
@@ -6831,6 +7826,13 @@
     loadPatientGraphFromBackend(scopePid, function() {
       var lab = document.getElementById('filterLabel');
       if (lab) { lab.textContent = ''; lab.style.display = 'none'; }
+      /* The summary/insight panels read window._allNodes, which is only filled once the
+         backend subgraph arrives; applyPatientContext renders them before that, so re-render. */
+      var selPid = _patientContext && _patientContext.selected ? _patientContext.selected.pid : null;
+      if (selPid && String(selPid) === String(scopePid)) {
+        try { renderPatientSummary(selPid); } catch (eS) {}
+        try { renderInsightPanel(selPid); } catch (eI) {}
+      }
     });
   }
 
@@ -6899,6 +7901,7 @@
               showExplanation(clickedId);
             } else {
               clearEgoHighlight();
+              closeNodeCard();
             }
           });
           net.on('zoom', function(p) { onGraphZoom(p); });

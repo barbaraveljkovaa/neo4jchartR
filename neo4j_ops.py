@@ -468,7 +468,11 @@ def get_patient_clinical_state(patient_id: str):
            c.antibiotics_active AS antibiotics_active,
            c.cultures_ordered AS cultures_ordered,
            c.qsofa AS qsofa,
-           c.esofa AS esofa
+           c.esofa AS esofa,
+           c.sofa_coagulation AS sofa_coagulation,
+           c.sofa_renal AS sofa_renal,
+           c.suspected_infection AS suspected_infection,
+           c.sepsis3 AS sepsis3
     """
     rows = run_query(cypher, {"patient_id": patient_id})
     return rows[0] if rows else None
@@ -906,11 +910,13 @@ def get_patient_timeline_data(patient_id: str) -> dict:
                 "date": r.get("procedure_date"),
             })
 
+    mimic_rows = run_query("MATCH (p:Patient {id: $pid}) RETURN p.mimic_subject_id AS mid", {"pid": patient_id})
     return {
         "patient_id": patient_id,
         "patient_name": patient_name or patient_id,
         "age": age,
         "sex": sex,
+        "mimic_subject_id": mimic_rows[0].get("mid") if mimic_rows else None,
         "diseases": diseases,
         "clinical_state": clinical,
         "encounters": encounters,

@@ -5,8 +5,22 @@ Supports reads, patient creation, document append, and violation sync for full d
 from __future__ import annotations
 
 import copy
+import json
+from contextlib import contextmanager
+import os
+from pathlib import Path
 from datetime import date
 from typing import Any
+
+MIMIC_DEMO_FILE = Path(__file__).resolve().parent / "data" / "mimic_iv_demo_patients.json"
+MIMIC_FIRST_PATIENT_NUMBER = 21
+
+
+def demo_patient_set() -> str:
+    """DEMO_PATIENTS: 'mimic' (default, the 100 real MIMIC-IV demo patients), 'synthetic'
+    (the 20 hand-written sample patients) or 'all'."""
+    v = (os.getenv("DEMO_PATIENTS") or "mimic").strip().lower()
+    return v if v in ("mimic", "synthetic", "all") else "mimic"
 
 # -------- Static seed (aligned with seed_data.py / sepsis_data.py) --------
 
@@ -427,13 +441,30 @@ SEPSIS_GUIDELINE: dict[str, Any] = {
 class DemoGraphStore:
     """Mutable in-memory graph used when USE_GRAPH_DEMO=1."""
 
-    def __init__(self) -> None:
+    def __init__(self, patient_set: str | None = None) -> None:
+        self.patient_set = (patient_set or demo_patient_set()).lower()
         self.reset()
+
+    @property
+    def has_synthetic_patients(self) -> bool:
+        return any(p.get("source") == "demo" for p in self.patients.values())
 
     def reset(self) -> None:
         self.patients: dict[str, dict[str, Any]] = {}
         self.violations: dict[str, list[dict[str, Any]]] = {}
         self._note_seq = 100
+        want_mimic = self.patient_set in ("mimic", "all") and MIMIC_DEMO_FILE.is_file()
+        want_synthetic = self.patient_set in ("synthetic", "all") or not want_mimic
+        if want_synthetic:
+            self._add_synthetic_patients()
+        if want_mimic:
+            self._add_mimic_patients()
+        self.violations = {}
+        self._violations_synced = False
+        self._upload_seq = 100
+
+    def _add_synthetic_patients(self) -> None:
+        """The 20 hand-written sample patients P1-P20 (mirrors seed_data.py + sepsis_data.py)."""
         for pid, meta in PATIENT_META.items():
             diseases = []
             for p, did, diagnosed_on in HAS_DISEASE:
@@ -467,9 +498,53 @@ class DemoGraphStore:
                 "labs": copy.deepcopy(details.get("labs", [])),
                 "uploaded_procedures": uploaded_procs,
             }
-        self.violations = {}
-        self._violations_synced = False
-        self._upload_seq = 100
+
+    def _add_mimic_patients(self, path: Path = MIMIC_DEMO_FILE) -> int:
+        """Add the MIMIC-IV demo patients (mimic_iv_to_records.py output) as P21, P22, ...
+        IDs start after the synthetic P1-P20 range whether or not those are loaded, so they are stable."""
+        if not path.is_file():
+            return 0
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        source = data.get("source") or "mimic_iv_demo"
+        added = 0
+        for n, rec in enumerate(data.get("records") or [], start=MIMIC_FIRST_PATIENT_NUMBER):
+            pid = f"P{n}"
+            mid = rec["mimic_subject_id"]
+            enc = rec.get("encounter") or {}
+            eid = f"E_MIMIC_{mid}"
+            doc = rec.get("doctor_id") if rec.get("doctor_id") in DOCTORS else "DOC9"
+            diseases = []
+            for d in rec.get("diseases") or []:
+                dd = DISEASES.get(d.get("disease_id") or "")
+                if dd:
+                    diseases.append({"id": dd["id"], "name": dd["name"], "icd10": dd["icd10"], "diagnosed_on": d.get("diagnosed_on")})
+            self.patients[pid] = {
+                "patient_id": pid,
+                "name": rec.get("display_name") or f"MIMIC-IV subject {mid}",
+                "age": rec.get("anchor_age"),
+                "sex": rec.get("gender"),
+                "source": source,
+                "mimic_subject_id": mid,
+                "diseases": diseases,
+                "symptoms": _symptom_entries(rec.get("symptoms") or []),
+                "drug_ids": [x for x in rec.get("drug_ids") or [] if x in DRUGS],
+                "procedure_ids": [x for x in rec.get("procedure_ids") or [] if x in PROCEDURES],
+                "clinical_state": copy.deepcopy(rec.get("clinical_state")),
+                "doctor_id": doc,
+                "notes": [{"id": f"N_MIMIC_{mid}", "text": enc.get("notes") or "", "date": enc.get("date") or ""}],
+                "appointments": [{
+                    "id": f"A_MIMIC_{mid}", "date": enc.get("date") or "", "reason": "ICU admission",
+                    "status": "completed", "hospital_id": "H1", "hospital_name": HOSPITALS["H1"]["name"],
+                }],
+                "encounters": [{"id": eid, "date": enc.get("date") or "", "type": "Inpatient ICU",
+                                "notes": enc.get("notes") or "", "doctor_id": doc}],
+                "labs": [{**lab, "id": f"L_MIMIC_{mid}_{i}", "encounter_id": eid}
+                         for i, lab in enumerate(rec.get("labs") or [])],
+                "uploaded_procedures": [],
+            }
+            added += 1
+        return added
 
     def patient_ids(self) -> frozenset[str]:
         return frozenset(self.patients.keys())
@@ -840,6 +915,29 @@ class DemoGraphStore:
                     }
                 )
                 count += 1
+        for i, h in enumerate(compliance.get("held_items") or []):
+            pid = h.get("patient_id")
+            if not pid:
+                continue
+            self.violations.setdefault(pid, []).append(
+                {
+                    "id": f"H_{pid}_{h.get('disease_id')}_{h.get('item_id')}",
+                    "description": (h.get("text") or "")[:500],
+                    "source": "protocol_hold",
+                    "disease_id": h.get("disease_id"),
+                    "disease_name": h.get("disease_name"),
+                    "severity": "held",
+                    "reason": (h.get("reason") or "")[:500],
+                }
+            )
+        from alert_triage import triage
+
+        for pid, vs in self.violations.items():
+            state = (self.patients.get(pid) or {}).get("clinical_state")
+            for v in vs:
+                if v.get("severity") != "held":
+                    v.update({k: val for k, val in triage(v, state).items() if k != "kind"})
+            vs.sort(key=lambda v: v.get("rank", 99))
         return count
 
     def _ensure_violations_synced(self) -> None:
@@ -1179,6 +1277,9 @@ class DemoGraphStore:
                         "source": v.get("source"),
                         "severity": v.get("severity"),
                         "reason": v.get("reason"),
+                        "priority": v.get("priority"),
+                        "priority_label": v.get("priority_label"),
+                        "triage_note": v.get("triage_note"),
                     },
                 )
             )
@@ -1267,6 +1368,7 @@ class DemoGraphStore:
             "patient_name": p["name"],
             "age": p["age"],
             "sex": p["sex"],
+            "mimic_subject_id": p.get("mimic_subject_id"),
             "diseases": [{"id": d["id"], "name": d["name"]} for d in p["diseases"]],
             "symptoms": [{"id": s["id"], "name": s["name"]} for s in p.get("symptoms") or []],
             "clinical_state": self.get_patient_clinical_state(pid) or {},
@@ -1279,6 +1381,19 @@ class DemoGraphStore:
 
 
 _STORE = DemoGraphStore()
+
+
+@contextmanager
+def temporary_demo_store(patient_set: str):
+    """Swap the shared store for one built from another patient set (e.g. the benchmark,
+    whose cases are written against the synthetic P1-P20), restoring it afterwards."""
+    global _STORE
+    previous = _STORE
+    _STORE = DemoGraphStore(patient_set)
+    try:
+        yield _STORE
+    finally:
+        _STORE = previous
 
 
 def get_demo_store() -> DemoGraphStore:
