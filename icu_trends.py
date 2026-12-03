@@ -39,3 +39,30 @@ def get_icu_trends(mimic_subject_id: Any) -> dict[str, Any] | None:
     except (TypeError, ValueError):
         return None
     return _all_trends().get(key)
+
+
+ECG_FILES = ("mimic_iv_full_ecg.json", "mimic_iv_demo_ecg.json")
+
+
+@lru_cache(maxsize=1)
+def _all_ecgs() -> dict[str, dict[str, Any]]:
+    merged: dict[str, dict[str, Any]] = {}
+    for name in reversed(ECG_FILES):
+        path = DATA_DIR / name
+        if not path.is_file():
+            continue
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        for sid, ecg in (data.get("ecgs") or {}).items():
+            merged[str(sid)] = {**ecg, "dataset": data.get("dataset"), "license": data.get("license"),
+                                "note": data.get("note")}
+    return merged
+
+
+def get_ecg(mimic_subject_id: Any) -> dict[str, Any] | None:
+    """The 12-lead ECG closest to ICU admission (MIMIC-IV-ECG, written by mimic_ecg.py), or None."""
+    try:
+        key = str(int(mimic_subject_id))
+    except (TypeError, ValueError):
+        return None
+    return _all_ecgs().get(key)

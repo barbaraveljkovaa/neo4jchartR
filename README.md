@@ -72,6 +72,37 @@ loaded by `icu_trends.py`, served in `GET /patient-timeline/{id}` as `icu_trends
 
 ![ICU trends for a MIMIC-IV patient in septic shock](docs/img/icu_trends.png)
 
+## 12-lead ECG (MIMIC-IV-ECG)
+
+The timeline also shows a real 12-lead ECG for 92 of the 100 MIMIC-IV patients: the recording closest to
+ICU admission, from MIMIC-IV-ECG v1.0 (open access, ODbL). It is drawn on standard paper (25 mm/s,
+10 mm/mV, four 2.5 s columns and a 10 s lead II rhythm strip), next to:
+
+- the ECG cart's machine read (unconfirmed computer interpretation);
+- heart rate, PR, QRS, QT and QTc (Bazett) and the QRS axis, each flagged when out of range;
+- a warning when the QTc is prolonged and a QT-prolonging antibiotic (macrolide, fluoroquinolone) is being
+  given or starts later;
+- a marker on the treatments chart at the time of the ECG.
+
+`mimic_ecg.py` builds `data/mimic_iv_demo_ecg.json` (2.8 MB); `python mimic_ecg.py --download-metadata` fetches
+the metadata first. See [docs/MIMIC_IV.md](docs/MIMIC_IV.md).
+
+![12-lead ECG in the timeline](docs/img/ecg.png)
+
+## Graph vs FHIR
+
+**Graph vs FHIR** in the filter bar opens a side-by-side test. It stores the same patients as a property
+graph and as FHIR R4 resources, then asks six clinical questions both ways:
+
+- All six answers match.
+- FHIR ties on one patient's record (`$everything`) and on a fixed cohort filter (`_has`).
+- Questions across patients (protocol gaps, similar patients, alerts by doctor, links between two patients)
+  take one graph query but several FHIR requests, with the joining done on the client. The request count
+  grows with the number of patients.
+
+Method, results and limits are in [docs/GRAPH_VS_FHIR.md](docs/GRAPH_VS_FHIR.md). `GET /fhir-export` returns the
+patients as a FHIR transaction Bundle.
+
 ## Setup
 
 1. **Virtual environment and dependencies:**

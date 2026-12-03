@@ -26,3 +26,6 @@ Store rules, thresholds and citations only, not copied guideline text (copyright
 - Which organisations and versions to use (international vs US vs European), topic by topic.
 - Whether to judge MIMIC care against the guideline of its time, today's guideline, or both.
 - Whether US-only quality measures (e.g. CMS SEP-1) should be included.
+- Alert thresholds in the ICU trends and ECG views, chosen as common defaults and to be confirmed:
+  HR > 100, SpO₂ < 92 %, temperature < 36 or ≥ 38 °C, lactate 2 and 4 mmol/L, QTc > 470 ms (≥ 500 high risk),
+  PR > 200 ms, QRS ≥ 120 ms, and the list of QT-prolonging antibiotics.

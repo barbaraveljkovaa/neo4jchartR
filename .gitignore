@@ -10,3 +10,4 @@ data/mimic-iv-demo/
 # Credentialed MIMIC-IV must never be committed (PhysioNet data use agreement)
 data/mimic-iv/
 data/mimic_iv_full*.json
+data/mimic-iv-ecg/

@@ -95,6 +95,26 @@ git-ignored), keyed by `subject_id`. Times are hours from ICU admission, up to 7
 
 On full MIMIC-IV these rows are held in memory for every patient, so run with `--limit` until you know the size.
 
+## 12-lead ECGs (MIMIC-IV-ECG)
+
+MIMIC-IV-ECG v1.0 is open access (ODbL) and uses the same `subject_id` and date shift as MIMIC-IV, so ECG times line
+up with the ICU stay. `mimic_ecg.py` picks, for each demo patient, the ECG closest to ICU admission:
+
+```bash
+python mimic_ecg.py --download-metadata     # record_list.csv + machine_measurements.csv (~250 MB) into data/mimic-iv-ecg/ (git-ignored)
+python mimic_ecg.py                         # downloads the chosen WFDB records, writes data/mimic_iv_demo_ecg.json
+```
+
+The output file keeps:
+- the standard printout leads at 250 Hz in microvolts (delta-encoded);
+- the machine read;
+- the intervals from the cart's fiducial points. QTc is computed with Bazett.
+
+92 of the 100 patients have an ECG, and 82 of those are within 72 h of ICU admission.
+
+Cite: Gow B, et al. MIMIC-IV-ECG: Diagnostic Electrocardiogram Matched Subset (version 1.0). PhysioNet (2023).
+https://doi.org/10.13026/4nqg-sb35
+
 ## Simplifications compared with mimic-code
 
 - SOFA is scored once over the first 24 h. It is not the hourly rolling window, so `sofa_delta_6h` is left empty.

@@ -1363,6 +1363,31 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   .benchmark-loading.visible { display: flex; }
   .benchmark-loading .loading-spinner { width: 28px; height: 28px; border-width: 3px; }
   .benchmark-content { display: none; }
+  .gvf-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-bottom: 0.6rem; }
+  .gvf-tile { border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.6rem 0.75rem; background: #f8fafc; }
+  .gvf-tile-v { font-size: 1.35rem; font-weight: 700; color: #0f172a; line-height: 1.1; }
+  .gvf-tile-k { font-size: 0.68rem; color: #475569; margin-top: 0.15rem; }
+  .gvf-lead { font-size: 0.8rem; color: #334155; margin: 0 0 0.75rem; }
+  .gvf-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin-bottom: 0.5rem; }
+  .gvf-table th { text-align: left; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.03em; color: #64748b; border-bottom: 1px solid #e2e8f0; padding: 0.35rem 0.4rem; }
+  .gvf-table td { border-bottom: 1px solid #f1f5f9; padding: 0.45rem 0.4rem; vertical-align: top; color: #0f172a; }
+  .gvf-table td .gvf-q { font-weight: 600; }
+  .gvf-table td .gvf-why { color: #64748b; font-size: 0.7rem; }
+  .gvf-tag { display: inline-block; font-size: 0.65rem; font-weight: 600; border-radius: 999px; padding: 0.1rem 0.5rem; }
+  .gvf-tag.tie { background: #e2e8f0; color: #0f172a; }
+  .gvf-tag.graph { background: #dbeafe; color: #1e3a8a; }
+  .gvf-details summary { cursor: pointer; color: #1d4ed8; font-size: 0.7rem; margin-top: 0.2rem; }
+  .gvf-details pre { background: #0f172a; color: #e2e8f0; font-size: 0.66rem; border-radius: 8px; padding: 0.5rem 0.6rem; white-space: pre-wrap; word-break: break-all; margin: 0.3rem 0; }
+  .gvf-details .gvf-lbl { font-size: 0.65rem; font-weight: 600; color: #475569; margin-top: 0.3rem; }
+  .gvf-section { border-top: 1px solid #e2e8f0; padding-top: 0.75rem; margin-top: 0.75rem; }
+  .gvf-h { font-size: 0.85rem; font-weight: 700; color: #0f172a; margin-bottom: 0.2rem; }
+  .gvf-sub { font-size: 0.72rem; color: #64748b; margin: 0 0 0.5rem; }
+  .gvf-chart { position: relative; height: 240px; }
+  .gvf-small td, .gvf-small th { padding: 0.25rem 0.4rem; }
+  .gvf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .gvf-two ul { margin: 0; padding-left: 1rem; font-size: 0.75rem; color: #334155; }
+  .gvf-two li { margin-bottom: 0.25rem; }
+  .gvf-foot { font-size: 0.66rem; color: #94a3b8; margin: 0.75rem 0 0; }
   .benchmark-content.visible { display: block; }
   .benchmark-hero { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1rem; margin-bottom: 1rem; }
   .benchmark-score-block { flex: 1; min-width: 200px; background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
@@ -1540,6 +1565,19 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   .tl-chart-card .tl-icu-tx-wrap canvas { height: 100% !important; }
   .tl-icu-empty { font-size: 0.75rem; color: #64748b; margin: 0.25rem 0; }
   .tl-icu-source { font-size: 0.65rem; color: #94a3b8; margin: 0; }
+  .ecg-meta { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 0.75rem; margin-bottom: 0.5rem; }
+  .ecg-intervals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
+  .ecg-iv { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.3rem 0.45rem; }
+  .ecg-iv-k { font-size: 0.62rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.03em; }
+  .ecg-iv-v { font-size: 0.85rem; font-weight: 700; color: #0f172a; }
+  .ecg-iv-flag { font-size: 0.62rem; font-weight: 600; color: #b91c1c; }
+  .ecg-read-title { font-size: 0.68rem; font-weight: 600; color: #475569; margin-bottom: 0.2rem; }
+  .ecg-read ul { margin: 0; padding-left: 1rem; font-size: 0.75rem; color: #0f172a; }
+  .ecg-flags { margin-bottom: 0.5rem; }
+  .ecg-flag { font-size: 0.75rem; color: #7f1d1d; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 0.35rem 0.55rem; margin-bottom: 0.3rem; }
+  .tl-chart-card .ecg-paper-wrap { position: relative; width: 100%; border: 1px solid #f3b4b4; border-radius: 6px; overflow: hidden; background: #fff7f7; }
+  .tl-chart-card .ecg-paper-wrap canvas { height: 100% !important; display: block; }
+  .ecg-scale { font-size: 0.65rem; color: #64748b; margin: 0.3rem 0 0; }
   .tl-sim-note { font-size: 0.72rem; color: #64748b; background: #f1f5f9; border-radius: 8px; padding: 0.4rem 0.6rem; margin: 0 0 0.75rem; }
   .tl-events-section { margin-top: 0.5rem; }
   .tl-events-title { font-size: 0.8125rem; font-weight: 700; color: #0f172a; margin: 0 0 0.5rem; }
@@ -1797,6 +1835,19 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
           <div class="tl-icu-tx-wrap" id="icuTxWrap"><canvas id="icuTx"></canvas></div>
           <p class="tl-icu-empty" id="icuTxEmpty" style="display:none;">No vasopressors, antibiotics or cultures in this window.</p>
         </div>
+        <div class="tl-chart-card tl-icu-wide" id="icuEcgCard">
+          <div class="tl-chart-title"><span>12-lead ECG</span><span class="tl-icu-stat" id="icuEcgWhen"></span></div>
+          <div id="icuEcgBody">
+            <div class="ecg-meta">
+              <div class="ecg-intervals" id="icuEcgIntervals"></div>
+              <div class="ecg-read"><div class="ecg-read-title">Machine read (computer interpretation, unconfirmed)</div><ul id="icuEcgRead"></ul></div>
+            </div>
+            <div class="ecg-flags" id="icuEcgFlags"></div>
+            <div class="ecg-paper-wrap" id="icuEcgWrap"><canvas id="icuEcgCanvas" role="img" aria-label="12-lead ECG tracing"></canvas></div>
+            <p class="ecg-scale">25 mm/s &middot; 10 mm/mV &middot; each column 2.5 s, rhythm strip lead II 10 s. QTc by Bazett, less reliable in tachycardia and atrial fibrillation.</p>
+          </div>
+          <p class="tl-icu-empty" id="icuEcgNone" style="display:none;">No ECG on file for this patient in MIMIC-IV-ECG.</p>
+        </div>
         <p class="tl-icu-source" id="icuSource"></p>
       </div>
       <div id="tlSimulated">
@@ -1827,6 +1878,54 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       <div class="tl-events-section">
         <p class="tl-events-title">Clinical Events</p>
         <div class="tl-events-list" id="timelineEvents"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="fhirModal" class="benchmark-modal" onclick="if(event.target===this)closeFhirCompare()" aria-hidden="true">
+  <div class="benchmark-panel" onclick="event.stopPropagation()">
+    <div class="benchmark-panel-header">
+      <div>
+        <h3>Graph vs FHIR storage</h3>
+        <p class="benchmark-sub">The same patients stored two ways, asked the same clinical questions. Answers must match; the cost of getting them is compared.</p>
+      </div>
+      <button type="button" class="upload-panel-close" onclick="closeFhirCompare()" aria-label="Close">&times;</button>
+    </div>
+    <div class="benchmark-panel-body">
+      <div id="fhirLoading" class="benchmark-loading visible"><div class="loading-spinner"></div><span>Running the questions on both models&hellip;</span></div>
+      <div id="fhirContent" style="display:none;">
+        <div class="gvf-tiles" id="gvfTiles"></div>
+        <p class="gvf-lead" id="gvfLead"></p>
+        <table class="gvf-table">
+          <thead><tr><th>Question</th><th>Same answer</th><th>Graph</th><th>FHIR REST</th><th>Result</th></tr></thead>
+          <tbody id="gvfRows"></tbody>
+        </table>
+        <div class="gvf-section">
+          <div class="gvf-h">As the hospital grows: FHIR requests for one question</div>
+          <p class="gvf-sub">The graph answers each question with one query at any size. FHIR searches return pages of at most
+            <span id="gvfPage"></span> resources, so the requests grow with the data. Larger sizes repeat the demo patients under new ids.</p>
+          <div class="gvf-chart"><canvas id="gvfScaling" role="img" aria-label="FHIR requests by number of patients"></canvas></div>
+          <table class="gvf-table gvf-small" id="gvfScaleTable"></table>
+        </div>
+        <div class="gvf-section gvf-two">
+          <div>
+            <div class="gvf-h">Where the graph is the better store</div>
+            <ul>
+              <li>Questions across many patients that follow relationships: protocol gaps, similar patients, care-team views, paths.</li>
+              <li>One query, one round trip; the database does the join, so only the answer travels.</li>
+              <li>Clinical knowledge (protocols, holds) lives in the same graph as the patients, so rules can be matched against data directly.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="gvf-h">Where FHIR is the right tool</div>
+            <ul>
+              <li>Exchange between systems: it is the standard EHRs, apps and regulators expect.</li>
+              <li>One patient's record (Patient/$everything) and fixed-shape cohort filters (_has): a tie with the graph.</li>
+              <li>Shared codes and profiles (ICD-10, LOINC, US Core) that keep data meaningful across hospitals.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="gvf-foot" id="gvfFoot"></p>
       </div>
     </div>
   </div>
@@ -2002,6 +2101,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
           <span class="filter-actions-divider" aria-hidden="true"></span>
           <button type="button" class="compare-btn" onclick="openCompareModal()">Compare</button>
           <button type="button" class="benchmark-btn" id="benchmarkRunBtn" onclick="runBenchmark()">Graph vs LLM</button>
+          <button type="button" class="benchmark-btn" id="fhirCompareBtn" onclick="openFhirCompare()">Graph vs FHIR</button>
           <button type="button" class="view-timeline-btn" id="filterTimelineBtn" style="display:none;">Timeline</button>
         </div>
       </div>
@@ -6727,6 +6827,102 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   }
 
   window.runBenchmark = runBenchmark;
+
+  /* ---- Graph vs FHIR ---- */
+  var _gvfChart = null;
+  function _esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+
+  function openFhirCompare() {
+    var m = document.getElementById('fhirModal');
+    m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+    document.getElementById('fhirLoading').classList.add('visible');
+    document.getElementById('fhirContent').style.display = 'none';
+    var apiUrl = (document.getElementById('aiApiUrl') && document.getElementById('aiApiUrl').value || 'http://localhost:8000').replace(/\\/$/, '');
+    fetch(apiUrl + '/graph-vs-fhir')
+      .then(function(r) { if (!r.ok) throw new Error('API error ' + r.status); return r.json(); })
+      .then(renderFhirCompare)
+      .catch(function(err) {
+        document.getElementById('fhirLoading').innerHTML = '<span>Could not run the comparison: ' + _esc(err.message) +
+          '. Start the API with: uvicorn api_server:app --port 8000</span>';
+      });
+  }
+
+  function closeFhirCompare() {
+    var m = document.getElementById('fhirModal');
+    m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+    if (_gvfChart) { _gvfChart.destroy(); _gvfChart = null; }
+  }
+
+  function renderFhirCompare(d) {
+    document.getElementById('fhirLoading').classList.remove('visible');
+    document.getElementById('fhirContent').style.display = '';
+    var qs = d.questions || [];
+    var same = qs.filter(function(q) { return q.same_answer; }).length;
+    var fReq = qs.reduce(function(a, q) { return a + q.fhir.requests; }, 0);
+    var fRes = qs.reduce(function(a, q) { return a + q.fhir.resources_transferred; }, 0);
+    var joins = qs.filter(function(q) { return q.fhir.client_side_join; }).length;
+    var tiles = [
+      [same + ' / ' + qs.length, 'questions with identical answers'],
+      [qs.length + ' vs ' + fReq, 'graph queries vs FHIR requests'],
+      [fRes.toLocaleString(), 'FHIR resources sent to the client'],
+      [joins + ' / ' + qs.length, 'questions where the FHIR client must join data itself']
+    ];
+    document.getElementById('gvfTiles').innerHTML = tiles.map(function(t) {
+      return '<div class="gvf-tile"><div class="gvf-tile-v">' + _esc(t[0]) + '</div><div class="gvf-tile-k">' + _esc(t[1]) + '</div></div>'; }).join('');
+    document.getElementById('gvfLead').textContent = d.patients + ' patients: ' + d.graph_size.nodes + ' nodes and ' +
+      d.graph_size.relationships + ' relationships in the graph; ' + d.fhir_size.resources + ' FHIR resources (' +
+      Object.keys(d.fhir_size.by_type).map(function(k) { return d.fhir_size.by_type[k] + ' ' + k; }).join(', ') + ').';
+    document.getElementById('gvfRows').innerHTML = qs.map(function(q) {
+      var f = q.fhir;
+      var tie = f.requests === 1 && !f.client_side_join;
+      var log = (f.request_log || []).map(function(x) {
+        return x.request + '\\n    -> ' + x.matches + ' matches' + (x.included ? ' + ' + x.included + ' included' : '') + ', ' + (x.bytes / 1024).toFixed(1) + ' KB'; }).join('\\n');
+      return '<tr><td><div class="gvf-q">' + _esc(q.id + '. ' + q.title) + '</div><div class="gvf-why">' + _esc(q.why) + '</div>' +
+        '<details class="gvf-details"><summary>Show the Cypher and the FHIR requests</summary>' +
+        '<div class="gvf-lbl">Cypher (one query)</div><pre>' + _esc(q.cypher) + '</pre>' +
+        '<div class="gvf-lbl">FHIR REST requests</div><pre>' + _esc(log) + '</pre>' +
+        '<div class="gvf-why">' + _esc(q.fhir_note) + '</div></details></td>' +
+        '<td>' + (q.same_answer ? '&#10003; ' + q.answer_rows + ' row' + (q.answer_rows === 1 ? '' : 's') : '&#10007; differs') + '</td>' +
+        '<td>1 query<br><span class="gvf-why">' + q.graph.relationships_traversed + ' relationships traversed</span></td>' +
+        '<td>' + f.requests + ' request' + (f.requests === 1 ? '' : 's') + '<br><span class="gvf-why">' + f.resources_transferred +
+        ' resources, ' + f.kb_transferred + ' KB' + (f.client_side_join ? ', joined on the client' : '') + '</span></td>' +
+        '<td><span class="gvf-tag ' + (tie ? 'tie' : 'graph') + '">' + (tie ? 'Tie' : 'Graph simpler') + '</span></td></tr>';
+    }).join('');
+    document.getElementById('gvfPage').textContent = d.page_size;
+    var sc = d.scaling;
+    if (sc && window.Chart) {
+      var colors = ['#257de0', '#f47230', '#00b894'];
+      var titles = {}; qs.forEach(function(q) { titles[q.id] = q.title; });
+      var ids = Object.keys(sc.series);
+      var datasets = ids.map(function(id, i) {
+        return { label: id + ' ' + titles[id], data: sc.series[id].map(function(p) { return { x: p.patients, y: p.fhir_requests }; }),
+                 borderColor: colors[i], backgroundColor: colors[i], borderWidth: 2, pointRadius: 4, tension: 0 };
+      });
+      datasets.push({ label: 'Graph: 1 query at every size', data: sc.sizes.map(function(n) { return { x: n, y: 1 }; }),
+                      borderColor: '#64748b', backgroundColor: '#64748b', borderDash: [5, 4], borderWidth: 2, pointRadius: 0 });
+      if (_gvfChart) _gvfChart.destroy();
+      _gvfChart = new Chart(document.getElementById('gvfScaling'), {
+        type: 'line', data: { datasets: datasets },
+        options: { responsive: true, maintainAspectRatio: false, animation: false, parsing: false,
+          interaction: { mode: 'nearest', intersect: false },
+          scales: { x: { type: 'linear', title: { display: true, text: 'patients', font: { size: 10 } }, ticks: { font: { size: 10 } }, grid: { color: '#f1f5f9' } },
+                    y: { beginAtZero: true, title: { display: true, text: 'requests', font: { size: 10 } }, ticks: { font: { size: 10 } }, grid: { color: '#f1f5f9' } } },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } },
+                     tooltip: { callbacks: { label: function(c) { return c.dataset.label + ': ' + c.parsed.y + ' request' + (c.parsed.y === 1 ? '' : 's') + ' at ' + c.parsed.x + ' patients'; } } } } }
+      });
+      var head = '<tr><th>Patients</th>' + ids.map(function(id) { return '<th>' + _esc(id) + ' FHIR requests / resources</th>'; }).join('') + '<th>Graph</th></tr>';
+      var body = sc.sizes.map(function(n, i) {
+        return '<tr><td>' + n.toLocaleString() + '</td>' + ids.map(function(id) { var p = sc.series[id][i];
+          return '<td>' + p.fhir_requests + ' / ' + p.fhir_resources.toLocaleString() + '</td>'; }).join('') + '<td>1 query</td></tr>'; }).join('');
+      document.getElementById('gvfScaleTable').innerHTML = '<thead>' + head + '</thead><tbody>' + body + '</tbody>';
+    }
+    document.getElementById('gvfFoot').textContent = 'FHIR side: ' + (d.mode === 'live' ? 'a live FHIR server.' :
+      'an in-memory server implementing the R4 search features used (chaining, _has, _include, $everything, paging at _count=' + d.page_size + ').') +
+      ' Graph side: the app\\'s property graph (same model as Neo4j). Speed is not compared: both run in memory here. ' +
+      'Run python graph_vs_fhir.py --fhir-url <server> against a real FHIR server (e.g. HAPI) for live numbers.';
+  }
+  window.openFhirCompare = openFhirCompare;
+  window.closeFhirCompare = closeFhirCompare;
   window.closeBenchmarkModal = closeBenchmarkModal;
 
   /* ---- Clinical Timeline ---- */
@@ -6831,7 +7027,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     document.getElementById('timelineEvents').innerHTML = eventsHtml;
     var scrubEl = document.getElementById('timelineScrubber');
     if (scrubEl) updateTimelineAtIndex(parseInt(scrubEl.value, 10) || 0);
-    renderIcuTrends(data.icu_trends);
+    renderIcuTrends(data.icu_trends, data.ecg);
   }
 
   /* ---- Real ICU trends (MIMIC-IV charted data) ----
@@ -6934,7 +7130,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     return out;
   }
 
-  function _icuTreatments(t, win) {
+  function _icuTreatments(t, win, ecg) {
     var rows = [], vaso = [], abx = [], cult = [], peak = {};
     var vasoRuns = _icuMergeRuns(t.vasopressors || []), abxRuns = _icuMergeRuns(t.antibiotics || []);
     vasoRuns.forEach(function(v) {
@@ -6951,6 +7147,8 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       abx.push({ x: [a.start_h, a.end_h], y: a.drug, info: a });
     });
     if ((t.cultures || []).length) rows.push('Cultures');
+    var ecgIn = ecg && ecg.hours_from_icu_admit >= win[0] && ecg.hours_from_icu_admit <= win[1];
+    if (ecgIn) rows.push('ECG');
     (t.cultures || []).forEach(function(c) { cult.push({ x: c.h, y: 'Cultures', info: c }); });
     var wrap = document.getElementById('icuTxWrap'), empty = document.getElementById('icuTxEmpty');
     document.getElementById('icuStatTx').textContent =
@@ -6968,6 +7166,9 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     if (cult.length) datasets.push({ type: 'scatter', label: 'Culture drawn (red = positive)', data: cult,
       pointStyle: 'triangle', pointRadius: 7, pointHoverRadius: 8, borderColor: '#ffffff', borderWidth: 1,
       backgroundColor: function(c) { return c.raw && c.raw.info && c.raw.info.positive ? ICU_ALERT : ICU_CULT; } });
+    if (ecgIn) datasets.push({ type: 'scatter', label: '12-lead ECG', data: [{ x: ecg.hours_from_icu_admit, y: 'ECG',
+      info: { ecg: true, h: ecg.hours_from_icu_admit, read: (ecg.machine_read || [])[0] } }],
+      pointStyle: 'rectRot', pointRadius: 7, pointHoverRadius: 8, backgroundColor: '#f2a600', borderColor: '#ffffff', borderWidth: 1 });
     _tlCharts.icuTx = new Chart(document.getElementById('icuTx'), {
       type: 'bar',
       data: { labels: rows, datasets: datasets },
@@ -6981,6 +7182,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
             title: function(items) { return items.length ? items[0].raw.y : ''; },
             label: function(c) {
               var i = c.raw.info || {};
+              if (i.ecg) return 'ECG at ' + _icuFmtH(i.h) + (i.read ? ': ' + i.read : '');
               if (c.dataset.type === 'scatter') return (i.specimen || 'Culture') + ' at ' + _icuFmtH(i.h) + (i.positive ? ' — positive' : ' — no growth reported');
               var span = _icuFmtH(i.start_h) + ' to ' + _icuFmtH(i.end_h);
               return i.rate != null ? span + ': up to ' + i.rate + ' ' + (i.rate_unit || '') : span;
@@ -6991,7 +7193,110 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     });
   }
 
-  function renderIcuTrends(t) {
+  /* ---- 12-lead ECG (MIMIC-IV-ECG), drawn on standard paper: 25 mm/s, 10 mm/mV ---- */
+  var QT_DRUGS = ['azithromycin', 'erythromycin', 'clarithromycin', 'levofloxacin', 'ciprofloxacin', 'moxifloxacin'];
+
+  function _ecgDecode(d) {
+    var out = [], acc = 0;
+    for (var i = 0; i < d.length; i++) { acc += d[i]; out.push(acc); }
+    return out;
+  }
+
+  function _drawEcg(ecg) {
+    var wrap = document.getElementById('icuEcgWrap'), cv = document.getElementById('icuEcgCanvas');
+    var cssW = wrap.clientWidth || 900;
+    var mm = cssW / 250;                       /* 10 s at 25 mm/s fills the width */
+    var rowMm = 30, rows = 4, cssH = Math.round(rows * rowMm * mm);
+    wrap.style.height = cssH + 'px';
+    var dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+    cv.style.width = cssW + 'px';
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#fff7f7'; ctx.fillRect(0, 0, cssW, cssH);
+    for (var x = 0; x <= 250; x++) {
+      ctx.strokeStyle = x % 5 === 0 ? '#f0a3a3' : '#fbdada'; ctx.lineWidth = x % 5 === 0 ? 0.8 : 0.5;
+      ctx.beginPath(); ctx.moveTo(x * mm, 0); ctx.lineTo(x * mm, cssH); ctx.stroke();
+    }
+    for (var y = 0; y <= rows * rowMm; y++) {
+      ctx.strokeStyle = y % 5 === 0 ? '#f0a3a3' : '#fbdada'; ctx.lineWidth = y % 5 === 0 ? 0.8 : 0.5;
+      ctx.beginPath(); ctx.moveTo(0, y * mm); ctx.lineTo(cssW, y * mm); ctx.stroke();
+    }
+    var fs = ecg.fs || 250, colS = ecg.column_seconds || 2.5;
+    function trace(samples, x0mm, rowIdx) {
+      var mid = (rowIdx + 0.5) * rowMm * mm;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x0mm * mm, rowIdx * rowMm * mm - 8 * mm, cssW, (rowMm + 16) * mm); ctx.clip();
+      ctx.strokeStyle = '#111827'; ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      for (var i = 0; i < samples.length; i++) {
+        var px = (x0mm + (i / fs) * 25) * mm, py = mid - (samples[i] / 1000) * 10 * mm;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke(); ctx.restore();
+    }
+    function label(text, xmm, rowIdx) {
+      ctx.fillStyle = '#111827'; ctx.font = '600 ' + Math.max(10, 3.2 * mm) + 'px sans-serif';
+      ctx.fillText(text, xmm * mm + 3, rowIdx * rowMm * mm + 4.5 * mm);
+    }
+    (ecg.layout || []).forEach(function(row, r) {
+      row.forEach(function(name, c) {
+        var x0 = c * colS * 25;
+        if (ecg.leads && ecg.leads[name]) trace(_ecgDecode(ecg.leads[name]), x0, r);
+        label(name, x0, r);
+        if (c > 0) { ctx.strokeStyle = '#111827'; ctx.lineWidth = 1; ctx.beginPath();
+          var mid = (r + 0.5) * rowMm * mm; ctx.moveTo(x0 * mm, mid - 3 * mm); ctx.lineTo(x0 * mm, mid + 3 * mm); ctx.stroke(); }
+      });
+    });
+    if (ecg.rhythm && ecg.rhythm.length) { trace(_ecgDecode(ecg.rhythm), 0, 3); label((ecg.rhythm_lead || 'II') + ' rhythm', 0, 3); }
+  }
+
+  function _renderEcg(ecg, t) {
+    var none = document.getElementById('icuEcgNone'), body = document.getElementById('icuEcgBody');
+    if (!ecg) { none.style.display = ''; body.style.display = 'none'; document.getElementById('icuEcgWhen').textContent = ''; return; }
+    none.style.display = 'none'; body.style.display = '';
+    var h = ecg.hours_from_icu_admit;
+    var when = Math.abs(h) < 1 ? 'at ICU admission' : (Math.round(Math.abs(h) * 10) / 10) + ' h ' + (h < 0 ? 'before' : 'after') + ' ICU admission';
+    document.getElementById('icuEcgWhen').textContent = 'recorded ' + when + ' · closest of ' + ecg.ecgs_on_file + ' on file';
+    var iv = ecg.intervals || {};
+    var qtcLimit = 470;
+    var cells = [
+      ['Heart rate', iv.heart_rate, 'bpm', iv.heart_rate > 100 ? 'tachycardia' : (iv.heart_rate && iv.heart_rate < 50 ? 'bradycardia' : '')],
+      ['PR', iv.pr_ms, 'ms', iv.pr_ms > 200 ? 'prolonged' : ''],
+      ['QRS', iv.qrs_ms, 'ms', iv.qrs_ms >= 120 ? 'wide' : ''],
+      ['QT', iv.qt_ms, 'ms', ''],
+      ['QTc', iv.qtc_ms, 'ms', iv.qtc_ms >= 500 ? 'high risk ≥ 500' : (iv.qtc_ms > qtcLimit ? 'prolonged' : '')],
+      ['QRS axis', iv.qrs_axis, '°', iv.qrs_axis != null && iv.qrs_axis < -30 ? 'left deviation' : (iv.qrs_axis > 90 ? 'right deviation' : '')]
+    ];
+    document.getElementById('icuEcgIntervals').innerHTML = cells.map(function(c) {
+      var v = c[1] == null ? '—' : c[1] + (c[2] === '°' ? '°' : ' ' + c[2]);
+      return '<div class="ecg-iv"><div class="ecg-iv-k">' + c[0] + '</div><div class="ecg-iv-v">' + v + '</div>' +
+        (c[3] ? '<div class="ecg-iv-flag">' + c[3] + '</div>' : '') + '</div>';
+    }).join('');
+    document.getElementById('icuEcgRead').innerHTML = (ecg.machine_read || []).map(function(l) {
+      var d = document.createElement('li'); d.textContent = l; return d.outerHTML; }).join('') || '<li>No machine read</li>';
+    /* cross-check: prolonged QTc while a QT-prolonging antibiotic is given in the same window */
+    var flags = [];
+    if (iv.qtc_ms > qtcLimit && t && t.antibiotics) {
+      var during = {}, later = {};
+      t.antibiotics.forEach(function(a) {
+        var n = (a.drug || '').toLowerCase();
+        if (!QT_DRUGS.some(function(q) { return n.indexOf(q) >= 0; })) return;
+        if (a.start_h <= h && a.end_h >= h) during[a.drug] = true;
+        else if (a.start_h > h && !(a.drug in later)) later[a.drug] = a.start_h;
+      });
+      var dn = Object.keys(during), ln = Object.keys(later);
+      if (dn.length) flags.push('QTc ' + iv.qtc_ms + ' ms recorded while ' + dn.join(', ') +
+        ' (QT-prolonging) was being given: consider a repeat ECG and checking potassium and magnesium.');
+      if (ln.length) flags.push('QTc ' + iv.qtc_ms + ' ms before ' + ln.map(function(n) { return n + ' (started ' + _icuFmtH(later[n]) + ')'; }).join(', ') +
+        ', which prolongs QT: consider a repeat ECG on treatment and checking potassium and magnesium.');
+    }
+    var fe = document.getElementById('icuEcgFlags');
+    fe.innerHTML = flags.map(function(f) { var d = document.createElement('div'); d.className = 'ecg-flag'; d.textContent = '⚠ ' + f; return d.outerHTML; }).join('');
+    _drawEcg(ecg);
+  }
+
+  function renderIcuTrends(t, ecg) {
     var box = document.getElementById('tlIcuTrends');
     var sim = document.getElementById('tlSimulated');
     var scrubWrap = document.getElementById('timelineScrubberWrap');
@@ -7018,9 +7323,11 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       : 'not measured in this window';
     if (lac.length) _icuLineChart('icuLactate', lac, 'mmol/L', [{ y: 2, label: '2' }, { y: 4, label: '4 (shock)' }],
                                   lacAlert, 'at or above 2 mmol/L', win, true);
-    _icuTreatments(t, win);
+    _icuTreatments(t, win, ecg);
+    _renderEcg(ecg, t);
     var stayEnd = win[1] < 72 ? ' The ICU stay ended at ' + _icuFmtH(win[1]) + '.' : '';
     document.getElementById('icuSource').textContent = 'Source: ' + (t.dataset === 'mimic_iv_full' ? 'MIMIC-IV (credentialed, local)' : 'MIMIC-IV Clinical Database Demo v2.2, ODbL') +
+      (ecg ? '; ECG: MIMIC-IV-ECG v1.0, ODbL' : '') +
       '. Dates are shifted for de-identification; times are relative to ICU admission.' + stayEnd;
   }
 
