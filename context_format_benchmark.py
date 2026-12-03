@@ -62,7 +62,8 @@ DEFAULT_MODELS = ["gpt-4o-mini", "gpt-4.1-mini"]
 STATE_FIELDS = [("map", "MAP (mmHg)"), ("lactate", "lactate (mmol/L)"), ("creatinine", "creatinine (mg/dL)"),
                 ("sofa_score", "SOFA score"), ("vasopressors_active", "on vasopressors"),
                 ("antibiotics_active", "on antibiotics")]
-SAMPLE_SIZE = 15
+SAMPLE_SIZE = 15                 # patients per context in the first run; --patients adds larger contexts
+BLOCK = 8                        # questions are drawn in blocks of 8 per type, so adding more keeps the earlier ones
 
 SYSTEM_PROMPT = (
     "You are a clinical data assistant. Answer the question using only the patient data provided. "
@@ -371,14 +372,14 @@ PARSERS = {"graph": parse_graph, "json": parse_json, "fhir": parse_fhir, "table"
 
 
 # ------------------------------------------------------------------ questions with exact answers
-def _sample(rng: random.Random, all_ids: list[str], must: list[str], k: int = SAMPLE_SIZE) -> list[str]:
+def _sample_k(rng: random.Random, all_ids: list[str], must: list[str], k: int = SAMPLE_SIZE) -> list[str]:
     others = [x for x in all_ids if x not in must]
     chosen = must + rng.sample(others, k - len(must))
     rng.shuffle(chosen)
     return chosen
 
 
-def build_items(facts: dict, per_type: int = 8, seed: int = 2026) -> list[dict]:
+def build_items(facts: dict, per_type: int = 8, seed: int = 2026, k: int = SAMPLE_SIZE) -> list[dict]:
     """Seven question types, `per_type` instances each, every one with a non-empty exact answer
     (except lookups of patients without medications, which are skipped)."""
     P, protos = facts["patients"], facts["protocols"]
@@ -387,9 +388,14 @@ def build_items(facts: dict, per_type: int = 8, seed: int = 2026) -> list[dict]:
     rng = random.Random(seed)
     items: list[dict] = []
 
+    tag = "" if k == SAMPLE_SIZE else f"@{k}"
+
+    def _sample(rng, all_ids, must):
+        return _sample_k(rng, all_ids, must, k)
+
     def add(qtype, kind, question, sample, gold):
-        items.append({"id": f"{qtype}-{sum(1 for i in items if i['qtype'] == qtype) + 1}", "qtype": qtype,
-                      "answer_kind": kind, "question": question, "patients": sample, "gold": sorted(gold)})
+        items.append({"id": f"{qtype}{tag}-{sum(1 for i in items if i['qtype'] == qtype) + 1}", "qtype": qtype,
+                      "n_patients": k, "answer_kind": kind, "question": question, "patients": sample, "gold": sorted(gold)})
 
     def gaps(p):
         return {dx for dx in p["diagnoses"] if dx in rec and rec[dx]["recommended_drug"] not in p["medications"]}
@@ -458,11 +464,26 @@ QTYPE_NAMES = {"lookup": "Lookup (one patient)", "protocol_gap": "Protocol gap (
                "doctor_view": "Doctor's sickest patients"}
 
 
-def select_items(facts: dict, per_type: int) -> list[dict]:
-    """The first `per_type` questions of each type from one fixed pool, so a short pilot run uses
-    the same questions (and cached answers) as the full run."""
-    pool = build_items(facts, max(8, per_type))
-    return [i for i in pool if int(i["id"].rsplit("-", 1)[1]) <= per_type]
+def _item_no(item: dict) -> int:
+    return int(item["id"].rsplit("-", 1)[1])
+
+
+def select_items(facts: dict, per_type: int, k: int = SAMPLE_SIZE) -> list[dict]:
+    """The first `per_type` questions of each type for a context of `k` patients. Questions come in
+    fixed blocks of 8 per type (block b uses its own seed), so a pilot run, the first run and a larger
+    run share their questions and cached answers. Block 0 at 15 patients is the original run."""
+    out: list[dict] = []
+    for b in range(math.ceil(per_type / BLOCK)):
+        seed = 2026 + b if k == SAMPLE_SIZE else 2026 + b + 1000 * k
+        for it in build_items(facts, BLOCK, seed, k):
+            n = _item_no(it) + b * BLOCK
+            if n <= per_type:
+                out.append({**it, "id": it["id"].rsplit("-", 1)[0] + f"-{n}"})
+    return sorted(out, key=lambda i: (QTYPES.index(i["qtype"]), _item_no(i)))
+
+
+def select_all(facts: dict, per_type: int, sizes: list[int]) -> list[dict]:
+    return [it for k in sizes for it in select_items(facts, per_type, k)]
 
 
 def context_for(item: dict, facts: dict, fmt: str) -> str:
@@ -544,9 +565,10 @@ def load_runs() -> dict[str, dict]:
     return runs
 
 
-def run(models: list[str], per_type: int, workers: int = 8) -> None:
+def run(models: list[str], per_type: int, sizes: list[int] | None = None, workers: int = 8) -> None:
+    sizes = sizes or [SAMPLE_SIZE]
     facts = load_facts()
-    items = select_items(facts, per_type)
+    items = select_all(facts, per_type, sizes)
     for it in items:  # fairness check before spending anything
         ref = fact_set([facts["patients"][p] for p in it["patients"]], facts["protocols"])
         for fmt in FORMATS:
@@ -555,7 +577,9 @@ def run(models: list[str], per_type: int, workers: int = 8) -> None:
                 raise AssertionError(f"{fmt} does not carry the same facts for {it['id']}: {sorted(got ^ ref)[:5]}")
     done = load_runs()
     todo = [(m, it, f) for m in models for it in items for f in FORMATS if _key(m, it, f) not in done]
-    print(f"{len(items)} items x {len(FORMATS)} formats x {len(models)} models; {len(todo)} calls to make")
+    print(f"{len(items)} items ({'/'.join(map(str, sizes))} patients) x {len(FORMATS)} formats x {len(models)} models; "
+          f"{len(todo)} calls to make")
+    todo.sort(key=lambda t: len(t[1]["patients"]))  # small contexts first, so partial runs are still usable
     RUNS.parent.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=workers) as pool, open(RUNS, "a", encoding="utf-8") as out:
         futs = {pool.submit(call_model, m, it["question"], context_for(it, facts, f), f): (m, it, f) for m, it, f in todo}
@@ -569,8 +593,8 @@ def run(models: list[str], per_type: int, workers: int = 8) -> None:
             out.write(json.dumps({"key": _key(m, it, f), "model": m, "item": it["id"], "format": f, **res}) + "\n")
             out.flush()
             if n % 25 == 0:
-                print(f"  {n}/{len(todo)}")
-    summarize(models, per_type)
+                print(f"  {n}/{len(todo)}", flush=True)
+    summarize(models, per_type, sizes)
 
 
 # ------------------------------------------------------------------ statistics
@@ -601,54 +625,81 @@ def _example(items: list[dict], facts: dict) -> dict:
             "contexts": {f: context_for(one, facts, f)[:1800] for f in FORMATS}}
 
 
-def summarize(models: list[str] | None = None, per_type: int = 8) -> dict:
-    facts = load_facts()
-    items = select_items(facts, per_type)
-    runs = load_runs()
-    rows = []
-    for it in items:
-        for key, r in runs.items():
-            if r["item"] != it["id"] or not key.startswith(f"{r['model']}|{it['id']}|"):
-                continue
-            if key != _key(r["model"], it, r["format"]):
-                continue
-            pred = normalize_answer(r["answer"], it["answer_kind"], facts)
-            rows.append({"model": r["model"], "item": it["id"], "qtype": it["qtype"], "format": r["format"],
-                         "pred": sorted(pred), "prompt_tokens": r["prompt_tokens"], "error": r["raw"].startswith("ERROR"),
-                         **score(pred, set(it["gold"]))})
-    models = models or sorted({r["model"] for r in rows})
-    rows = [r for r in rows if r["model"] in models]
+def _paired(rows: list[dict]) -> dict:
+    idx = {(r["model"], r["item"], r["format"]): r["f1"] for r in rows}
+    out = {}
+    for f in FORMATS[1:]:
+        diffs = [idx[(m, i, f)] - idx[(m, i, "graph")] for (m, i, ff) in idx if ff == f and (m, i, "graph") in idx]
+        lo, hi = _bootstrap_ci(diffs)
+        out[f] = {"mean_f1_minus_graph": round(sum(diffs) / len(diffs), 4) if diffs else None,
+                  "ci95": [round(lo, 4), round(hi, 4)], "sign_test_p": round(_sign_test(diffs), 4), "n_pairs": len(diffs),
+                  "better": sum(d > 1e-9 for d in diffs), "worse": sum(d < -1e-9 for d in diffs)}
+    return out
 
-    def mean(xs):
-        xs = [x for x in xs if x is not None]
-        return round(sum(xs) / len(xs), 4) if xs else None
 
+def _mean(xs):
+    xs = [x for x in xs if x is not None]
+    return round(sum(xs) / len(xs), 4) if xs else None
+
+
+def _overall(rows: list[dict], models: list[str]) -> dict:
     by = defaultdict(list)
     for r in rows:
         by[(r["model"], r["format"])].append(r)
         by[("all", r["format"])].append(r)
-    overall = {m: {f: {"f1": mean([r["f1"] for r in by[(m, f)]]), "exact": mean([r["exact"] for r in by[(m, f)]]),
-                       "prompt_tokens": mean([r["prompt_tokens"] for r in by[(m, f)]]), "n": len(by[(m, f)]),
-                       "errors": sum(r["error"] for r in by[(m, f)])}
-                   for f in FORMATS} for m in models + ["all"]}
-    per_type = {q: {f: mean([r["f1"] for r in rows if r["qtype"] == q and r["format"] == f]) for f in FORMATS} for q in QTYPES}
-    idx = {(r["model"], r["item"], r["format"]): r["f1"] for r in rows}
-    paired = {}
-    for f in FORMATS:
-        if f == "graph":
-            continue
-        diffs = [idx[(m, i, f)] - idx[(m, i, "graph")] for (m, i, ff) in idx if ff == f and (m, i, "graph") in idx]
-        lo, hi = _bootstrap_ci(diffs)
-        paired[f] = {"mean_f1_minus_graph": round(sum(diffs) / len(diffs), 4) if diffs else None,
-                     "ci95": [round(lo, 4), round(hi, 4)], "sign_test_p": round(_sign_test(diffs), 4), "n_pairs": len(diffs),
-                     "better": sum(d > 1e-9 for d in diffs), "worse": sum(d < -1e-9 for d in diffs)}
+    return {m: {f: {"f1": _mean([r["f1"] for r in by[(m, f)]]), "exact": _mean([r["exact"] for r in by[(m, f)]]),
+                    "prompt_tokens": _mean([r["prompt_tokens"] for r in by[(m, f)]]), "n": len(by[(m, f)]),
+                    "errors": sum(r["error"] for r in by[(m, f)])}
+                for f in FORMATS} for m in models + ["all"]}
+
+
+def _per_qtype(rows: list[dict]) -> dict:
+    return {q: {f: _mean([r["f1"] for r in rows if r["qtype"] == q and r["format"] == f]) for f in FORMATS} for q in QTYPES}
+
+
+def summarize(models: list[str] | None = None, per_type: int = 8, sizes: list[int] | None = None) -> dict:
+    facts = load_facts()
+    runs = load_runs()
+    if sizes is None:  # every context size that has answers
+        sizes = sorted({SAMPLE_SIZE} | {int(m) for r in runs.values() for m in re.findall(r"@(\d+)-", r["item"])})
+    items = select_all(facts, per_type, sizes)
+    by_key = defaultdict(list)
+    for key, r in runs.items():
+        by_key[(r["item"], key.rsplit("|", 1)[1])].append(r)
+    rows = []
+    for it in items:
+        h = _key("", it, "").rsplit("|", 1)[1]
+        for r in by_key.get((it["id"], h), []):
+            pred = normalize_answer(r["answer"], it["answer_kind"], facts)
+            rows.append({"model": r["model"], "item": it["id"], "qtype": it["qtype"], "format": r["format"],
+                         "n_patients": it["n_patients"],
+                         "pred": sorted(pred), "prompt_tokens": r["prompt_tokens"], "error": r["raw"].startswith("ERROR"),
+                         **score(pred, set(it["gold"]))})
+    models = models or sorted({r["model"] for r in rows})
+    rows = [r for r in rows if r["model"] in models]
+    # sizes and question types count only once every model answered them in every format
+    complete = defaultdict(set)
+    for r in rows:
+        complete[r["item"]].add((r["model"], r["format"]))
+    full = {i for i, s in complete.items() if len(s) == len(models) * len(FORMATS)}
+    rows = [r for r in rows if r["item"] in full]
+    sizes = [k for k in sizes if any(r["n_patients"] == k for r in rows)]
+    items = [it for it in items if it["id"] in full]
+    overall, qt, paired = _overall(rows, models), _per_qtype(rows), _paired(rows)
+    by_size = {str(k): {"n_items": len({r["item"] for r in rows if r["n_patients"] == k}),
+                        "overall": _overall([r for r in rows if r["n_patients"] == k], models),
+                        "per_qtype_f1": _per_qtype([r for r in rows if r["n_patients"] == k]),
+                        "paired_vs_graph": _paired([r for r in rows if r["n_patients"] == k])} for k in sizes}
+    paired_by_qtype = {q: _paired([r for r in rows if r["qtype"] == q]) for q in QTYPES}
     result = {
         "description": "Same facts, five context formats, exact-answer scoring (F1 of answer sets).",
         "models": models, "formats": FORMATS, "format_names": FORMAT_NAMES, "qtypes": QTYPES, "qtype_names": QTYPE_NAMES,
-        "n_items": len(items), "sample_size": SAMPLE_SIZE, "system_prompt": SYSTEM_PROMPT,
-        "overall": overall, "per_qtype_f1": per_type, "paired_vs_graph": paired,
-        "example": _example(items, facts),
-        "items": [{**it, "answers": {f"{r['model']}|{r['format']}": {"pred": r["pred"], "f1": round(r["f1"], 3)}
+        "n_items": len(items), "per_type": max((_item_no(i) for i in items), default=0),
+        "sample_size": SAMPLE_SIZE, "sizes": sizes, "system_prompt": SYSTEM_PROMPT,
+        "overall": overall, "per_qtype_f1": qt, "paired_vs_graph": paired,
+        "paired_by_qtype": paired_by_qtype, "by_size": by_size,
+        "example": _example([i for i in items if i["n_patients"] == SAMPLE_SIZE] or items, facts),
+        "items": [{**it, "patients": it["patients"] if it["n_patients"] <= 40 else f"all {it['n_patients']}", "answers": {f"{r['model']}|{r['format']}": {"pred": r["pred"], "f1": round(r["f1"], 3)}
                                      for r in rows if r["item"] == it["id"]}} for it in items],
     }
     RESULTS.write_text(json.dumps(result, indent=1), encoding="utf-8")
@@ -659,24 +710,30 @@ def summarize(models: list[str] | None = None, per_type: int = 8) -> dict:
     print("\nF1 by question type:")
     print("  " + " ".join(f"{f:>7}" for f in FORMATS) + "  type")
     for q in QTYPES:
-        print("  " + " ".join(f"{(per_type[q][f] or 0):7.3f}" for f in FORMATS) + f"  {q}")
+        print("  " + " ".join(f"{(qt[q][f] or 0):7.3f}" for f in FORMATS) + f"  {q}")
     print("\nPaired difference vs graph (F1), 95% bootstrap CI, sign test:")
     for f, p in paired.items():
         print(f"  {f:6} {p['mean_f1_minus_graph']:+.3f}  CI {p['ci95']}  p={p['sign_test_p']}  better {p['better']} / worse {p['worse']} of {p['n_pairs']}")
+    if len(sizes) > 1:
+        print("\nF1 by patients in context:")
+        print("  " + " ".join(f"{f:>7}" for f in FORMATS) + "  patients (items)")
+        for k, b in by_size.items():
+            print("  " + " ".join(f"{(b['overall']['all'][f]['f1'] or 0):7.3f}" for f in FORMATS) + f"  {k} ({b['n_items']})")
     return result
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", nargs="+", default=DEFAULT_MODELS)
-    ap.add_argument("--items", type=int, default=8, help="instances per question type")
+    ap.add_argument("--items", type=int, default=8, help="instances per question type (per context size)")
+    ap.add_argument("--patients", type=int, nargs="+", help=f"patients per context; default {SAMPLE_SIZE}. e.g. --patients 15 40 100")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--summarize", action="store_true", help="only recompute statistics from cached runs")
     args = ap.parse_args()
     if args.summarize:
-        summarize(args.models, args.items)
+        summarize(args.models, args.items, args.patients)
     else:
-        run(args.models, args.items, args.workers)
+        run(args.models, args.items, args.patients, args.workers)
 
 
 if __name__ == "__main__":

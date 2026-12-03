@@ -1950,9 +1950,15 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
         <div class="gvf-h">Answer accuracy by format (F1, all models and questions)</div>
         <div class="gvf-chart" style="height:200px;"><canvas id="cfbBars" role="img" aria-label="F1 by context format"></canvas></div>
         <table class="gvf-table" id="cfbTable"></table>
+        <div class="gvf-section" id="cfbSizeSection" style="display:none;">
+          <div class="gvf-h">By number of patients in the context (F1)</div>
+          <p class="gvf-sub">Each size has its own questions, patient samples and exact answers. Larger contexts mean more patients to search and join.</p>
+          <div class="gvf-chart" style="height:220px;"><canvas id="cfbSizes" role="img" aria-label="F1 by number of patients in the context, per format"></canvas></div>
+          <table class="gvf-table gvf-small" id="cfbSizeTable"></table>
+        </div>
         <div class="gvf-section">
           <div class="gvf-h">By question type (F1)</div>
-          <p class="gvf-sub">Darker cells are better. Lookups test reading; the rest need joining patient data with protocols or comparing patients.</p>
+          <p class="gvf-sub">Darker cells are better. Lookups test reading; the rest need joining patient data with protocols or comparing patients. The last column pools all context sizes.</p>
           <table class="gvf-table gvf-small cfb-heat" id="cfbTypes"></table>
         </div>
         <div class="gvf-section">
@@ -6969,7 +6975,8 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   window.openFhirCompare = openFhirCompare;
 
   /* ---- Context-format benchmark ---- */
-  var _cfbChart = null;
+  var _cfbChart = null, _cfbSizeChart = null;
+  var CFB_COLORS = { graph: '#257de0', json: '#f47230', fhir: '#00b894', table: '#f2a600', flat: '#ee7fac' };
   var CFB_LABELS = { graph: 'Graph', json: 'Nested JSON', fhir: 'FHIR Bundle', table: 'Tables (CSV)', flat: 'Shuffled lines' };
   function openFormatBench() {
     var m = document.getElementById('formatModal');
@@ -6986,6 +6993,44 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     var m = document.getElementById('formatModal');
     m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
     if (_cfbChart) { _cfbChart.destroy(); _cfbChart = null; }
+    if (_cfbSizeChart) { _cfbSizeChart.destroy(); _cfbSizeChart = null; }
+  }
+  function _pval(p) { return p < 0.001 ? 'p<0.001' : 'p=' + Number(p).toFixed(3); }
+  function _cfbDiff(p) {
+    if (!p || p.mean_f1_minus_graph == null) return '—';
+    var sig = p.ci95[0] > 0 || p.ci95[1] < 0;
+    return (sig ? '<b>' : '') + (p.mean_f1_minus_graph >= 0 ? '+' : '') + _pct(p.mean_f1_minus_graph) + (sig ? '</b>' : '') +
+      ' <span class="cfb-sig">(' + _pct(p.ci95[0]) + ' to ' + _pct(p.ci95[1]) + ', ' + _pval(p.sign_test_p) + ')</span>';
+  }
+  function _renderCfbSizes(d) {
+    var sizes = d.sizes || [], fm = d.formats;
+    var sec = document.getElementById('cfbSizeSection');
+    if (!d.by_size || sizes.length < 2) { sec.style.display = 'none'; return; }
+    sec.style.display = '';
+    if (window.Chart) {
+      if (_cfbSizeChart) _cfbSizeChart.destroy();
+      _cfbSizeChart = new Chart(document.getElementById('cfbSizes'), {
+        type: 'line',
+        data: { labels: sizes.map(function(k) { return k + ' patients'; }),
+                datasets: fm.map(function(f) { return { label: CFB_LABELS[f], borderColor: CFB_COLORS[f], backgroundColor: CFB_COLORS[f],
+                  borderWidth: f === 'graph' || f === 'json' ? 2.5 : 1.5, pointRadius: 3,
+                  data: sizes.map(function(k) { var v = d.by_size[String(k)].overall.all[f].f1; return v == null ? null : Math.round(v * 1000) / 10; }) }; }) },
+        options: { responsive: true, maintainAspectRatio: false, animation: false,
+          scales: { y: { min: 0, max: 100, title: { display: true, text: 'F1 (%)', font: { size: 10 } }, ticks: { font: { size: 10 } }, grid: { color: '#f1f5f9' } },
+                    x: { ticks: { font: { size: 11 } }, grid: { display: false } } },
+          plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } },
+                     tooltip: { callbacks: { label: function(c) { return c.dataset.label + ': F1 ' + c.parsed.y + '%'; } } } } }
+      });
+    }
+    var head = '<thead><tr><th>Patients</th><th>Questions</th>' + fm.map(function(f) { return '<th>' + CFB_LABELS[f] + '</th>'; }).join('') +
+      '<th>JSON minus graph</th><th>Graph prompt tokens</th><th>FHIR prompt tokens</th></tr></thead>';
+    var body = sizes.map(function(k) {
+      var b = d.by_size[String(k)], o = b.overall.all;
+      return '<tr><td><b>' + k + '</b></td><td>' + b.n_items + '</td>' + fm.map(function(f) { return '<td>' + _pct(o[f].f1) + '</td>'; }).join('') +
+        '<td>' + _cfbDiff(b.paired_vs_graph.json) + '</td><td>' + Math.round(o.graph.prompt_tokens).toLocaleString() + '</td><td>' +
+        Math.round(o.fhir.prompt_tokens).toLocaleString() + '</td></tr>';
+    }).join('');
+    document.getElementById('cfbSizeTable').innerHTML = head + '<tbody>' + body + '</tbody>';
   }
   function _pct(x) { return x == null ? '—' : (x * 100).toFixed(1); }
   function renderFormatBench(d) {
@@ -6993,8 +7038,10 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     document.getElementById('cfbContent').style.display = '';
     var all = d.overall.all, fm = d.formats;
     var nAns = fm.reduce(function(a, f) { return a + all[f].n; }, 0);
-    document.getElementById('cfbLead').textContent = d.n_items + ' questions (7 types) x ' + fm.length + ' formats x ' + d.models.length +
-      ' models (' + d.models.join(', ') + ') = ' + nAns + ' answers. Each question shows the model ' + d.sample_size + ' patients plus the protocols.';
+    var sizes = d.sizes || [d.sample_size];
+    document.getElementById('cfbLead').textContent = d.n_items + ' questions (7 types' + (sizes.length > 1 ? ', ' + sizes.length + ' context sizes' : '') +
+      ') x ' + fm.length + ' formats x ' + d.models.length + ' models (' + d.models.join(', ') + ') = ' + nAns.toLocaleString() +
+      ' answers. Each question shows the model ' + (sizes.length > 1 ? sizes.join(', ') + ' patients' : d.sample_size + ' patients') + ' plus the protocols.';
     if (window.Chart) {
       if (_cfbChart) _cfbChart.destroy();
       _cfbChart = new Chart(document.getElementById('cfbBars'), {
@@ -7011,12 +7058,15 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     var body = fm.map(function(f) {
       var o = all[f], p = d.paired_vs_graph[f];
       var diff = f === 'graph' ? 'reference' : (p.mean_f1_minus_graph >= 0 ? '+' : '') + _pct(p.mean_f1_minus_graph) + ' pts <span class="cfb-sig">(95% CI ' +
-        _pct(p.ci95[0]) + ' to ' + _pct(p.ci95[1]) + '; sign test ' + (p.sign_test_p < 0.001 ? 'p<0.001' : 'p=' + Number(p.sign_test_p).toFixed(3)) + '; better ' + p.better + ', worse ' + p.worse + ' of ' + p.n_pairs + ')</span>';
+        _pct(p.ci95[0]) + ' to ' + _pct(p.ci95[1]) + '; sign test ' + _pval(p.sign_test_p) + '; better ' + p.better + ', worse ' + p.worse + ' of ' + p.n_pairs + ')</span>';
       return '<tr><td><b>' + CFB_LABELS[f] + '</b></td><td>' + _pct(o.f1) + '%</td><td>' + _pct(o.exact) + '%</td><td>' +
         Math.round(o.prompt_tokens).toLocaleString() + '</td><td>' + diff + '</td></tr>';
     }).join('');
     document.getElementById('cfbTable').innerHTML = head + '<tbody>' + body + '</tbody>';
-    var th = '<thead><tr><th>Question type</th>' + fm.map(function(f) { return '<th>' + CFB_LABELS[f] + '</th>'; }).join('') + '</tr></thead>';
+    _renderCfbSizes(d);
+    var pq = d.paired_by_qtype;
+    var th = '<thead><tr><th>Question type</th>' + fm.map(function(f) { return '<th>' + CFB_LABELS[f] + '</th>'; }).join('') +
+      (pq ? '<th>JSON minus graph</th>' : '') + '</tr></thead>';
     var shade = function(v) {
       if (v == null) return '';
       var steps = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac'];
@@ -7025,7 +7075,8 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     };
     var tb = d.qtypes.map(function(q) {
       return '<tr><td>' + _esc(d.qtype_names[q]) + '</td>' + fm.map(function(f) { var v = d.per_qtype_f1[q][f];
-        return '<td class="cfb-cell" style="' + shade(v) + '">' + _pct(v) + '</td>'; }).join('') + '</tr>'; }).join('');
+        return '<td class="cfb-cell" style="' + shade(v) + '">' + _pct(v) + '</td>'; }).join('') +
+        (pq ? '<td>' + _cfbDiff(pq[q].json) + '</td>' : '') + '</tr>'; }).join('');
     document.getElementById('cfbTypes').innerHTML = th + '<tbody>' + tb + '</tbody>';
     var mh = '<thead><tr><th>Model</th>' + fm.map(function(f) { return '<th>' + CFB_LABELS[f] + '</th>'; }).join('') + '</tr></thead>';
     var mb = d.models.map(function(m) { return '<tr><td>' + _esc(m) + '</td>' + fm.map(function(f) { return '<td>' + _pct(d.overall[m][f].f1) + '</td>'; }).join('') + '</tr>'; }).join('');
@@ -7035,7 +7086,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
         fm.map(function(f) { return '<div class="gvf-lbl">' + CFB_LABELS[f] + '</div><pre>' + _esc(d.example.contexts[f]) + '</pre>'; }).join('');
     }
     document.getElementById('cfbFoot').textContent = 'Temperature 0, JSON answers, exact answers computed from the same facts. ' +
-      'Single runs per model; differences are paired by question. Results file: data/context_format_results.json; every model answer is in data/context_format_runs.jsonl.';
+      'One run per model and question; differences are paired by question and model; bold differences have a 95% CI that excludes 0. Results file: data/context_format_results.json; every model answer is in data/context_format_runs.jsonl.';
   }
   window.openFormatBench = openFormatBench;
   window.closeFormatBench = closeFormatBench;

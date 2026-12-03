@@ -50,3 +50,16 @@ def test_scoring_and_statistics():
     assert cfb._sign_test([0, 0]) == 1.0
     lo, hi = cfb._bootstrap_ci([0.1] * 10)
     assert lo == pytest.approx(0.1) and hi == pytest.approx(0.1)
+
+
+def test_larger_runs_keep_earlier_questions_and_contexts_grow(facts):
+    first, more = cfb.select_items(facts, 8), cfb.select_items(facts, 16)
+    assert [i for i in more if cfb._item_no(i) <= 8] == first
+    assert len({i["id"] for i in more}) == 16 * len(cfb.QTYPES)
+    big = cfb.select_items(facts, 1, 40)
+    assert all(len(i["patients"]) == 40 and i["n_patients"] == 40 and "@40-" in i["id"] for i in big)
+    assert not {i["id"] for i in big} & {i["id"] for i in first}
+    it = big[0]
+    ref = cfb.fact_set([facts["patients"][p] for p in it["patients"]], facts["protocols"])
+    for fmt in cfb.FORMATS:
+        assert cfb.PARSERS[fmt](cfb.context_for(it, facts, fmt)) == ref, fmt
