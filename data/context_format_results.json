@@ -36,7 +36,7 @@
   "links": "What two patients share",
   "doctor_view": "Doctor's sickest patients"
  },
- "n_items": 336,
+ "n_items": 320,
  "per_type": 16,
  "sample_size": 15,
  "sizes": [
@@ -48,112 +48,112 @@
  "overall": {
   "gpt-4o-mini": {
    "graph": {
-    "f1": 0.5701,
-    "exact": 0.2292,
-    "prompt_tokens": 14099.4407,
-    "n": 336,
-    "errors": 7
+    "f1": 0.5927,
+    "exact": 0.2437,
+    "prompt_tokens": 13728.5531,
+    "n": 320,
+    "errors": 0
    },
    "json": {
-    "f1": 0.532,
-    "exact": 0.2202,
-    "prompt_tokens": 6244.0952,
-    "n": 336,
+    "f1": 0.5473,
+    "exact": 0.2313,
+    "prompt_tokens": 5967.475,
+    "n": 320,
     "errors": 0
    },
    "fhir": {
-    "f1": 0.4346,
-    "exact": 0.1726,
-    "prompt_tokens": 25533.3522,
-    "n": 336,
-    "errors": 89
+    "f1": 0.5429,
+    "exact": 0.1906,
+    "prompt_tokens": 36352.4281,
+    "n": 320,
+    "errors": 0
    },
    "table": {
-    "f1": 0.4736,
-    "exact": 0.1905,
-    "prompt_tokens": 6012.2589,
-    "n": 336,
+    "f1": 0.487,
+    "exact": 0.2,
+    "prompt_tokens": 5745.2469,
+    "n": 320,
     "errors": 0
    },
    "flat": {
-    "f1": 0.4197,
-    "exact": 0.131,
-    "prompt_tokens": 7414.0,
-    "n": 336,
+    "f1": 0.4333,
+    "exact": 0.1375,
+    "prompt_tokens": 7083.825,
+    "n": 320,
     "errors": 0
    }
   },
   "gpt-4.1-mini": {
    "graph": {
-    "f1": 0.6628,
-    "exact": 0.2887,
-    "prompt_tokens": 14296.7754,
-    "n": 336,
-    "errors": 2
+    "f1": 0.6804,
+    "exact": 0.3031,
+    "prompt_tokens": 13728.5531,
+    "n": 320,
+    "errors": 0
    },
    "json": {
-    "f1": 0.698,
-    "exact": 0.2917,
-    "prompt_tokens": 6244.0952,
-    "n": 336,
+    "f1": 0.7098,
+    "exact": 0.3063,
+    "prompt_tokens": 5967.475,
+    "n": 320,
     "errors": 0
    },
    "fhir": {
-    "f1": 0.4208,
-    "exact": 0.2202,
-    "prompt_tokens": 25520.6157,
-    "n": 336,
-    "errors": 120
+    "f1": 0.5921,
+    "exact": 0.2406,
+    "prompt_tokens": 36352.4281,
+    "n": 320,
+    "errors": 0
    },
    "table": {
-    "f1": 0.6556,
-    "exact": 0.25,
-    "prompt_tokens": 6012.2589,
-    "n": 336,
+    "f1": 0.6685,
+    "exact": 0.2625,
+    "prompt_tokens": 5745.2469,
+    "n": 320,
     "errors": 0
    },
    "flat": {
-    "f1": 0.5058,
-    "exact": 0.1696,
-    "prompt_tokens": 7414.0,
-    "n": 336,
+    "f1": 0.5189,
+    "exact": 0.1781,
+    "prompt_tokens": 7083.825,
+    "n": 320,
     "errors": 0
    }
   },
   "all": {
    "graph": {
-    "f1": 0.6165,
-    "exact": 0.2589,
-    "prompt_tokens": 14198.8522,
-    "n": 672,
-    "errors": 9
+    "f1": 0.6366,
+    "exact": 0.2734,
+    "prompt_tokens": 13728.5531,
+    "n": 640,
+    "errors": 0
    },
    "json": {
-    "f1": 0.615,
-    "exact": 0.256,
-    "prompt_tokens": 6244.0952,
-    "n": 672,
+    "f1": 0.6285,
+    "exact": 0.2687,
+    "prompt_tokens": 5967.475,
+    "n": 640,
     "errors": 0
    },
    "fhir": {
-    "f1": 0.4277,
-    "exact": 0.1964,
-    "prompt_tokens": 25527.4104,
-    "n": 672,
-    "errors": 209
+    "f1": 0.5675,
+    "exact": 0.2156,
+    "prompt_tokens": 36352.4281,
+    "n": 640,
+    "errors": 0
    },
    "table": {
-    "f1": 0.5646,
-    "exact": 0.2202,
-    "prompt_tokens": 6012.2589,
-    "n": 672,
+    "f1": 0.5778,
+    "exact": 0.2313,
+    "prompt_tokens": 5745.2469,
+    "n": 640,
     "errors": 0
    },
    "flat": {
-    "f1": 0.4627,
-    "exact": 0.1503,
-    "prompt_tokens": 7414.0,
-    "n": 672,
+    "f1": 0.4761,
+    "exact": 0.1578,
+    "prompt_tokens": 7083.825,
+    "n": 640,
     "errors": 0
    }
   }
@@ -167,92 +167,92 @@
    "flat": 0.8759
   },
   "protocol_gap": {
-   "graph": 0.5048,
+   "graph": 0.5291,
    "json": 0.6599,
-   "fhir": 0.4889,
+   "fhir": 0.6226,
    "table": 0.5362,
    "flat": 0.4818
   },
   "cohort_gap": {
-   "graph": 0.6658,
+   "graph": 0.6703,
    "json": 0.6296,
-   "fhir": 0.4013,
+   "fhir": 0.5108,
    "table": 0.6712,
    "flat": 0.582
   },
   "cohort_state": {
    "graph": 0.4145,
    "json": 0.3968,
-   "fhir": 0.2616,
+   "fhir": 0.3677,
    "table": 0.3644,
    "flat": 0.2329
   },
   "similar": {
    "graph": 0.5714,
    "json": 0.5424,
-   "fhir": 0.3358,
+   "fhir": 0.4823,
    "table": 0.4449,
    "flat": 0.3738
   },
   "links": {
-   "graph": 0.7496,
-   "json": 0.6394,
-   "fhir": 0.3397,
-   "table": 0.6236,
-   "flat": 0.4224
+   "graph": 0.7643,
+   "json": 0.6416,
+   "fhir": 0.6099,
+   "table": 0.621,
+   "flat": 0.4255
   },
   "doctor_view": {
-   "graph": 0.4195,
-   "json": 0.4368,
-   "fhir": 0.2293,
-   "table": 0.3486,
-   "flat": 0.2703
+   "graph": 0.475,
+   "json": 0.4894,
+   "fhir": 0.3927,
+   "table": 0.3902,
+   "flat": 0.3103
   }
  },
  "paired_vs_graph": {
   "json": {
-   "mean_f1_minus_graph": -0.0015,
+   "mean_f1_minus_graph": -0.008,
    "ci95": [
-    -0.0216,
-    0.0195
+    -0.029,
+    0.012
    ],
-   "sign_test_p": 0.8796,
-   "n_pairs": 672,
-   "better": 194,
-   "worse": 198
+   "sign_test_p": 0.5611,
+   "n_pairs": 640,
+   "better": 173,
+   "worse": 185
   },
   "fhir": {
-   "mean_f1_minus_graph": -0.1888,
+   "mean_f1_minus_graph": -0.069,
    "ci95": [
-    -0.215,
-    -0.1629
+    -0.0918,
+    -0.0456
    ],
    "sign_test_p": 0.0,
-   "n_pairs": 672,
-   "better": 83,
-   "worse": 357
+   "n_pairs": 640,
+   "better": 140,
+   "worse": 267
   },
   "table": {
-   "mean_f1_minus_graph": -0.0518,
+   "mean_f1_minus_graph": -0.0588,
    "ci95": [
-    -0.0735,
-    -0.031
+    -0.0816,
+    -0.037
    ],
    "sign_test_p": 0.0,
-   "n_pairs": 672,
-   "better": 163,
-   "worse": 246
+   "n_pairs": 640,
+   "better": 148,
+   "worse": 229
   },
   "flat": {
-   "mean_f1_minus_graph": -0.1537,
+   "mean_f1_minus_graph": -0.1605,
    "ci95": [
-    -0.1774,
-    -0.1308
+    -0.1858,
+    -0.1367
    ],
    "sign_test_p": 0.0,
-   "n_pairs": 672,
-   "better": 101,
-   "worse": 383
+   "n_pairs": 640,
+   "better": 92,
+   "worse": 362
   }
  },
  "paired_by_qtype": {
@@ -304,78 +304,78 @@
   },
   "protocol_gap": {
    "json": {
-    "mean_f1_minus_graph": 0.1552,
+    "mean_f1_minus_graph": 0.1309,
     "ci95": [
-     0.0867,
-     0.2273
+     0.0651,
+     0.2003
     ],
-    "sign_test_p": 0.0004,
+    "sign_test_p": 0.0017,
     "n_pairs": 96,
-    "better": 32,
+    "better": 29,
     "worse": 9
    },
    "fhir": {
-    "mean_f1_minus_graph": -0.0158,
+    "mean_f1_minus_graph": 0.0936,
     "ci95": [
-     -0.0967,
-     0.0653
+     0.0234,
+     0.1673
     ],
-    "sign_test_p": 0.7608,
+    "sign_test_p": 0.0096,
     "n_pairs": 96,
-    "better": 23,
-    "worse": 20
+    "better": 31,
+    "worse": 13
    },
    "table": {
-    "mean_f1_minus_graph": 0.0314,
+    "mean_f1_minus_graph": 0.0071,
     "ci95": [
-     -0.044,
-     0.1102
+     -0.0721,
+     0.0858
     ],
-    "sign_test_p": 0.5424,
-    "n_pairs": 96,
-    "better": 24,
-    "worse": 19
-   },
-   "flat": {
-    "mean_f1_minus_graph": -0.0229,
-    "ci95": [
-     -0.1077,
-     0.0645
-    ],
-    "sign_test_p": 0.3317,
+    "sign_test_p": 0.8776,
     "n_pairs": 96,
     "better": 22,
-    "worse": 30
+    "worse": 20
+   },
+   "flat": {
+    "mean_f1_minus_graph": -0.0472,
+    "ci95": [
+     -0.1358,
+     0.0432
+    ],
+    "sign_test_p": 0.169,
+    "n_pairs": 96,
+    "better": 21,
+    "worse": 32
    }
   },
   "cohort_gap": {
    "json": {
-    "mean_f1_minus_graph": -0.0363,
+    "mean_f1_minus_graph": -0.0407,
     "ci95": [
-     -0.0901,
-     0.0153
+     -0.0935,
+     0.0109
     ],
-    "sign_test_p": 0.2284,
+    "sign_test_p": 0.148,
     "n_pairs": 96,
-    "better": 29,
-    "worse": 40
+    "better": 28,
+    "worse": 41
    },
    "fhir": {
-    "mean_f1_minus_graph": -0.2646,
+    "mean_f1_minus_graph": -0.1595,
     "ci95": [
-     -0.3334,
-     -0.1923
+     -0.2235,
+     -0.0946
     ],
-    "sign_test_p": 0.0,
+    "sign_test_p": 0.0001,
     "n_pairs": 96,
-    "better": 11,
-    "worse": 62
+    "better": 19,
+    "worse": 52
    },
    "table": {
-    "mean_f1_minus_graph": 0.0054,
+    "mean_f1_minus_graph": 0.0009,
     "ci95": [
-     -0.0497,
-     0.0567
+     -0.0521,
+     0.0509
     ],
     "sign_test_p": 0.4638,
     "n_pairs": 96,
@@ -383,14 +383,14 @@
     "worse": 30
    },
    "flat": {
-    "mean_f1_minus_graph": -0.0838,
+    "mean_f1_minus_graph": -0.0883,
     "ci95": [
-     -0.136,
-     -0.03
+     -0.1395,
+     -0.0365
     ],
-    "sign_test_p": 0.0046,
+    "sign_test_p": 0.0029,
     "n_pairs": 96,
-    "better": 24,
+    "better": 23,
     "worse": 49
    }
   },
@@ -407,15 +407,15 @@
     "worse": 27
    },
    "fhir": {
-    "mean_f1_minus_graph": -0.153,
+    "mean_f1_minus_graph": -0.0468,
     "ci95": [
-     -0.2244,
-     -0.0814
+     -0.1227,
+     0.0268
     ],
-    "sign_test_p": 0.0,
+    "sign_test_p": 0.9022,
     "n_pairs": 96,
-    "better": 14,
-    "worse": 48
+    "better": 32,
+    "worse": 34
    },
    "table": {
     "mean_f1_minus_graph": -0.0501,
@@ -453,15 +453,15 @@
     "worse": 50
    },
    "fhir": {
-    "mean_f1_minus_graph": -0.2356,
+    "mean_f1_minus_graph": -0.0891,
     "ci95": [
-     -0.2824,
-     -0.19
+     -0.1327,
+     -0.0482
     ],
-    "sign_test_p": 0.0,
+    "sign_test_p": 0.0002,
     "n_pairs": 96,
-    "better": 11,
-    "worse": 73
+    "better": 23,
+    "worse": 57
    },
    "table": {
     "mean_f1_minus_graph": -0.1264,
@@ -488,94 +488,94 @@
   },
   "links": {
    "json": {
-    "mean_f1_minus_graph": -0.1102,
+    "mean_f1_minus_graph": -0.1228,
     "ci95": [
-     -0.1782,
-     -0.0439
+     -0.1884,
+     -0.0591
     ],
-    "sign_test_p": 0.0805,
-    "n_pairs": 96,
+    "sign_test_p": 0.1882,
+    "n_pairs": 92,
     "better": 29,
-    "worse": 45
+    "worse": 41
    },
    "fhir": {
-    "mean_f1_minus_graph": -0.4099,
+    "mean_f1_minus_graph": -0.1544,
     "ci95": [
-     -0.4826,
-     -0.3399
+     -0.2054,
+     -0.1078
     ],
     "sign_test_p": 0.0,
-    "n_pairs": 96,
-    "better": 9,
-    "worse": 76
+    "n_pairs": 92,
+    "better": 15,
+    "worse": 65
    },
    "table": {
-    "mean_f1_minus_graph": -0.1261,
+    "mean_f1_minus_graph": -0.1434,
     "ci95": [
-     -0.1814,
-     -0.0742
+     -0.2013,
+     -0.0882
     ],
-    "sign_test_p": 0.0023,
-    "n_pairs": 96,
-    "better": 26,
-    "worse": 54
+    "sign_test_p": 0.0018,
+    "n_pairs": 92,
+    "better": 24,
+    "worse": 52
    },
    "flat": {
-    "mean_f1_minus_graph": -0.3272,
+    "mean_f1_minus_graph": -0.3388,
     "ci95": [
-     -0.3864,
-     -0.269
+     -0.4008,
+     -0.282
     ],
     "sign_test_p": 0.0,
-    "n_pairs": 96,
+    "n_pairs": 92,
     "better": 4,
-    "worse": 85
+    "worse": 83
    }
   },
   "doctor_view": {
    "json": {
-    "mean_f1_minus_graph": 0.0172,
+    "mean_f1_minus_graph": 0.0144,
     "ci95": [
-     -0.0306,
-     0.0656
+     -0.0497,
+     0.076
     ],
-    "sign_test_p": 0.0265,
-    "n_pairs": 96,
-    "better": 47,
-    "worse": 27
+    "sign_test_p": 0.0789,
+    "n_pairs": 68,
+    "better": 30,
+    "worse": 17
    },
    "fhir": {
-    "mean_f1_minus_graph": -0.1903,
+    "mean_f1_minus_graph": -0.0823,
     "ci95": [
-     -0.2437,
-     -0.1355
+     -0.1497,
+     -0.0199
     ],
-    "sign_test_p": 0.0,
-    "n_pairs": 96,
-    "better": 14,
-    "worse": 68
+    "sign_test_p": 0.03,
+    "n_pairs": 68,
+    "better": 19,
+    "worse": 36
    },
    "table": {
-    "mean_f1_minus_graph": -0.0709,
+    "mean_f1_minus_graph": -0.0848,
     "ci95": [
-     -0.1272,
-     -0.0152
+     -0.1605,
+     -0.0131
     ],
-    "sign_test_p": 0.097,
-    "n_pairs": 96,
-    "better": 33,
-    "worse": 49
+    "sign_test_p": 0.177,
+    "n_pairs": 68,
+    "better": 22,
+    "worse": 33
    },
    "flat": {
-    "mean_f1_minus_graph": -0.1493,
+    "mean_f1_minus_graph": -0.1646,
     "ci95": [
-     -0.2059,
-     -0.0965
+     -0.2393,
+     -0.0943
     ],
-    "sign_test_p": 0.0,
-    "n_pairs": 96,
-    "better": 20,
-    "worse": 63
+    "sign_test_p": 0.0001,
+    "n_pairs": 68,
+    "better": 13,
+    "worse": 42
    }
   }
  },
@@ -849,11 +849,11 @@
       "errors": 0
      },
      "fhir": {
-      "f1": 0.4031,
+      "f1": 0.5568,
       "exact": 0.2054,
-      "prompt_tokens": 29651.3718,
+      "prompt_tokens": 29696.2768,
       "n": 112,
-      "errors": 34
+      "errors": 0
      },
      "table": {
       "f1": 0.6845,
@@ -886,11 +886,11 @@
       "errors": 0
      },
      "fhir": {
-      "f1": 0.4702,
+      "f1": 0.547,
       "exact": 0.2098,
-      "prompt_tokens": 29677.8421,
+      "prompt_tokens": 29696.2768,
       "n": 224,
-      "errors": 34
+      "errors": 0
      },
      "table": {
       "f1": 0.579,
@@ -940,21 +940,21 @@
     "similar": {
      "graph": 0.5774,
      "json": 0.5359,
-     "fhir": 0.3203,
+     "fhir": 0.4508,
      "table": 0.4541,
      "flat": 0.3511
     },
     "links": {
      "graph": 0.7621,
      "json": 0.6,
-     "fhir": 0.3662,
+     "fhir": 0.6338,
      "table": 0.5999,
      "flat": 0.4146
     },
     "doctor_view": {
      "graph": 0.3674,
      "json": 0.4377,
-     "fhir": 0.168,
+     "fhir": 0.3079,
      "table": 0.3647,
      "flat": 0.2181
     }
@@ -972,15 +972,15 @@
      "worse": 79
     },
     "fhir": {
-     "mean_f1_minus_graph": -0.1512,
+     "mean_f1_minus_graph": -0.0744,
      "ci95": [
-      -0.1951,
-      -0.1056
+      -0.1099,
+      -0.0364
      ],
      "sign_test_p": 0.0,
      "n_pairs": 224,
-     "better": 39,
-     "worse": 114
+     "better": 45,
+     "worse": 103
     },
     "table": {
      "mean_f1_minus_graph": -0.0424,
@@ -1007,116 +1007,116 @@
    }
   },
   "100": {
-   "n_items": 112,
+   "n_items": 96,
    "overall": {
     "gpt-4o-mini": {
      "graph": {
-      "f1": 0.4328,
-      "exact": 0.1518,
-      "prompt_tokens": 27278.5619,
-      "n": 112,
-      "errors": 7
+      "f1": 0.4853,
+      "exact": 0.1875,
+      "prompt_tokens": 27277.8125,
+      "n": 96,
+      "errors": 0
      },
      "json": {
-      "f1": 0.4342,
-      "exact": 0.1786,
-      "prompt_tokens": 11770.7679,
-      "n": 112,
+      "f1": 0.4688,
+      "exact": 0.2083,
+      "prompt_tokens": 11769.8125,
+      "n": 96,
       "errors": 0
      },
      "fhir": {
-      "f1": 0.1615,
-      "exact": 0.1071,
-      "prompt_tokens": 72952.6522,
-      "n": 112,
-      "errors": 89
+      "f1": 0.477,
+      "exact": 0.1562,
+      "prompt_tokens": 72957.8125,
+      "n": 96,
+      "errors": 0
      },
      "table": {
-      "f1": 0.3683,
-      "exact": 0.1161,
-      "prompt_tokens": 11346.7679,
-      "n": 112,
+      "f1": 0.3952,
+      "exact": 0.1354,
+      "prompt_tokens": 11345.8125,
+      "n": 96,
       "errors": 0
      },
      "flat": {
-      "f1": 0.3103,
-      "exact": 0.0714,
-      "prompt_tokens": 14011.7679,
-      "n": 112,
+      "f1": 0.3374,
+      "exact": 0.0833,
+      "prompt_tokens": 14010.8125,
+      "n": 96,
       "errors": 0
      }
     },
     "gpt-4.1-mini": {
      "graph": {
-      "f1": 0.5251,
-      "exact": 0.1964,
-      "prompt_tokens": 27278.6909,
-      "n": 112,
-      "errors": 2
+      "f1": 0.5609,
+      "exact": 0.2292,
+      "prompt_tokens": 27277.8125,
+      "n": 96,
+      "errors": 0
      },
      "json": {
-      "f1": 0.6125,
-      "exact": 0.2411,
-      "prompt_tokens": 11770.7679,
-      "n": 112,
+      "f1": 0.6376,
+      "exact": 0.2812,
+      "prompt_tokens": 11769.8125,
+      "n": 96,
       "errors": 0
      },
      "fhir": {
-      "f1": 0.1912,
-      "exact": 0.1696,
-      "prompt_tokens": 72953.9231,
-      "n": 112,
-      "errors": 86
+      "f1": 0.5447,
+      "exact": 0.2292,
+      "prompt_tokens": 72957.8125,
+      "n": 96,
+      "errors": 0
      },
      "table": {
-      "f1": 0.5369,
-      "exact": 0.1786,
-      "prompt_tokens": 11346.7679,
-      "n": 112,
+      "f1": 0.5601,
+      "exact": 0.2083,
+      "prompt_tokens": 11345.8125,
+      "n": 96,
       "errors": 0
      },
      "flat": {
-      "f1": 0.3588,
-      "exact": 0.0714,
-      "prompt_tokens": 14011.7679,
-      "n": 112,
+      "f1": 0.3781,
+      "exact": 0.0833,
+      "prompt_tokens": 14010.8125,
+      "n": 96,
       "errors": 0
      }
     },
     "all": {
      "graph": {
-      "f1": 0.479,
-      "exact": 0.1741,
-      "prompt_tokens": 27278.6279,
-      "n": 224,
-      "errors": 9
+      "f1": 0.5231,
+      "exact": 0.2083,
+      "prompt_tokens": 27277.8125,
+      "n": 192,
+      "errors": 0
      },
      "json": {
-      "f1": 0.5234,
-      "exact": 0.2098,
-      "prompt_tokens": 11770.7679,
-      "n": 224,
+      "f1": 0.5532,
+      "exact": 0.2448,
+      "prompt_tokens": 11769.8125,
+      "n": 192,
       "errors": 0
      },
      "fhir": {
-      "f1": 0.1763,
-      "exact": 0.1384,
-      "prompt_tokens": 72953.3265,
-      "n": 224,
-      "errors": 175
+      "f1": 0.5109,
+      "exact": 0.1927,
+      "prompt_tokens": 72957.8125,
+      "n": 192,
+      "errors": 0
      },
      "table": {
-      "f1": 0.4526,
-      "exact": 0.1473,
-      "prompt_tokens": 11346.7679,
-      "n": 224,
+      "f1": 0.4777,
+      "exact": 0.1719,
+      "prompt_tokens": 11345.8125,
+      "n": 192,
       "errors": 0
      },
      "flat": {
-      "f1": 0.3345,
-      "exact": 0.0714,
-      "prompt_tokens": 14011.7679,
-      "n": 224,
+      "f1": 0.3578,
+      "exact": 0.0833,
+      "prompt_tokens": 14010.8125,
+      "n": 192,
       "errors": 0
      }
     }
@@ -1130,92 +1130,92 @@
      "flat": 0.7975
     },
     "protocol_gap": {
-     "graph": 0.3885,
+     "graph": 0.4615,
      "json": 0.6981,
-     "fhir": 0.2448,
+     "fhir": 0.6458,
      "table": 0.4231,
      "flat": 0.446
     },
     "cohort_gap": {
-     "graph": 0.4871,
+     "graph": 0.5004,
      "json": 0.4425,
-     "fhir": 0.0,
+     "fhir": 0.3287,
      "table": 0.4835,
      "flat": 0.3983
     },
     "cohort_state": {
      "graph": 0.2487,
      "json": 0.2528,
-     "fhir": 0.0,
+     "fhir": 0.3184,
      "table": 0.2566,
      "flat": 0.1057
     },
     "similar": {
      "graph": 0.3209,
      "json": 0.3059,
-     "fhir": 0.0,
+     "fhir": 0.3091,
      "table": 0.2475,
      "flat": 0.18
     },
     "links": {
-     "graph": 0.641,
-     "json": 0.6703,
-     "fhir": 0.0,
-     "table": 0.5896,
-     "flat": 0.2315
+     "graph": 0.6738,
+     "json": 0.6819,
+     "fhir": 0.5336,
+     "table": 0.5762,
+     "flat": 0.2144
     },
     "doctor_view": {
-     "graph": 0.2667,
-     "json": 0.294,
-     "fhir": 0.0212,
-     "table": 0.2461,
-     "flat": 0.1828
+     "graph": 0.1389,
+     "json": 0.1887,
+     "fhir": 0.2232,
+     "table": 0.2351,
+     "flat": 0.2517
     }
    },
    "paired_vs_graph": {
     "json": {
-     "mean_f1_minus_graph": 0.0444,
+     "mean_f1_minus_graph": 0.0302,
      "ci95": [
-      0.0109,
-      0.0798
+      -0.0024,
+      0.0662
      ],
-     "sign_test_p": 0.3692,
-     "n_pairs": 224,
-     "better": 81,
-     "worse": 69
+     "sign_test_p": 0.7807,
+     "n_pairs": 192,
+     "better": 60,
+     "worse": 56
     },
     "fhir": {
-     "mean_f1_minus_graph": -0.3026,
+     "mean_f1_minus_graph": -0.0122,
      "ci95": [
-      -0.3454,
-      -0.2581
+      -0.0527,
+      0.0288
      ],
-     "sign_test_p": 0.0,
-     "n_pairs": 224,
-     "better": 7,
-     "worse": 154
+     "sign_test_p": 0.1651,
+     "n_pairs": 192,
+     "better": 58,
+     "worse": 75
     },
     "table": {
-     "mean_f1_minus_graph": -0.0264,
+     "mean_f1_minus_graph": -0.0454,
      "ci95": [
-      -0.0634,
-      0.0103
+      -0.0889,
+      -0.0049
      ],
-     "sign_test_p": 0.1705,
-     "n_pairs": 224,
-     "better": 68,
-     "worse": 86
+     "sign_test_p": 0.1742,
+     "n_pairs": 192,
+     "better": 53,
+     "worse": 69
     },
     "flat": {
-     "mean_f1_minus_graph": -0.1444,
+     "mean_f1_minus_graph": -0.1653,
      "ci95": [
-      -0.1883,
-      -0.0988
+      -0.2153,
+      -0.1142
      ],
      "sign_test_p": 0.0,
-     "n_pairs": 224,
-     "better": 46,
-     "worse": 135
+     "n_pairs": 192,
+     "better": 37,
+     "worse": 114
     }
    }
   }
@@ -21983,8 +21983,11 @@
      "f1": 0.667
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P78",
+      "P80"
+     ],
+     "f1": 0.235
     }
    }
   },
@@ -22136,8 +22139,14 @@
      "f1": 0.286
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P101",
+      "P113",
+      "P117",
+      "P78",
+      "P82"
+     ],
+     "f1": 0.625
     }
    }
   },
@@ -22313,8 +22322,17 @@
      "f1": 0.353
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P103",
+      "P106",
+      "P25",
+      "P53",
+      "P59",
+      "P61",
+      "P71",
+      "P80"
+     ],
+     "f1": 0.737
     }
    }
   },
@@ -22472,8 +22490,11 @@
      "f1": 0.19
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P105",
+      "P70"
+     ],
+     "f1": 0.2
     }
    }
   },
@@ -22802,8 +22823,11 @@
      "f1": 0.353
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P33",
+      "P78"
+     ],
+     "f1": 0.267
     }
    }
   },
@@ -22974,8 +22998,11 @@
      "f1": 0.571
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P53",
+      "P78"
+     ],
+     "f1": 0.333
     }
    }
   },
@@ -23139,8 +23166,15 @@
      "f1": 0.5
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P108",
+      "P112",
+      "P35",
+      "P49",
+      "P52",
+      "P60"
+     ],
+     "f1": 0.471
     }
    }
   },
@@ -23310,8 +23344,12 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P113",
+      "P120",
+      "P70"
+     ],
+     "f1": 0.667
     }
    }
   },
@@ -23631,8 +23669,12 @@
      "f1": 0.235
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P111",
+      "P53",
+      "P70"
+     ],
+     "f1": 0.333
     }
    }
   },
@@ -23826,8 +23868,11 @@
      "f1": 0.588
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P70",
+      "P78"
+     ],
+     "f1": 0.308
     }
    }
   },
@@ -23929,8 +23974,15 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-2",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Urinalysis"
+     ],
+     "f1": 0.5
     }
    }
   },
@@ -24090,8 +24142,16 @@
      "f1": 0.875
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "NSAIDs",
+      "Urinalysis"
+     ],
+     "f1": 0.714
     }
    }
   },
@@ -24229,8 +24289,16 @@
      "f1": 0.6
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-2",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Metformin",
+      "NSAIDs",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.545
     }
    }
   },
@@ -24399,8 +24467,18 @@
      "f1": 0.8
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension",
+      "Lisinopril",
+      "Osteoarthritis",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.875
     }
    }
   },
@@ -24723,8 +24801,20 @@
      "f1": 0.824
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-2",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Hypertension",
+      "Pneumonia",
+      "Short-acting beta-agonist",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.667
     }
    }
   },
@@ -24853,8 +24943,15 @@
      "f1": 0.889
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-2",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.727
     }
    }
   },
@@ -24991,8 +25088,18 @@
      "f1": 0.923
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-2",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "SSRI",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.8
     }
    }
   },
@@ -25312,8 +25419,17 @@
      "f1": 0.923
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-2",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Omeprazole",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.857
     }
    }
   },
@@ -25477,8 +25593,17 @@
      "f1": 0.857
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "COPD",
+      "Hypertension",
+      "SSRI"
+     ],
+     "f1": 0.714
     }
    }
   },
@@ -25642,8 +25767,16 @@
      "f1": 0.533
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "Urinalysis"
+     ],
+     "f1": 0.727
     }
    }
   },
@@ -25956,8 +26089,17 @@
      "f1": 0.833
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Lisinopril",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.769
     }
    }
   },
@@ -26252,8 +26394,17 @@
      "f1": 0.727
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Short-acting beta-agonist",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.667
     }
    }
   },
@@ -26449,8 +26600,19 @@
      "f1": 0.444
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P102",
+      "P112",
+      "P113",
+      "P28",
+      "P55",
+      "P65",
+      "P67",
+      "P70",
+      "P71",
+      "P82"
+     ],
+     "f1": 0.667
     }
    }
   },
@@ -26598,8 +26760,13 @@
      "f1": 0.556
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P113",
+      "P120",
+      "P28",
+      "P78"
+     ],
+     "f1": 0.364
     }
    }
   },
@@ -26735,8 +26902,16 @@
      "f1": 0.25
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P112",
+      "P39",
+      "P42",
+      "P65",
+      "P72",
+      "P84",
+      "P87"
+     ],
+     "f1": 0.364
     }
    }
   },
@@ -26867,8 +27042,15 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P102",
+      "P115",
+      "P42",
+      "P48",
+      "P65",
+      "P70"
+     ],
+     "f1": 0.2
     }
    }
   },
@@ -26987,7 +27169,12 @@
      "f1": 0.286
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
+     "pred": [
+      "P28",
+      "P34",
+      "P46",
+      "P67"
+     ],
      "f1": 0.0
     }
    }
@@ -27113,8 +27300,12 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P113",
+      "P62",
+      "P84"
+     ],
+     "f1": 0.222
     }
    }
   },
@@ -27459,8 +27650,18 @@
      "f1": 0.471
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P102",
+      "P117",
+      "P29",
+      "P34",
+      "P35",
+      "P48",
+      "P59",
+      "P81",
+      "P91"
+     ],
+     "f1": 0.636
     }
    }
   },
@@ -27580,8 +27781,11 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P71",
+      "P72"
+     ],
+     "f1": 0.286
     }
    }
   },
@@ -27900,7 +28104,12 @@
      "f1": 0.571
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
+     "pred": [
+      "P31",
+      "P46",
+      "P65",
+      "P67"
+     ],
      "f1": 0.0
     }
    }
@@ -28079,8 +28288,15 @@
      "f1": 0.818
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P117",
+      "P120",
+      "P25",
+      "P28",
+      "P77",
+      "P82"
+     ],
+     "f1": 0.5
     }
    }
   },
@@ -28237,8 +28453,16 @@
      "f1": 0.353
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P111",
+      "P113",
+      "P117",
+      "P29",
+      "P46",
+      "P65",
+      "P67"
+     ],
+     "f1": 0.476
     }
    }
   },
@@ -28390,8 +28614,18 @@
      "f1": 0.4
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P29",
+      "P32",
+      "P46",
+      "P49",
+      "P51",
+      "P67",
+      "P71",
+      "P72",
+      "P91"
+     ],
+     "f1": 0.762
     }
    }
   },
@@ -30426,12 +30660,17 @@
      "f1": 1.0
     },
     "gpt-4o-mini|graph": {
-     "pred": [],
+     "pred": [
+      "Anxiety"
+     ],
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Anxiety",
+      "Hypertension"
+     ],
+     "f1": 0.667
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -30494,12 +30733,16 @@
      "f1": 0.667
     },
     "gpt-4o-mini|graph": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "COPD"
+     ],
+     "f1": 0.667
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Hypertension"
+     ],
+     "f1": 0.667
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -30571,8 +30814,10 @@
      "f1": 0.5
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Hypertension"
+     ],
+     "f1": 0.667
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -30642,7 +30887,10 @@
      "f1": 1.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
+     "pred": [
+      "?Lisinopril",
+      "?Metformin"
+     ],
      "f1": 0.0
     },
     "gpt-4.1-mini|graph": {
@@ -30701,8 +30949,10 @@
      "f1": 0.0
     },
     "gpt-4o-mini|graph": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Anxiety"
+     ],
+     "f1": 1.0
     },
     "gpt-4o-mini|flat": {
      "pred": [
@@ -30712,8 +30962,10 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Anxiety"
+     ],
+     "f1": 1.0
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -30738,8 +30990,10 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Anxiety"
+     ],
+     "f1": 1.0
     }
    }
   },
@@ -30786,8 +31040,10 @@
      "f1": 0.571
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Osteoarthritis"
+     ],
+     "f1": 0.333
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -30802,7 +31058,9 @@
      "f1": 0.333
     },
     "gpt-4.1-mini|graph": {
-     "pred": [],
+     "pred": [
+      "COPD"
+     ],
      "f1": 0.0
     },
     "gpt-4.1-mini|flat": {
@@ -30812,8 +31070,10 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Hypertension"
+     ],
+     "f1": 0.333
     }
    }
   },
@@ -30856,8 +31116,10 @@
      "f1": 0.667
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Hypertension"
+     ],
+     "f1": 0.667
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -30866,8 +31128,10 @@
      "f1": 0.667
     },
     "gpt-4.1-mini|graph": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Anemia"
+     ],
+     "f1": 0.667
     },
     "gpt-4.1-mini|table": {
      "pred": [
@@ -30882,8 +31146,10 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Hypertension"
+     ],
+     "f1": 0.667
     }
    }
   },
@@ -30928,8 +31194,12 @@
      "f1": 0.5
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Anemia",
+      "Hypertension",
+      "Type 2 Diabetes"
+     ],
+     "f1": 1.0
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -30960,8 +31230,10 @@
      "f1": 0.5
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Anemia"
+     ],
+     "f1": 0.5
     }
    }
   },
@@ -31004,8 +31276,10 @@
      "f1": 0.5
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Asthma"
+     ],
+     "f1": 0.5
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -31033,8 +31307,10 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Pneumonia"
+     ],
+     "f1": 0.5
     }
    }
   },
@@ -31075,8 +31351,11 @@
      "f1": 0.667
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Hypertension",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -31103,8 +31382,10 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Hypertension"
+     ],
+     "f1": 1.0
     }
    }
   },
@@ -31145,7 +31426,9 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
+     "pred": [
+      "?Metformin"
+     ],
      "f1": 0.0
     },
     "gpt-4.1-mini|json": {
@@ -31173,8 +31456,10 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Hypertension"
+     ],
+     "f1": 1.0
     }
    }
   },
@@ -31216,8 +31501,11 @@
      "f1": 0.667
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Hypertension",
+      "Type 2 Diabetes"
+     ],
+     "f1": 1.0
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -31244,8 +31532,10 @@
      "f1": 0.667
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.667
     }
    }
   },
@@ -31339,8 +31629,18 @@
      "f1": 0.214
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P102",
+      "P107",
+      "P114",
+      "P39",
+      "P42",
+      "P55",
+      "P61",
+      "P93"
+     ],
+     "f1": 0.25
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -31391,8 +31691,13 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P102",
+      "P42",
+      "P53",
+      "P63"
+     ],
+     "f1": 0.296
     }
    }
   },
@@ -31450,8 +31755,11 @@
      "f1": 0.286
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P60",
+      "P97"
+     ],
+     "f1": 0.308
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -31547,8 +31855,11 @@
      "f1": 0.333
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P34",
+      "P89"
+     ],
+     "f1": 0.333
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -31587,8 +31898,15 @@
      "f1": 0.8
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P28",
+      "P34",
+      "P53",
+      "P71",
+      "P78",
+      "P89"
+     ],
+     "f1": 0.8
     }
    }
   },
@@ -31651,8 +31969,11 @@
      "f1": 0.308
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P111",
+      "P79"
+     ],
+     "f1": 0.154
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -31687,8 +32008,11 @@
      "f1": 0.167
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P101",
+      "P113"
+     ],
+     "f1": 0.308
     }
    }
   },
@@ -31745,8 +32069,14 @@
      "f1": 0.308
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P21",
+      "P53",
+      "P60",
+      "P64",
+      "P80"
+     ],
+     "f1": 0.375
     },
     "gpt-4.1-mini|json": {
      "pred": [],
@@ -31780,8 +32110,10 @@
      "f1": 0.533
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P102"
+     ],
+     "f1": 0.167
     }
    }
   },
@@ -31855,8 +32187,18 @@
      "f1": 0.526
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P108",
+      "P112",
+      "P116",
+      "P24",
+      "P39",
+      "P49",
+      "P78",
+      "P81",
+      "P84"
+     ],
+     "f1": 0.609
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -31976,8 +32318,12 @@
      "f1": 0.429
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P102",
+      "P112",
+      "P80"
+     ],
+     "f1": 0.286
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -32015,8 +32361,11 @@
      "f1": 0.167
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P102",
+      "P60"
+     ],
+     "f1": 0.308
     }
    }
   },
@@ -32067,8 +32416,13 @@
      "f1": 0.25
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P117",
+      "P21",
+      "P72",
+      "P83"
+     ],
+     "f1": 0.2
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -32103,8 +32457,11 @@
      "f1": 0.8
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P33",
+      "P82"
+     ],
+     "f1": 0.5
     }
    }
   },
@@ -32282,8 +32639,23 @@
      "f1": 0.467
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P102",
+      "P106",
+      "P113",
+      "P114",
+      "P35",
+      "P39",
+      "P42",
+      "P55",
+      "P59",
+      "P63",
+      "P70",
+      "P77",
+      "P87"
+     ],
+     "f1": 0.541
     }
    }
   },
@@ -32400,8 +32772,26 @@
      "f1": 0.244
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P105",
+      "P107",
+      "P116",
+      "P24",
+      "P29",
+      "P33",
+      "P41",
+      "P46",
+      "P48",
+      "P50",
+      "P53",
+      "P64",
+      "P74",
+      "P79",
+      "P82",
+      "P85",
+      "P96"
+     ],
+     "f1": 0.528
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -32461,8 +32851,12 @@
      "f1": 0.49
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P36",
+      "P92",
+      "P98"
+     ],
+     "f1": 0.103
     }
    }
   },
@@ -32518,8 +32912,12 @@
      "f1": 0.286
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P35",
+      "P81",
+      "P97"
+     ],
+     "f1": 0.286
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -32608,12 +33006,20 @@
      "f1": 0.429
     },
     "gpt-4o-mini|graph": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P113",
+      "P31",
+      "P70"
+     ],
+     "f1": 0.429
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P113",
+      "P31",
+      "P82"
+     ],
+     "f1": 0.429
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -32653,8 +33059,10 @@
      "f1": 0.167
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P113"
+     ],
+     "f1": 0.167
     }
    }
   },
@@ -32710,8 +33118,21 @@
      "f1": 0.533
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P101",
+      "P106",
+      "P108",
+      "P112",
+      "P115",
+      "P117",
+      "P21",
+      "P31",
+      "P53",
+      "P60",
+      "P79",
+      "P85"
+     ],
+     "f1": 0.435
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -32802,8 +33223,12 @@
      "f1": 0.75
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P28",
+      "P34",
+      "P53"
+     ],
+     "f1": 0.857
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -32842,8 +33267,14 @@
      "f1": 0.667
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P28",
+      "P53",
+      "P71",
+      "P78",
+      "P89"
+     ],
+     "f1": 0.667
     }
    }
   },
@@ -32889,8 +33320,11 @@
      "f1": 0.571
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P28",
+      "P34"
+     ],
+     "f1": 0.667
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -32932,8 +33366,10 @@
      "f1": 0.75
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P28"
+     ],
+     "f1": 0.4
     }
    }
   },
@@ -33104,8 +33540,74 @@
      "f1": 0.485
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P102",
+      "P103",
+      "P105",
+      "P106",
+      "P107",
+      "P109",
+      "P110",
+      "P111",
+      "P112",
+      "P114",
+      "P116",
+      "P118",
+      "P119",
+      "P21",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P33",
+      "P34",
+      "P35",
+      "P38",
+      "P39",
+      "P40",
+      "P41",
+      "P42",
+      "P43",
+      "P44",
+      "P45",
+      "P46",
+      "P49",
+      "P50",
+      "P52",
+      "P55",
+      "P56",
+      "P58",
+      "P59",
+      "P64",
+      "P65",
+      "P67",
+      "P71",
+      "P73",
+      "P75",
+      "P76",
+      "P77",
+      "P78",
+      "P79",
+      "P80",
+      "P81",
+      "P82",
+      "P83",
+      "P84",
+      "P85",
+      "P87",
+      "P88",
+      "P90",
+      "P91",
+      "P92",
+      "P94",
+      "P95",
+      "P97",
+      "P98"
+     ],
+     "f1": 0.547
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -33268,8 +33770,11 @@
      "f1": 0.222
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P35",
+      "P39"
+     ],
+     "f1": 0.444
     }
    }
   },
@@ -33332,8 +33837,13 @@
      "f1": 0.4
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P106",
+      "P35",
+      "P39",
+      "P59"
+     ],
+     "f1": 0.5
     }
    }
   },
@@ -33376,8 +33886,12 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P60",
+      "P81",
+      "P97"
+     ],
+     "f1": 0.308
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -33413,8 +33927,16 @@
      "f1": 0.333
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P112",
+      "P115",
+      "P120",
+      "P49",
+      "P56",
+      "P60",
+      "P80"
+     ],
+     "f1": 0.588
     }
    }
   },
@@ -33510,8 +34032,25 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P24",
+      "P27",
+      "P28",
+      "P34",
+      "P39",
+      "P42",
+      "P53",
+      "P54",
+      "P55",
+      "P67",
+      "P70",
+      "P78",
+      "P82",
+      "P89",
+      "P96"
+     ],
+     "f1": 0.2
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -33540,8 +34079,11 @@
      "f1": 0.4
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P48",
+      "P89"
+     ],
+     "f1": 0.667
     }
    }
   },
@@ -33601,8 +34143,15 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P108",
+      "P116",
+      "P29",
+      "P32",
+      "P41",
+      "P79"
+     ],
+     "f1": 0.19
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -33639,8 +34188,16 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P112",
+      "P113",
+      "P115",
+      "P117",
+      "P70",
+      "P78",
+      "P79"
+     ],
+     "f1": 0.545
     }
    }
   },
@@ -33705,8 +34262,13 @@
      "f1": 0.4
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P56",
+      "P67",
+      "P73",
+      "P89"
+     ],
+     "f1": 0.5
     }
    }
   },
@@ -33747,8 +34309,15 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P116",
+      "P24",
+      "P47",
+      "P78",
+      "P81",
+      "P92"
+     ],
+     "f1": 0.308
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -33781,8 +34350,16 @@
      "f1": 0.25
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P108",
+      "P112",
+      "P116",
+      "P29",
+      "P41",
+      "P84",
+      "P92"
+     ],
+     "f1": 0.429
     }
    }
   },
@@ -33842,8 +34419,10 @@
      "f1": 0.5
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P60"
+     ],
+     "f1": 0.667
     }
    }
   },
@@ -33917,8 +34496,12 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P35",
+      "P39",
+      "P87"
+     ],
+     "f1": 0.6
     }
    }
   },
@@ -33979,8 +34562,14 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P108",
+      "P115",
+      "P29",
+      "P53"
+     ],
+     "f1": 0.3
     },
     "gpt-4.1-mini|table": {
      "pred": [
@@ -34019,8 +34608,17 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P113",
+      "P115",
+      "P116",
+      "P117",
+      "P120",
+      "P70",
+      "P79"
+     ],
+     "f1": 0.522
     }
    }
   },
@@ -34077,8 +34675,59 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P1",
+      "P10",
+      "P101",
+      "P106",
+      "P107",
+      "P11",
+      "P111",
+      "P118",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P2",
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P3",
+      "P30",
+      "P31",
+      "P32",
+      "P33",
+      "P34",
+      "P35",
+      "P39",
+      "P4",
+      "P40",
+      "P44",
+      "P49",
+      "P5",
+      "P58",
+      "P6",
+      "P7",
+      "P75",
+      "P78",
+      "P8",
+      "P9",
+      "P92",
+      "P93",
+      "P97"
+     ],
+     "f1": 0.062
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -34115,8 +34764,17 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P120",
+      "P35",
+      "P42",
+      "P55",
+      "P59",
+      "P67",
+      "P87"
+     ],
+     "f1": 0.273
     }
    }
   },
@@ -34170,8 +34828,20 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P105",
+      "P110",
+      "P118",
+      "P31",
+      "P39",
+      "P43",
+      "P47",
+      "P70",
+      "P72",
+      "P81",
+      "P91"
+     ],
+     "f1": 0.2
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -34207,7 +34877,12 @@
      "f1": 0.1
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
+     "pred": [
+      "P35",
+      "P59",
+      "P67",
+      "P77"
+     ],
      "f1": 0.0
     }
    }
@@ -34266,8 +34941,13 @@
      "f1": 0.286
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P116",
+      "P41",
+      "P78",
+      "P84"
+     ],
+     "f1": 0.364
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -34303,8 +34983,17 @@
      "f1": 0.25
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P101",
+      "P108",
+      "P112",
+      "P33",
+      "P41",
+      "P47",
+      "P78",
+      "P80"
+     ],
+     "f1": 0.667
     }
    }
   },
@@ -34369,8 +35058,13 @@
      "f1": 0.5
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P120",
+      "P49",
+      "P80",
+      "P81"
+     ],
+     "f1": 0.857
     }
    }
   },
@@ -34411,8 +35105,16 @@
      "f1": 0.4
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P110",
+      "P28",
+      "P34",
+      "P39",
+      "P59",
+      "P87"
+     ],
+     "f1": 0.2
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -34444,8 +35146,11 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P53",
+      "P87"
+     ],
+     "f1": 0.8
     }
    }
   },
@@ -34556,8 +35261,18 @@
      "f1": 0.167
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P106",
+      "P115",
+      "P24",
+      "P29",
+      "P31",
+      "P39",
+      "P47",
+      "P53",
+      "P77"
+     ],
+     "f1": 0.255
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -34610,8 +35325,12 @@
      "f1": 0.1
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P113",
+      "P78",
+      "P82"
+     ],
+     "f1": 0.146
     }
    }
   },
@@ -34709,8 +35428,96 @@
      "f1": 0.391
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P101",
+      "P102",
+      "P103",
+      "P104",
+      "P105",
+      "P106",
+      "P107",
+      "P108",
+      "P109",
+      "P110",
+      "P111",
+      "P112",
+      "P113",
+      "P114",
+      "P115",
+      "P116",
+      "P117",
+      "P118",
+      "P119",
+      "P120",
+      "P29",
+      "P31",
+      "P33",
+      "P34",
+      "P38",
+      "P39",
+      "P40",
+      "P41",
+      "P42",
+      "P43",
+      "P44",
+      "P45",
+      "P46",
+      "P47",
+      "P48",
+      "P49",
+      "P50",
+      "P51",
+      "P52",
+      "P53",
+      "P54",
+      "P55",
+      "P56",
+      "P57",
+      "P58",
+      "P59",
+      "P60",
+      "P61",
+      "P62",
+      "P63",
+      "P64",
+      "P65",
+      "P66",
+      "P67",
+      "P68",
+      "P69",
+      "P70",
+      "P71",
+      "P72",
+      "P73",
+      "P74",
+      "P75",
+      "P76",
+      "P77",
+      "P78",
+      "P79",
+      "P80",
+      "P81",
+      "P82",
+      "P83",
+      "P84",
+      "P85",
+      "P86",
+      "P87",
+      "P88",
+      "P89",
+      "P90",
+      "P91",
+      "P92",
+      "P93",
+      "P94",
+      "P95",
+      "P96",
+      "P97",
+      "P98",
+      "P99"
+     ],
+     "f1": 0.537
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -34752,8 +35559,13 @@
      "f1": 0.195
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P120",
+      "P53",
+      "P70",
+      "P81"
+     ],
+     "f1": 0.2
     }
    }
   },
@@ -34841,8 +35653,35 @@
      "f1": 0.182
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P102",
+      "P104",
+      "P107",
+      "P111",
+      "P113",
+      "P119",
+      "P29",
+      "P34",
+      "P42",
+      "P47",
+      "P49",
+      "P51",
+      "P56",
+      "P60",
+      "P61",
+      "P62",
+      "P70",
+      "P77",
+      "P82",
+      "P84",
+      "P91",
+      "P93",
+      "P94",
+      "P96",
+      "P97"
+     ],
+     "f1": 0.392
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -34896,8 +35735,14 @@
      "f1": 0.071
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P109",
+      "P35",
+      "P63",
+      "P77",
+      "P80"
+     ],
+     "f1": 0.333
     }
    }
   },
@@ -34974,8 +35819,27 @@
      "f1": 0.583
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P103",
+      "P105",
+      "P111",
+      "P115",
+      "P29",
+      "P35",
+      "P39",
+      "P42",
+      "P49",
+      "P59",
+      "P61",
+      "P66",
+      "P75",
+      "P77",
+      "P82",
+      "P84",
+      "P87",
+      "P96"
+     ],
+     "f1": 0.457
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -35013,8 +35877,14 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P105",
+      "P117",
+      "P33",
+      "P59",
+      "P82"
+     ],
+     "f1": 0.364
     }
    }
   },
@@ -35125,8 +35995,103 @@
      "f1": 0.333
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P101",
+      "P102",
+      "P103",
+      "P104",
+      "P105",
+      "P106",
+      "P107",
+      "P108",
+      "P109",
+      "P110",
+      "P111",
+      "P112",
+      "P113",
+      "P114",
+      "P115",
+      "P116",
+      "P117",
+      "P118",
+      "P119",
+      "P120",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P28",
+      "P29",
+      "P33",
+      "P34",
+      "P35",
+      "P36",
+      "P37",
+      "P38",
+      "P39",
+      "P40",
+      "P41",
+      "P42",
+      "P43",
+      "P44",
+      "P45",
+      "P46",
+      "P47",
+      "P48",
+      "P49",
+      "P50",
+      "P51",
+      "P52",
+      "P53",
+      "P54",
+      "P55",
+      "P56",
+      "P57",
+      "P58",
+      "P59",
+      "P60",
+      "P61",
+      "P62",
+      "P63",
+      "P64",
+      "P65",
+      "P66",
+      "P67",
+      "P68",
+      "P69",
+      "P70",
+      "P71",
+      "P72",
+      "P73",
+      "P74",
+      "P75",
+      "P76",
+      "P77",
+      "P78",
+      "P79",
+      "P80",
+      "P81",
+      "P82",
+      "P83",
+      "P84",
+      "P85",
+      "P86",
+      "P87",
+      "P88",
+      "P89",
+      "P90",
+      "P91",
+      "P92",
+      "P93",
+      "P94",
+      "P95",
+      "P96",
+      "P97",
+      "P98",
+      "P99"
+     ],
+     "f1": 0.619
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -35178,8 +36143,13 @@
      "f1": 0.327
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P35",
+      "P59",
+      "P82",
+      "P87"
+     ],
+     "f1": 0.163
     }
    }
   },
@@ -35322,8 +36292,53 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P1",
+      "P10",
+      "P105",
+      "P11",
+      "P111",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P2",
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P28",
+      "P29",
+      "P3",
+      "P30",
+      "P31",
+      "P32",
+      "P33",
+      "P34",
+      "P39",
+      "P4",
+      "P41",
+      "P5",
+      "P55",
+      "P59",
+      "P6",
+      "P66",
+      "P7",
+      "P77",
+      "P78",
+      "P8",
+      "P82",
+      "P87",
+      "P9",
+      "P91",
+      "P94"
+     ],
+     "f1": 0.359
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -35358,8 +36373,14 @@
      "f1": 0.211
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P120",
+      "P35",
+      "P56",
+      "P64",
+      "P81"
+     ],
+     "f1": 0.256
     }
    }
   },
@@ -35427,8 +36448,20 @@
      "f1": 0.133
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P110",
+      "P111",
+      "P117",
+      "P120",
+      "P28",
+      "P34",
+      "P39",
+      "P41",
+      "P59",
+      "P82",
+      "P86"
+     ],
+     "f1": 0.25
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -35465,8 +36498,14 @@
      "f1": 0.286
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P28",
+      "P34",
+      "P53",
+      "P77",
+      "P89"
+     ],
+     "f1": 0.8
     }
    }
   },
@@ -35559,8 +36598,16 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P105",
+      "P111",
+      "P34",
+      "P39",
+      "P47",
+      "P77",
+      "P82"
+     ],
+     "f1": 0.226
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -35600,8 +36647,14 @@
      "f1": 0.082
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P120",
+      "P33",
+      "P35",
+      "P79",
+      "P82"
+     ],
+     "f1": 0.196
     }
    }
   },
@@ -35685,8 +36738,20 @@
      "f1": 0.25
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P115",
+      "P120",
+      "P24",
+      "P39",
+      "P41",
+      "P47",
+      "P51",
+      "P59",
+      "P77",
+      "P87"
+     ],
+     "f1": 0.256
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -35727,8 +36792,11 @@
      "f1": 0.303
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P53",
+      "P71"
+     ],
+     "f1": 0.133
     }
    }
   },
@@ -35823,8 +36891,22 @@
      "f1": 0.286
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P105",
+      "P111",
+      "P115",
+      "P120",
+      "P28",
+      "P34",
+      "P51",
+      "P61",
+      "P72",
+      "P82",
+      "P87",
+      "P93"
+     ],
+     "f1": 0.4
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -35895,8 +36977,14 @@
      "f1": 0.341
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P111",
+      "P70",
+      "P74",
+      "P78",
+      "P82"
+     ],
+     "f1": 0.312
     }
    }
   },
@@ -36018,8 +37106,105 @@
      "f1": 0.448
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P1",
+      "P10",
+      "P102",
+      "P104",
+      "P11",
+      "P111",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P2",
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P3",
+      "P30",
+      "P31",
+      "P32",
+      "P33",
+      "P34",
+      "P35",
+      "P36",
+      "P37",
+      "P38",
+      "P39",
+      "P4",
+      "P40",
+      "P41",
+      "P42",
+      "P43",
+      "P44",
+      "P45",
+      "P46",
+      "P47",
+      "P48",
+      "P49",
+      "P5",
+      "P50",
+      "P51",
+      "P52",
+      "P53",
+      "P54",
+      "P55",
+      "P56",
+      "P57",
+      "P58",
+      "P59",
+      "P6",
+      "P60",
+      "P61",
+      "P62",
+      "P63",
+      "P64",
+      "P65",
+      "P66",
+      "P67",
+      "P68",
+      "P69",
+      "P7",
+      "P70",
+      "P71",
+      "P72",
+      "P73",
+      "P74",
+      "P75",
+      "P76",
+      "P77",
+      "P78",
+      "P79",
+      "P8",
+      "P80",
+      "P81",
+      "P82",
+      "P83",
+      "P84",
+      "P85",
+      "P86",
+      "P87",
+      "P88",
+      "P89",
+      "P9",
+      "P93",
+      "P94",
+      "P95",
+      "P96"
+     ],
+     "f1": 0.51
     },
     "gpt-4.1-mini|table": {
      "pred": [
@@ -36066,8 +37251,14 @@
      "f1": 0.077
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P113",
+      "P35",
+      "P53",
+      "P60",
+      "P70"
+     ],
+     "f1": 0.185
     }
    }
   },
@@ -36136,8 +37327,79 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P101",
+      "P102",
+      "P103",
+      "P104",
+      "P105",
+      "P106",
+      "P107",
+      "P108",
+      "P109",
+      "P110",
+      "P111",
+      "P112",
+      "P113",
+      "P114",
+      "P115",
+      "P116",
+      "P117",
+      "P118",
+      "P119",
+      "P120",
+      "P21",
+      "P22",
+      "P24",
+      "P28",
+      "P29",
+      "P30",
+      "P31",
+      "P33",
+      "P35",
+      "P37",
+      "P38",
+      "P39",
+      "P40",
+      "P41",
+      "P42",
+      "P47",
+      "P49",
+      "P60",
+      "P61",
+      "P68",
+      "P70",
+      "P72",
+      "P73",
+      "P74",
+      "P75",
+      "P76",
+      "P77",
+      "P78",
+      "P79",
+      "P80",
+      "P81",
+      "P82",
+      "P83",
+      "P84",
+      "P85",
+      "P86",
+      "P87",
+      "P88",
+      "P89",
+      "P90",
+      "P91",
+      "P92",
+      "P93",
+      "P94",
+      "P95",
+      "P96",
+      "P97",
+      "P98",
+      "P99"
+     ],
+     "f1": 0.205
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -36173,8 +37435,12 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P108",
+      "P115",
+      "P120"
+     ],
+     "f1": 0.182
     }
    }
   },
@@ -36339,8 +37605,17 @@
      "f1": 0.235
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P106",
+      "P117",
+      "P59",
+      "P64",
+      "P65",
+      "P70",
+      "P79",
+      "P85"
+     ],
+     "f1": 0.105
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -36376,8 +37651,12 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P35",
+      "P70",
+      "P81"
+     ],
+     "f1": 0.429
     }
    }
   },
@@ -36486,8 +37765,104 @@
      "f1": 0.271
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P101",
+      "P102",
+      "P103",
+      "P104",
+      "P105",
+      "P106",
+      "P107",
+      "P108",
+      "P109",
+      "P110",
+      "P111",
+      "P112",
+      "P113",
+      "P114",
+      "P115",
+      "P116",
+      "P117",
+      "P118",
+      "P119",
+      "P120",
+      "P21",
+      "P22",
+      "P28",
+      "P29",
+      "P30",
+      "P31",
+      "P32",
+      "P33",
+      "P34",
+      "P35",
+      "P36",
+      "P37",
+      "P38",
+      "P39",
+      "P40",
+      "P41",
+      "P42",
+      "P43",
+      "P44",
+      "P45",
+      "P46",
+      "P47",
+      "P48",
+      "P49",
+      "P50",
+      "P51",
+      "P52",
+      "P53",
+      "P54",
+      "P55",
+      "P56",
+      "P57",
+      "P58",
+      "P59",
+      "P60",
+      "P61",
+      "P62",
+      "P63",
+      "P64",
+      "P65",
+      "P66",
+      "P67",
+      "P68",
+      "P69",
+      "P70",
+      "P71",
+      "P72",
+      "P73",
+      "P74",
+      "P75",
+      "P76",
+      "P77",
+      "P78",
+      "P79",
+      "P80",
+      "P81",
+      "P82",
+      "P83",
+      "P84",
+      "P85",
+      "P86",
+      "P87",
+      "P88",
+      "P89",
+      "P90",
+      "P91",
+      "P92",
+      "P93",
+      "P94",
+      "P95",
+      "P96",
+      "P97",
+      "P98",
+      "P99"
+     ],
+     "f1": 0.653
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -36525,8 +37900,11 @@
      "f1": 0.218
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P70",
+      "P78"
+     ],
+     "f1": 0.078
     }
    }
   },
@@ -36657,7 +38035,23 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
+     "pred": [
+      "P100",
+      "P107",
+      "P111",
+      "P115",
+      "P120",
+      "P32",
+      "P34",
+      "P39",
+      "P42",
+      "P53",
+      "P55",
+      "P79",
+      "P91",
+      "P94",
+      "P96"
+     ],
      "f1": 0.0
     },
     "gpt-4.1-mini|json": {
@@ -36694,8 +38088,12 @@
      "f1": 0.25
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P33",
+      "P53",
+      "P80"
+     ],
+     "f1": 0.25
     }
    }
   },
@@ -36847,8 +38245,22 @@
      "f1": 0.454
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P100",
+      "P111",
+      "P117",
+      "P24",
+      "P29",
+      "P34",
+      "P41",
+      "P55",
+      "P77",
+      "P82",
+      "P87",
+      "P91",
+      "P94"
+     ],
+     "f1": 0.263
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -36895,8 +38307,16 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P102",
+      "P111",
+      "P35",
+      "P53",
+      "P60",
+      "P70",
+      "P82"
+     ],
+     "f1": 0.375
     }
    }
   },
@@ -37008,8 +38428,16 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.857
     }
    }
   },
@@ -37042,8 +38470,20 @@
      "f1": 0.615
     },
     "gpt-4o-mini|graph": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?P118",
+      "?P33",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "Pneumonia",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.533
     },
     "gpt-4o-mini|flat": {
      "pred": [],
@@ -37066,8 +38506,17 @@
      "f1": 0.533
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.5
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -37116,8 +38565,19 @@
      "f1": 0.333
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-2",
+      "Anemia",
+      "Anxiety",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "SSRI",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.429
     }
    }
   },
@@ -37159,8 +38619,15 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Dr. Wright",
+      "Hypertension"
+     ],
+     "f1": 0.727
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -37205,8 +38672,14 @@
      "f1": 0.444
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension"
+     ],
+     "f1": 0.6
     }
    }
   },
@@ -37289,8 +38762,16 @@
      "f1": 0.8
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Ibuprofen",
+      "NSAIDs"
+     ],
+     "f1": 0.545
     }
    }
   },
@@ -37320,8 +38801,15 @@
      "f1": 1.0
     },
     "gpt-4o-mini|graph": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?P22",
+      "?P24",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension"
+     ],
+     "f1": 0.727
     },
     "gpt-4o-mini|flat": {
      "pred": [],
@@ -37332,8 +38820,19 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?P22",
+      "?P24",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "Pneumonia",
+      "Urinalysis"
+     ],
+     "f1": 0.667
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -37377,8 +38876,14 @@
      "f1": 0.75
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension"
+     ],
+     "f1": 0.8
     }
    }
   },
@@ -37487,8 +38992,17 @@
      "f1": 0.667
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Short-acting beta-agonist",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.667
     }
    }
   },
@@ -37556,8 +39070,16 @@
      "f1": 0.769
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Anxiety",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 0.769
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -37599,8 +39121,16 @@
      "f1": 0.0
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?On antibiotics",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension"
+     ],
+     "f1": 0.462
     }
    }
   },
@@ -37635,8 +39165,20 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?P46",
+      "?P92",
+      "?Practitioner/practitioner-2",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "NSAIDs",
+      "Short-acting beta-agonist",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.4
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -37682,8 +39224,20 @@
      "f1": 0.286
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-2",
+      "Anxiety",
+      "Asthma",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Ibuprofen",
+      "NSAIDs",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.4
     }
    }
   },
@@ -37769,8 +39323,18 @@
      "f1": 0.615
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-2",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Ibuprofen",
+      "NSAIDs",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.714
     }
    }
   },
@@ -37836,8 +39400,16 @@
      "f1": 0.857
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 0.769
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -37888,8 +39460,17 @@
      "f1": 0.667
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?P69",
+      "Anemia",
+      "Asthma",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Short-acting beta-agonist"
+     ],
+     "f1": 0.571
     }
    }
   },
@@ -37944,8 +39525,16 @@
      "f1": 0.545
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?General Practitioner/practitioner-1",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Lisinopril"
+     ],
+     "f1": 0.545
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -37995,8 +39584,18 @@
      "f1": 0.571
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?P40",
+      "?P59",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "Lisinopril",
+      "Short-acting beta-agonist",
+      "Type 2 Diabetes"
+     ],
+     "f1": 0.462
     }
    }
   },
@@ -38053,8 +39652,16 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Wright",
+      "Hypertension",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.727
     },
     "gpt-4.1-mini|table": {
      "pred": [
@@ -38102,8 +39709,19 @@
      "f1": 0.615
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-1",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "NSAIDs",
+      "SSRI",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.571
     }
    }
   },
@@ -38162,8 +39780,16 @@
      "f1": 0.0
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Dr. Wright",
+      "Hypertension"
+     ],
+     "f1": 0.769
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -38225,8 +39851,19 @@
      "f1": 0.444
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "?Practitioner/practitioner-2",
+      "Anemia",
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Hypertension",
+      "NSAIDs",
+      "SSRI",
+      "Short-acting beta-agonist",
+      "Urinalysis"
+     ],
+     "f1": 0.75
     }
    }
   },
@@ -38296,8 +39933,18 @@
      "f1": 0.6
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "BP monitoring",
+      "Blood glucose test",
+      "CBC draw",
+      "Dr. Green",
+      "Hypertension",
+      "Lisinopril",
+      "Omeprazole",
+      "Type 2 Diabetes",
+      "Urinalysis"
+     ],
+     "f1": 0.571
     },
     "gpt-4.1-mini|graph": {
      "pred": [
@@ -38345,2063 +39992,16 @@
      "f1": 0.444
     },
     "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "links@100-15",
-   "qtype": "links",
-   "n_patients": 100,
-   "answer_kind": "item",
-   "question": "List everything patients P40 and P94 have in common: shared diagnoses, medications, procedures and doctor.",
-   "patients": "all 100",
-   "gold": [
-    "BP monitoring",
-    "Blood glucose test",
-    "CBC draw",
-    "Dr. Green"
-   ],
-   "answers": {
-    "gpt-4o-mini|json": {
      "pred": [
+      "?Practitioner/practitioner-2",
       "BP monitoring",
       "Blood glucose test",
       "CBC draw",
-      "Dr. Wright",
-      "Hypertension",
-      "Omeprazole",
-      "Type 2 Diabetes"
-     ],
-     "f1": 0.545
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "BP monitoring",
-      "Blood glucose test",
-      "CBC draw",
-      "Dr. Green",
-      "Hypertension"
-     ],
-     "f1": 0.889
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "BP monitoring",
-      "Blood glucose test",
-      "Dr. Wright",
-      "Hypertension"
-     ],
-     "f1": 0.5
-    },
-    "gpt-4o-mini|table": {
-     "pred": [
-      "BP monitoring",
-      "Blood glucose test",
-      "CBC draw",
-      "Dr. Wright",
-      "Hypertension"
-     ],
-     "f1": 0.667
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "BP monitoring",
-      "Blood glucose test",
-      "CBC draw",
-      "Dr. Wright",
-      "Hypertension",
-      "Type 2 Diabetes"
-     ],
-     "f1": 0.6
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "BP monitoring",
-      "Blood glucose test",
-      "CBC draw",
-      "Dr. Wright",
-      "Hypertension",
-      "Omeprazole",
-      "Type 2 Diabetes"
-     ],
-     "f1": 0.545
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "BP monitoring",
-      "Blood glucose test",
-      "CBC draw",
-      "Dr. Green",
-      "Hypertension",
-      "Type 2 Diabetes"
-     ],
-     "f1": 0.8
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "Blood glucose test",
-      "Dr. Green",
-      "Hypertension"
-     ],
-     "f1": 0.571
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "links@100-16",
-   "qtype": "links",
-   "n_patients": 100,
-   "answer_kind": "item",
-   "question": "List everything patients P68 and P46 have in common: shared diagnoses, medications, procedures and doctor.",
-   "patients": "all 100",
-   "gold": [
-    "BP monitoring",
-    "Blood glucose test",
-    "CBC draw"
-   ],
-   "answers": {
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "BP monitoring",
-      "Blood glucose test",
-      "CBC draw",
-      "Dr. Green",
-      "Hypertension"
-     ],
-     "f1": 0.75
-    },
-    "gpt-4o-mini|json": {
-     "pred": [
-      "?doctor",
-      "?procedures",
-      "BP monitoring",
-      "Blood glucose test",
-      "CBC draw",
-      "Dr. Green"
-     ],
-     "f1": 0.667
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|table": {
-     "pred": [
-      "BP monitoring",
-      "Blood glucose test",
-      "CBC draw",
-      "Dr. Wright",
-      "Hypertension",
-      "Urinalysis"
-     ],
-     "f1": 0.667
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "BP monitoring",
-      "Blood glucose test",
-      "CBC draw",
-      "Dr. Wright",
       "Hypertension",
       "Ibuprofen",
       "NSAIDs"
      ],
-     "f1": 0.6
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "BP monitoring",
-      "Blood glucose test",
-      "CBC draw",
-      "Dr. Wright",
-      "Hypertension",
-      "Ibuprofen",
-      "NSAIDs"
-     ],
-     "f1": 0.6
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "BP monitoring",
-      "Dr. Green",
-      "Hypertension"
-     ],
-     "f1": 0.333
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "BP monitoring",
-      "Blood glucose test",
-      "CBC draw",
-      "Dr. Wright",
-      "Hypertension",
-      "NSAIDs"
-     ],
      "f1": 0.667
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-1",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P102",
-    "P107",
-    "P110",
-    "P112",
-    "P117",
-    "P120",
-    "P25",
-    "P28",
-    "P29",
-    "P30",
-    "P31",
-    "P32",
-    "P34",
-    "P38",
-    "P42",
-    "P46",
-    "P48",
-    "P49",
-    "P51",
-    "P55",
-    "P65",
-    "P67",
-    "P70",
-    "P71",
-    "P80",
-    "P81",
-    "P84",
-    "P91"
-   ],
-   "answers": {
-    "gpt-4o-mini|json": {
-     "pred": [
-      "P116",
-      "P117",
-      "P24",
-      "P29",
-      "P31",
-      "P32",
-      "P38",
-      "P42",
-      "P65",
-      "P70"
-     ],
-     "f1": 0.421
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P100",
-      "P117",
-      "P29",
-      "P32",
-      "P41",
-      "P42",
-      "P78"
-     ],
-     "f1": 0.229
-    },
-    "gpt-4o-mini|table": {
-     "pred": [
-      "P110",
-      "P29",
-      "P32",
-      "P34",
-      "P48",
-      "P67",
-      "P78"
-     ],
-     "f1": 0.343
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P28",
-      "P47",
-      "P71",
-      "P87"
-     ],
-     "f1": 0.125
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P101",
-      "P28",
-      "P29",
-      "P31",
-      "P32",
-      "P33",
-      "P42",
-      "P48",
-      "P59",
-      "P67",
-      "P70",
-      "P74",
-      "P77",
-      "P82",
-      "P91"
-     ],
-     "f1": 0.419
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P110",
-      "P112",
-      "P117",
-      "P120",
-      "P28",
-      "P29",
-      "P30",
-      "P32",
-      "P33",
-      "P42",
-      "P48",
-      "P65",
-      "P67",
-      "P70",
-      "P74",
-      "P77",
-      "P79",
-      "P81",
-      "P83"
-     ],
-     "f1": 0.596
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P112",
-      "P113",
-      "P34",
-      "P46",
-      "P77",
-      "P87"
-     ],
-     "f1": 0.176
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-2",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P102",
-    "P107",
-    "P110",
-    "P112",
-    "P117",
-    "P120",
-    "P25",
-    "P28",
-    "P29",
-    "P30",
-    "P31",
-    "P32",
-    "P34",
-    "P38",
-    "P42",
-    "P46",
-    "P48",
-    "P49",
-    "P51",
-    "P55",
-    "P65",
-    "P67",
-    "P70",
-    "P71",
-    "P80",
-    "P81",
-    "P84",
-    "P91"
-   ],
-   "answers": {
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P116",
-      "P120",
-      "P28",
-      "P29",
-      "P38",
-      "P42",
-      "P47",
-      "P49",
-      "P67",
-      "P78",
-      "P79",
-      "P85"
-     ],
-     "f1": 0.35
-    },
-    "gpt-4o-mini|json": {
-     "pred": [
-      "P29",
-      "P38",
-      "P42",
-      "P47",
-      "P65",
-      "P81",
-      "P84"
-     ],
-     "f1": 0.343
-    },
-    "gpt-4o-mini|table": {
-     "pred": [
-      "P100",
-      "P120",
-      "P29",
-      "P34",
-      "P42",
-      "P49",
-      "P67",
-      "P74",
-      "P79",
-      "P87"
-     ],
-     "f1": 0.316
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P112",
-      "P113",
-      "P115",
-      "P28",
-      "P67",
-      "P77",
-      "P78",
-      "P81"
-     ],
-     "f1": 0.222
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P112",
-      "P116",
-      "P29",
-      "P42",
-      "P43",
-      "P46",
-      "P51",
-      "P59",
-      "P64",
-      "P65",
-      "P67",
-      "P70",
-      "P72",
-      "P77",
-      "P78",
-      "P79",
-      "P81",
-      "P82",
-      "P91"
-     ],
-     "f1": 0.426
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P102",
-      "P107",
-      "P110",
-      "P112",
-      "P113",
-      "P115",
-      "P117",
-      "P120",
-      "P24",
-      "P28",
-      "P29",
-      "P31",
-      "P32",
-      "P33",
-      "P34",
-      "P38",
-      "P42",
-      "P46",
-      "P48",
-      "P51",
-      "P55",
-      "P59",
-      "P64",
-      "P65",
-      "P67",
-      "P70",
-      "P71",
-      "P72",
-      "P77",
-      "P78",
-      "P81",
-      "P91"
-     ],
-     "f1": 0.767
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P110",
-      "P117",
-      "P28",
-      "P67"
-     ],
-     "f1": 0.25
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P100",
-      "P110",
-      "P112",
-      "P116",
-      "P117",
-      "P120",
-      "P23",
-      "P25",
-      "P28",
-      "P29",
-      "P30",
-      "P32",
-      "P34",
-      "P36",
-      "P42",
-      "P46",
-      "P48",
-      "P50",
-      "P51",
-      "P55",
-      "P59",
-      "P64",
-      "P65",
-      "P67",
-      "P70",
-      "P71",
-      "P74",
-      "P78",
-      "P79",
-      "P81",
-      "P91"
-     ],
-     "f1": 0.712
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-3",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Green are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P111",
-    "P113",
-    "P115",
-    "P35",
-    "P45",
-    "P57",
-    "P72",
-    "P77",
-    "P82",
-    "P87",
-    "P96"
-   ],
-   "answers": {
-    "gpt-4o-mini|json": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|table": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P117",
-      "P120"
-     ],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P111",
-      "P112",
-      "P117",
-      "P49",
-      "P78",
-      "P96"
-     ],
-     "f1": 0.235
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P113",
-      "P117",
-      "P42",
-      "P57",
-      "P72"
-     ],
-     "f1": 0.375
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P113",
-      "P62",
-      "P67",
-      "P72",
-      "P77",
-      "P79",
-      "P82"
-     ],
-     "f1": 0.444
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P113",
-      "P117",
-      "P29",
-      "P42",
-      "P49",
-      "P57",
-      "P70"
-     ],
-     "f1": 0.222
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P110",
-      "P117",
-      "P120",
-      "P46",
-      "P48",
-      "P51",
-      "P65",
-      "P67",
-      "P73",
-      "P84",
-      "P87"
-     ],
-     "f1": 0.091
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-4",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P102",
-    "P107",
-    "P110",
-    "P112",
-    "P117",
-    "P120",
-    "P25",
-    "P28",
-    "P29",
-    "P30",
-    "P31",
-    "P32",
-    "P34",
-    "P38",
-    "P42",
-    "P46",
-    "P48",
-    "P49",
-    "P51",
-    "P55",
-    "P65",
-    "P67",
-    "P70",
-    "P71",
-    "P80",
-    "P81",
-    "P84",
-    "P91"
-   ],
-   "answers": {
-    "gpt-4o-mini|json": {
-     "pred": [
-      "P110",
-      "P25",
-      "P29",
-      "P42",
-      "P65",
-      "P84"
-     ],
-     "f1": 0.353
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P116",
-      "P117",
-      "P25",
-      "P28",
-      "P29",
-      "P41",
-      "P43",
-      "P49",
-      "P84"
-     ],
-     "f1": 0.324
-    },
-    "gpt-4o-mini|table": {
-     "pred": [
-      "P117",
-      "P25",
-      "P29",
-      "P39",
-      "P42",
-      "P65",
-      "P67"
-     ],
-     "f1": 0.343
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P107",
-      "P111",
-      "P113",
-      "P74"
-     ],
-     "f1": 0.062
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P113",
-      "P117",
-      "P28",
-      "P29"
-     ],
-     "f1": 0.188
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P117",
-      "P42",
-      "P59",
-      "P65",
-      "P67",
-      "P70",
-      "P72",
-      "P74",
-      "P77",
-      "P79",
-      "P81",
-      "P91",
-      "P92"
-     ],
-     "f1": 0.341
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P100",
-      "P112",
-      "P116",
-      "P117",
-      "P120",
-      "P25",
-      "P28",
-      "P29",
-      "P32",
-      "P34",
-      "P42",
-      "P48",
-      "P49",
-      "P65",
-      "P67",
-      "P71",
-      "P74",
-      "P79"
-     ],
-     "f1": 0.609
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P100",
-      "P102",
-      "P107",
-      "P112",
-      "P117",
-      "P119",
-      "P25",
-      "P34",
-      "P42",
-      "P45",
-      "P49",
-      "P55",
-      "P59",
-      "P65",
-      "P70",
-      "P74",
-      "P77",
-      "P79",
-      "P80",
-      "P81",
-      "P87",
-      "P92",
-      "P97"
-     ],
-     "f1": 0.51
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-5",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P102",
-    "P107",
-    "P110",
-    "P112",
-    "P117",
-    "P120",
-    "P25",
-    "P28",
-    "P29",
-    "P30",
-    "P31",
-    "P32",
-    "P34",
-    "P38",
-    "P42",
-    "P46",
-    "P48",
-    "P49",
-    "P51",
-    "P55",
-    "P65",
-    "P67",
-    "P70",
-    "P71",
-    "P80",
-    "P81",
-    "P84",
-    "P91"
-   ],
-   "answers": {
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P111",
-      "P119",
-      "P25",
-      "P29",
-      "P36",
-      "P42",
-      "P43",
-      "P49",
-      "P65",
-      "P72",
-      "P78",
-      "P84"
-     ],
-     "f1": 0.3
-    },
-    "gpt-4o-mini|json": {
-     "pred": [
-      "P120",
-      "P25",
-      "P29",
-      "P32",
-      "P34",
-      "P42",
-      "P48",
-      "P65",
-      "P78"
-     ],
-     "f1": 0.432
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P112",
-      "P34",
-      "P48"
-     ],
-     "f1": 0.194
-    },
-    "gpt-4o-mini|table": {
-     "pred": [
-      "P22",
-      "P25",
-      "P29",
-      "P42",
-      "P47",
-      "P65"
-     ],
-     "f1": 0.235
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P102",
-      "P103",
-      "P110",
-      "P112",
-      "P115",
-      "P117",
-      "P120",
-      "P22",
-      "P25",
-      "P27",
-      "P28",
-      "P29",
-      "P34",
-      "P42",
-      "P46",
-      "P47",
-      "P48",
-      "P49",
-      "P51",
-      "P52",
-      "P59",
-      "P65",
-      "P70",
-      "P72",
-      "P74",
-      "P77",
-      "P78",
-      "P79",
-      "P80",
-      "P81",
-      "P84",
-      "P91",
-      "P94"
-     ],
-     "f1": 0.656
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P102",
-      "P103",
-      "P108",
-      "P111",
-      "P113",
-      "P117",
-      "P120",
-      "P25",
-      "P34",
-      "P41",
-      "P42",
-      "P47",
-      "P49",
-      "P59",
-      "P64",
-      "P67",
-      "P70",
-      "P71",
-      "P74",
-      "P76",
-      "P78",
-      "P79",
-      "P81",
-      "P83",
-      "P87",
-      "P91",
-      "P92",
-      "P94",
-      "P97"
-     ],
-     "f1": 0.421
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P35",
-      "P70",
-      "P77"
-     ],
-     "f1": 0.065
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P100",
-      "P102",
-      "P108",
-      "P110",
-      "P112",
-      "P113",
-      "P114",
-      "P117",
-      "P120",
-      "P23",
-      "P24",
-      "P25",
-      "P28",
-      "P29",
-      "P34",
-      "P42",
-      "P47",
-      "P49",
-      "P55",
-      "P59",
-      "P63",
-      "P65",
-      "P67",
-      "P70",
-      "P71",
-      "P72",
-      "P74",
-      "P77",
-      "P78",
-      "P79",
-      "P80",
-      "P81",
-      "P83",
-      "P84",
-      "P93"
-     ],
-     "f1": 0.603
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-6",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Green are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P111",
-    "P113",
-    "P115",
-    "P35",
-    "P45",
-    "P57",
-    "P72",
-    "P77",
-    "P82",
-    "P87",
-    "P96"
-   ],
-   "answers": {
-    "gpt-4o-mini|json": {
-     "pred": [
-      "P113",
-      "P28",
-      "P49",
-      "P84"
-     ],
-     "f1": 0.133
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P113",
-      "P115",
-      "P117",
-      "P29",
-      "P33",
-      "P34",
-      "P47",
-      "P49",
-      "P66",
-      "P84",
-      "P91"
-     ],
-     "f1": 0.182
-    },
-    "gpt-4o-mini|table": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P117",
-      "P91"
-     ],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P70",
-      "P77"
-     ],
-     "f1": 0.154
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P34",
-      "P35",
-      "P70",
-      "P77"
-     ],
-     "f1": 0.267
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P115",
-      "P29",
-      "P34",
-      "P42",
-      "P77",
-      "P84"
-     ],
-     "f1": 0.235
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P112",
-      "P28",
-      "P46",
-      "P55",
-      "P60",
-      "P70"
-     ],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-7",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P102",
-    "P107",
-    "P110",
-    "P112",
-    "P117",
-    "P120",
-    "P25",
-    "P28",
-    "P29",
-    "P30",
-    "P31",
-    "P32",
-    "P34",
-    "P38",
-    "P42",
-    "P46",
-    "P48",
-    "P49",
-    "P51",
-    "P55",
-    "P65",
-    "P67",
-    "P70",
-    "P71",
-    "P80",
-    "P81",
-    "P84",
-    "P91"
-   ],
-   "answers": {
-    "gpt-4o-mini|json": {
-     "pred": [
-      "P28",
-      "P29",
-      "P34",
-      "P42",
-      "P81"
-     ],
-     "f1": 0.303
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P111",
-      "P117",
-      "P118",
-      "P120",
-      "P28",
-      "P29",
-      "P34",
-      "P41",
-      "P43",
-      "P67",
-      "P70",
-      "P78",
-      "P79",
-      "P84",
-      "P85"
-     ],
-     "f1": 0.372
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P112",
-      "P28",
-      "P78"
-     ],
-     "f1": 0.129
-    },
-    "gpt-4o-mini|table": {
-     "pred": [
-      "P105",
-      "P110",
-      "P117",
-      "P24",
-      "P29",
-      "P34",
-      "P42",
-      "P49",
-      "P67",
-      "P70",
-      "P78",
-      "P81",
-      "P91"
-     ],
-     "f1": 0.488
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P102",
-      "P112",
-      "P117",
-      "P120",
-      "P24",
-      "P25",
-      "P28",
-      "P29",
-      "P42",
-      "P46",
-      "P49",
-      "P51",
-      "P55",
-      "P59",
-      "P64",
-      "P67",
-      "P70",
-      "P74",
-      "P77",
-      "P79",
-      "P81",
-      "P84",
-      "P91"
-     ],
-     "f1": 0.667
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P102",
-      "P113",
-      "P114",
-      "P117",
-      "P35",
-      "P42"
-     ],
-     "f1": 0.176
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P100",
-      "P112",
-      "P117",
-      "P24",
-      "P28",
-      "P29",
-      "P34",
-      "P42",
-      "P46",
-      "P47",
-      "P49",
-      "P59",
-      "P64",
-      "P65",
-      "P67",
-      "P70",
-      "P71",
-      "P74",
-      "P78",
-      "P79",
-      "P81",
-      "P82",
-      "P84",
-      "P91",
-      "P92"
-     ],
-     "f1": 0.566
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P100",
-      "P112",
-      "P117",
-      "P24",
-      "P25",
-      "P28",
-      "P29",
-      "P42",
-      "P48",
-      "P49",
-      "P51",
-      "P59",
-      "P67",
-      "P70",
-      "P77",
-      "P78",
-      "P79",
-      "P84"
-     ],
-     "f1": 0.522
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-8",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Green are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P111",
-    "P113",
-    "P115",
-    "P35",
-    "P45",
-    "P57",
-    "P72",
-    "P77",
-    "P82",
-    "P87",
-    "P96"
-   ],
-   "answers": {
-    "gpt-4o-mini|json": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|table": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P100",
-      "P101",
-      "P102",
-      "P103",
-      "P104",
-      "P105",
-      "P106",
-      "P107",
-      "P108",
-      "P109",
-      "P110",
-      "P111",
-      "P112",
-      "P113",
-      "P114",
-      "P115",
-      "P116",
-      "P117",
-      "P118",
-      "P119",
-      "P120",
-      "P29",
-      "P30",
-      "P33",
-      "P35",
-      "P39",
-      "P40",
-      "P41",
-      "P44",
-      "P45",
-      "P49",
-      "P53",
-      "P56",
-      "P59",
-      "P60",
-      "P61",
-      "P67",
-      "P68",
-      "P69",
-      "P70",
-      "P71",
-      "P72",
-      "P73",
-      "P74",
-      "P75",
-      "P76",
-      "P77",
-      "P78",
-      "P79",
-      "P80",
-      "P81",
-      "P82",
-      "P83",
-      "P84",
-      "P85",
-      "P86",
-      "P87",
-      "P88",
-      "P89",
-      "P90",
-      "P91",
-      "P92",
-      "P93",
-      "P94",
-      "P95",
-      "P96",
-      "P97",
-      "P98",
-      "P99"
-     ],
-     "f1": 0.25
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P44",
-      "P57"
-     ],
-     "f1": 0.154
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P120",
-      "P29",
-      "P42",
-      "P46",
-      "P70",
-      "P80",
-      "P82"
-     ],
-     "f1": 0.111
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P112",
-      "P113",
-      "P117",
-      "P29",
-      "P34",
-      "P42",
-      "P46",
-      "P70",
-      "P74",
-      "P77"
-     ],
-     "f1": 0.19
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P117",
-      "P120",
-      "P46",
-      "P65",
-      "P84"
-     ],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-9",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Green are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P111",
-    "P113",
-    "P115",
-    "P35",
-    "P45",
-    "P57",
-    "P72",
-    "P77",
-    "P82",
-    "P87",
-    "P96"
-   ],
-   "answers": {
-    "gpt-4o-mini|json": {
-     "pred": [
-      "P34",
-      "P81",
-      "P84"
-     ],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P105",
-      "P28",
-      "P29",
-      "P34",
-      "P42",
-      "P49",
-      "P70",
-      "P78",
-      "P79",
-      "P84"
-     ],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|table": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P117",
-      "P45",
-      "P67"
-     ],
-     "f1": 0.143
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P120",
-      "P70",
-      "P71",
-      "P77",
-      "P81"
-     ],
-     "f1": 0.125
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P35",
-      "P70",
-      "P73",
-      "P77"
-     ],
-     "f1": 0.267
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P73",
-      "P77"
-     ],
-     "f1": 0.154
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P112",
-      "P113",
-      "P45",
-      "P65",
-      "P71"
-     ],
-     "f1": 0.25
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-10",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Green are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P111",
-    "P113",
-    "P115",
-    "P35",
-    "P45",
-    "P57",
-    "P72",
-    "P77",
-    "P82",
-    "P87",
-    "P96"
-   ],
-   "answers": {
-    "gpt-4o-mini|json": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|table": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P117",
-      "P42"
-     ],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P111",
-      "P77",
-      "P81",
-      "P85"
-     ],
-     "f1": 0.267
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P115",
-      "P41",
-      "P77",
-      "P81"
-     ],
-     "f1": 0.267
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P112",
-      "P120",
-      "P77",
-      "P81"
-     ],
-     "f1": 0.133
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P102",
-      "P113",
-      "P41",
-      "P72",
-      "P77"
-     ],
-     "f1": 0.375
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P113",
-      "P115",
-      "P116",
-      "P77",
-      "P82",
-      "P87"
-     ],
-     "f1": 0.588
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-11",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P102",
-    "P107",
-    "P110",
-    "P112",
-    "P117",
-    "P120",
-    "P25",
-    "P28",
-    "P29",
-    "P30",
-    "P31",
-    "P32",
-    "P34",
-    "P38",
-    "P42",
-    "P46",
-    "P48",
-    "P49",
-    "P51",
-    "P55",
-    "P65",
-    "P67",
-    "P70",
-    "P71",
-    "P80",
-    "P81",
-    "P84",
-    "P91"
-   ],
-   "answers": {
-    "gpt-4o-mini|json": {
-     "pred": [
-      "P113",
-      "P28",
-      "P29",
-      "P36",
-      "P42",
-      "P70"
-     ],
-     "f1": 0.235
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P28",
-      "P29",
-      "P32",
-      "P36",
-      "P41",
-      "P42",
-      "P47"
-     ],
-     "f1": 0.229
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P117",
-      "P120",
-      "P28",
-      "P38",
-      "P77"
-     ],
-     "f1": 0.242
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|table": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P110",
-      "P117",
-      "P28",
-      "P29",
-      "P33",
-      "P42",
-      "P46",
-      "P65",
-      "P67",
-      "P70",
-      "P74",
-      "P79",
-      "P91"
-     ],
-     "f1": 0.488
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P117",
-      "P28",
-      "P48",
-      "P65",
-      "P70"
-     ],
-     "f1": 0.303
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P110",
-      "P112",
-      "P113",
-      "P117",
-      "P28",
-      "P29",
-      "P32",
-      "P33",
-      "P34",
-      "P42",
-      "P65",
-      "P67",
-      "P70",
-      "P71",
-      "P74",
-      "P77",
-      "P78",
-      "P79",
-      "P80",
-      "P81",
-      "P83",
-      "P84",
-      "P91"
-     ],
-     "f1": 0.627
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P110",
-      "P112",
-      "P117",
-      "P25",
-      "P28",
-      "P29",
-      "P42",
-      "P70"
-     ],
-     "f1": 0.444
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-12",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Wright are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P102",
-    "P107",
-    "P110",
-    "P112",
-    "P117",
-    "P120",
-    "P25",
-    "P28",
-    "P29",
-    "P30",
-    "P31",
-    "P32",
-    "P34",
-    "P38",
-    "P42",
-    "P46",
-    "P48",
-    "P49",
-    "P51",
-    "P55",
-    "P65",
-    "P67",
-    "P70",
-    "P71",
-    "P80",
-    "P81",
-    "P84",
-    "P91"
-   ],
-   "answers": {
-    "gpt-4o-mini|json": {
-     "pred": [
-      "P108",
-      "P29",
-      "P42",
-      "P84"
-     ],
-     "f1": 0.188
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P117",
-      "P120",
-      "P28",
-      "P29",
-      "P41",
-      "P42"
-     ],
-     "f1": 0.294
-    },
-    "gpt-4o-mini|table": {
-     "pred": [
-      "P117",
-      "P29",
-      "P42",
-      "P70"
-     ],
-     "f1": 0.25
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P117",
-      "P28",
-      "P70"
-     ],
-     "f1": 0.194
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P107",
-      "P112",
-      "P113",
-      "P115",
-      "P29",
-      "P42",
-      "P57",
-      "P65",
-      "P70"
-     ],
-     "f1": 0.324
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P100",
-      "P107",
-      "P112",
-      "P113",
-      "P117",
-      "P28",
-      "P29",
-      "P33",
-      "P35",
-      "P42",
-      "P48",
-      "P59",
-      "P64",
-      "P70",
-      "P71",
-      "P74",
-      "P77",
-      "P78",
-      "P79",
-      "P80",
-      "P81",
-      "P84",
-      "P87",
-      "P91"
-     ],
-     "f1": 0.5
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P100",
-      "P107",
-      "P108",
-      "P112",
-      "P113",
-      "P117",
-      "P25",
-      "P29",
-      "P33",
-      "P34",
-      "P42",
-      "P48",
-      "P49",
-      "P70",
-      "P74",
-      "P78",
-      "P79",
-      "P80",
-      "P84"
-     ],
-     "f1": 0.511
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P112",
-      "P113",
-      "P117",
-      "P42",
-      "P59",
-      "P64",
-      "P65",
-      "P67",
-      "P70",
-      "P72",
-      "P77",
-      "P78",
-      "P79",
-      "P80"
-     ],
-     "f1": 0.333
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
     }
    }
   },
@@ -40474,8 +40074,26 @@
      "f1": 0.118
     },
     "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
+     "pred": [
+      "P25",
+      "P28",
+      "P29",
+      "P30",
+      "P34",
+      "P39",
+      "P41",
+      "P42",
+      "P44",
+      "P49",
+      "P57",
+      "P65",
+      "P73",
+      "P77",
+      "P84",
+      "P85",
+      "P96"
+     ],
+     "f1": 0.214
     },
     "gpt-4.1-mini|json": {
      "pred": [
@@ -40535,208 +40153,6 @@
       "P87"
      ],
      "f1": 0.167
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-14",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Green are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P111",
-    "P113",
-    "P115",
-    "P35",
-    "P45",
-    "P57",
-    "P72",
-    "P77",
-    "P82",
-    "P87",
-    "P96"
-   ],
-   "answers": {
-    "gpt-4o-mini|table": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|json": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P106",
-      "P113",
-      "P72"
-     ],
-     "f1": 0.286
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P120",
-      "P28",
-      "P29",
-      "P47",
-      "P70",
-      "P78",
-      "P81",
-      "P82",
-      "P96"
-     ],
-     "f1": 0.2
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P35",
-      "P70",
-      "P77",
-      "P80"
-     ],
-     "f1": 0.267
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P113",
-      "P35"
-     ],
-     "f1": 0.308
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P113",
-      "P42",
-      "P65",
-      "P70",
-      "P71",
-      "P72",
-      "P87"
-     ],
-     "f1": 0.333
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P115",
-      "P35",
-      "P42",
-      "P70",
-      "P74"
-     ],
-     "f1": 0.25
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
-    }
-   }
-  },
-  {
-   "id": "doctor_view@100-15",
-   "qtype": "doctor_view",
-   "n_patients": 100,
-   "answer_kind": "patient",
-   "question": "Which patients of Dr. Green are on vasopressors or have a lactate of at least 4 mmol/L?",
-   "patients": "all 100",
-   "gold": [
-    "P111",
-    "P113",
-    "P115",
-    "P35",
-    "P45",
-    "P57",
-    "P72",
-    "P77",
-    "P82",
-    "P87",
-    "P96"
-   ],
-   "answers": {
-    "gpt-4o-mini|table": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|graph": {
-     "pred": [
-      "P113",
-      "P116",
-      "P29",
-      "P45",
-      "P77"
-     ],
-     "f1": 0.375
-    },
-    "gpt-4o-mini|json": {
-     "pred": [],
-     "f1": 0.0
-    },
-    "gpt-4o-mini|flat": {
-     "pred": [
-      "P107",
-      "P111",
-      "P72",
-      "P81"
-     ],
-     "f1": 0.267
-    },
-    "gpt-4o-mini|fhir": {
-     "pred": [
-      "P29",
-      "P34",
-      "P37",
-      "P42",
-      "P49",
-      "P68",
-      "P79",
-      "P85"
-     ],
-     "f1": 0.0
-    },
-    "gpt-4.1-mini|graph": {
-     "pred": [
-      "P49",
-      "P65",
-      "P77"
-     ],
-     "f1": 0.143
-    },
-    "gpt-4.1-mini|json": {
-     "pred": [
-      "P65",
-      "P72",
-      "P77"
-     ],
-     "f1": 0.286
-    },
-    "gpt-4.1-mini|table": {
-     "pred": [
-      "P65",
-      "P67",
-      "P73",
-      "P77"
-     ],
-     "f1": 0.133
-    },
-    "gpt-4.1-mini|flat": {
-     "pred": [
-      "P107",
-      "P110",
-      "P115",
-      "P65",
-      "P84",
-      "P96"
-     ],
-     "f1": 0.235
-    },
-    "gpt-4.1-mini|fhir": {
-     "pred": [],
-     "f1": 0.0
     }
    }
   },

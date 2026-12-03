@@ -89,6 +89,17 @@ the metadata first. See [docs/MIMIC_IV.md](docs/MIMIC_IV.md).
 
 ![12-lead ECG in the timeline](docs/img/ecg.png)
 
+## Graph view
+
+![Graph view with an alert's detail card](docs/img/graph_view.png)
+
+- **Layout:** the selected patient sits in the centre. Their diagnoses, symptoms, alerts, doctor and
+  clinical state are on a ring around them, grouped by type. Facts linked indirectly, such as protocol
+  drugs, are on an outer ring. The layout is the same every time.
+- **Colours:** red edges are open alerts and green edges are recommendations that were appropriately held.
+- **Details:** clicking a node opens a card with its key facts, the protocol's rationale and its
+  connections. Clicking a connection moves to that node. Hovering shows a short summary.
+
 ## Graph vs FHIR
 
 **Graph vs FHIR** in the filter bar opens a side-by-side test. It stores the same patients as a property
@@ -107,15 +118,17 @@ patients as a FHIR transaction Bundle.
 
 **Context formats** in the filter bar shows the results of `context_format_benchmark.py`. It gives the
 same facts to the model in five formats: graph, nested per-patient JSON, a FHIR Bundle, CSV tables and
-shuffled lines. Answers are scored against exact answers (56 questions × 2 models).
+shuffled lines. Answers are scored against exact answers: 320 questions at 15, 40 and 100 patients,
+two models, 3,200 answers.
 
 | | Graph | Nested JSON | Tables | FHIR | Shuffled lines |
 |---|---|---|---|---|---|
-| F1 | 76.8 | 74.7 | 68.9 | 68.0 | 63.2 |
+| F1 | 63.7 | 62.9 | 57.8 | 56.8 | 47.6 |
 
-- Nested JSON is about as good as the graph (−2.1 points, not significant), so grouping explains most of
-  the old gap.
-- The graph is significantly better than FHIR and tables.
+- Nested JSON is equivalent to the graph (−0.8 points, 95% CI −2.9 to +1.2), so grouping explains the
+  old gap.
+- The graph beats FHIR and tables overall.
+- The graph clearly leads JSON only on what two patients have in common.
 
 Details and limits are in [docs/CONTEXT_FORMATS.md](docs/CONTEXT_FORMATS.md).
 

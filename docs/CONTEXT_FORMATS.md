@@ -10,7 +10,7 @@ benefit come from keeping each patient's facts grouped together, which any struc
 
 ## Design
 
-Five formats carry the **same facts** about the **same 15 patients**, in the same order, plus the protocol
+Five formats carry the **same facts** about the **same patients**, in the same order, plus the protocol
 table (diagnosis → recommended drug and procedure):
 
 | Format | What the model sees |
@@ -32,7 +32,8 @@ table (diagnosis → recommended drug and procedure):
   F1 against the exact answer computed from the facts. Known names are matched the same way in every
   format; there are no points for graph vocabulary.
 
-**Questions:** 7 types × 8 instances = 56. Each instance has its own patient sample and a non-empty exact answer.
+**Questions:** 7 types × 16 instances at each of three context sizes: 15, 40 and all 100 patients, 336 questions in all.
+Each instance has its own patient sample and a non-empty exact answer.
 
 | Type | Example |
 |---|---|
@@ -45,60 +46,91 @@ table (diagnosis → recommended drug and procedure):
 | Doctor's sickest patients | Which of Dr. Wright's patients are on vasopressors or have lactate ≥ 4? |
 
 **Models:** `gpt-4o-mini` (the model the app uses) and `gpt-4.1-mini`, at temperature 0 with JSON output.
-That makes 560 answers, all saved in `data/context_format_runs.jsonl`.
+All answers are saved in `data/context_format_runs.jsonl`.
+
+**Completeness:**
+- A question counts only when both models answered it in all five formats.
+- Calls that failed are never scored as wrong answers. 218 calls first hit OpenAI's tokens-per-minute limit and were retried.
+- 16 questions at 100 patients have no gpt-4.1-mini FHIR answer, because the account's API credit ran out. Those 16 questions are left out for every format.
+- The analysis therefore covers 320 questions and 3,200 answers.
 
 ## Results
 
-| Format | F1 | Exact answer | Prompt tokens | Difference vs graph (95% CI), sign test |
+| Format | F1 | Exact answer | Prompt tokens (mean) | Difference vs graph (95% CI) |
 |---|---|---|---|---|
-| Graph | **76.8** | 36.6 % | 4,589 | – |
-| Nested JSON | 74.7 | 35.7 % | 2,054 | −2.1 pts (−7.0 to +2.4), p = 0.50 |
-| Tables | 68.9 | 33.0 % | 1,947 | −7.9 pts (−12.1 to −4.0), p = 0.007 |
-| FHIR Bundle | 68.0 | 25.0 % | 11,657 | −8.9 pts (−14.5 to −3.2), p = 0.001 |
-| Shuffled lines | 63.2 | 25.0 % | 2,411 | −13.6 pts (−18.9 to −8.6), p < 0.001 |
+| Graph | **63.7** | 27.3 % | 13,729 | – |
+| Nested JSON | 62.9 | 26.9 % | 5,967 | −0.8 pts (−2.9 to +1.2), not significant |
+| Tables | 57.8 | 23.1 % | 5,745 | −5.9 pts (−8.2 to −3.7) |
+| FHIR Bundle | 56.8 | 21.6 % | 36,352 | −6.9 pts (−9.2 to −4.6) |
+| Shuffled lines | 47.6 | 15.8 % | 7,084 | −16.1 pts (−18.6 to −13.7) |
 
-By model, F1 for graph / JSON / FHIR / tables / shuffled lines:
-- **gpt-4o-mini:** 73.6 / 68.0 / 67.7 / 60.6 / 58.0
-- **gpt-4.1-mini:** 80.0 / **81.4** / 68.1 / 77.1 / 68.3
+The differences are paired by question and model (640 pairs per format). The sign test agrees: JSON p = 0.56; every other format p < 0.001.
 
-By question type, F1 for graph / JSON / FHIR / tables / shuffled lines:
+### By number of patients in the context
 
-| Type | Graph | JSON | FHIR | Tables | Shuffled lines |
-|---|---|---|---|---|---|
-| Lookup | 100 | 100 | 100 | 100 | 93.5 |
-| Protocol gap (one patient) | 66.0 | 61.6 | 65.2 | 60.8 | 53.3 |
-| Protocol gap across patients | 77.3 | **90.0** | 70.0 | 80.8 | 76.2 |
-| Cohort with clinical state | 60.8 | 59.7 | 41.1 | 46.4 | 43.8 |
-| Similar patients | **83.1** | 77.1 | 69.8 | 64.6 | 62.5 |
-| What two patients share | **87.0** | 67.8 | 64.6 | 77.7 | 70.3 |
-| Doctor's sickest patients | 63.5 | 66.7 | 64.9 | 52.0 | 42.6 |
+F1 for each format, and the difference from the graph with its 95% CI:
+
+| Patients | Questions | Graph | JSON | FHIR | Tables | Shuffled lines | JSON minus graph | FHIR minus graph |
+|---|---|---|---|---|---|---|---|---|
+| 15 | 112 | **74.9** | 71.9 | 63.7 | 66.2 | 60.4 | −3.0 (−6.6 to +0.5) | −11.2 (−15.6 to −7.0) |
+| 40 | 112 | **62.1** | 60.2 | 54.7 | 57.9 | 45.0 | −1.9 (−5.5 to +1.9) | −7.4 (−11.0 to −3.6) |
+| 100 | 96 | 52.3 | **55.3** | 51.1 | 47.8 | 35.8 | +3.0 (−0.2 to +6.6) | −1.2 (−5.3 to +2.9) |
+
+At 100 patients the mean prompt length is:
+- graph: 27,278 tokens;
+- JSON: 11,770;
+- FHIR: 72,958;
+- tables: 11,346;
+- shuffled lines: 14,011.
+
+### By model
+
+F1 for graph / JSON / FHIR / tables / shuffled lines:
+- **gpt-4o-mini:** 59.3 / 54.7 / 54.3 / 48.7 / 43.3
+- **gpt-4.1-mini:** 68.0 / **71.0** / 59.2 / 66.9 / 51.9
+
+### By question type
+
+F1 for each format, all sizes pooled, and the JSON-minus-graph difference with its 95% CI:
+
+| Type | Graph | JSON | FHIR | Tables | Shuffled lines | JSON minus graph |
+|---|---|---|---|---|---|---|
+| Lookup | 99.0 | 100 | 93.7 | 96.4 | 87.6 | +1.0 (0.0 to +3.1) |
+| Protocol gap (one patient) | 52.9 | **66.0** | 62.3 | 53.6 | 48.2 | **+13.1 (+6.5 to +20.0)** |
+| Protocol gap across patients | 67.0 | 63.0 | 51.1 | 67.1 | 58.2 | −4.1 (−9.4 to +1.1) |
+| Cohort with clinical state | 41.4 | 39.7 | 36.8 | 36.4 | 23.3 | −1.8 (−7.7 to +4.3) |
+| Similar patients | 57.1 | 54.2 | 48.2 | 44.5 | 37.4 | −2.9 (−6.0 to +0.3) |
+| What two patients share | **76.4** | 64.2 | 61.0 | 62.1 | 42.5 | **−12.3 (−18.8 to −5.9)** |
+| Doctor's sickest patients | 47.5 | 48.9 | 39.3 | 39.0 | 31.0 | +1.4 (−5.0 to +7.6) |
 
 ## What it means
 
-1. **The reviewer was right: grouping explains most of the old gap.** Nested JSON is statistically
-   indistinguishable from the graph overall (−2.1 points, confidence interval includes 0). With
-   `gpt-4.1-mini` it is slightly ahead. The shuffled-lines arm, which the old benchmark compared against,
-   is the clear loser (−13.6). Much of the graph's earlier advantage came from that arm losing the grouping.
-2. **The graph still beats FHIR and flat tables, significantly** (−8.9 and −7.9 points). FHIR spreads one
-   patient's facts across many resources linked by references, and is 2.5× longer than the graph and
-   5.7× longer than JSON. Tables repeat patient data on every diagnosis row.
-3. **Where the graph format may still help is questions that compare patients or follow links:**
-   - what two patients share: graph 87.0, JSON 67.8;
-   - similar patients: graph 83.1, JSON 77.1.
-
-   JSON was better on the protocol gap across patients (90.0 vs 77.3, p = 0.04). With 16 paired answers
-   per type, these per-type differences are suggestive, not conclusive. A larger run is needed to claim them.
-4. **For the thesis:** the graph's main value is not the prompt format. It is that the graph is where the
-   right facts are found and grouped cheaply (see [GRAPH_VS_FHIR.md](GRAPH_VS_FHIR.md)). As a prompt format,
-   the graph is as good as the best grouped alternative, and better than FHIR or tables. It may have an
-   edge on relationship-heavy questions.
+1. **Grouping explains the old gap, as the reviewer suggested.** Nested per-patient JSON and the graph are
+   equivalent overall: −0.8 points, with a tight confidence interval of −2.9 to +1.2 from 640 pairs.
+   The shuffled-lines arm used in the old benchmark is far behind (−16.1).
+   Most of the graph's earlier advantage came from that arm losing the grouping, not from the graph syntax itself.
+2. **The graph beats FHIR Bundles and flat tables overall**, by 6.9 and 5.9 points. FHIR is also very
+   long: about 73,000 tokens for 100 patients, against 12,000 for JSON. FHIR's gap is largest at 15
+   patients (−11.2) and is not significant at 100 patients (−1.2). At that size every format is much
+   worse, and 16 FHIR questions are missing.
+3. **The graph's real edge is relationships between patients.** On "what do two patients share" it
+   leads JSON by 12 points, and the confidence interval excludes zero. This repeats the first run's
+   finding. On "similar patients" the graph's lead over JSON is small, and the interval only just
+   reaches zero. JSON is clearly better on a single patient's protocol gaps (+13 points).
+4. **The results depend on the model.** gpt-4o-mini does best with the graph. gpt-4.1-mini does best with JSON.
+5. **For the thesis:** as a prompt format, the graph is as good as the best grouped alternative and
+   better than FHIR or flat tables. It has a specific advantage on questions about relationships between
+   patients. The main case for the graph remains storage and retrieval: finding and grouping the right
+   facts cheaply across many patients (see [GRAPH_VS_FHIR.md](GRAPH_VS_FHIR.md)).
 
 ## Limits
 
-- Two models, one run each at temperature 0. The 112 paired comparisons per format come from 56 questions × 2 models.
-- 15 patients per question. Larger contexts may separate the formats more; that is worth testing next.
-- The graph format repeats the patient on every line, which is itself a form of grouping. A graph format
-  without that repetition would be a further ablation.
+- Two models, one run each at temperature 0.
+- At 100 patients, 16 of 112 questions are missing a gpt-4.1-mini FHIR answer because the API credit
+  ran out. They are left out for all formats, which keeps the comparison paired, but that size rests
+  on fewer questions.
+- The graph format repeats the patient on every line, which is itself a form of grouping. A graph
+  format without that repetition would be a further ablation.
 - Exact answers come from code over the same facts, so they test reading and joining, not clinical judgment.
 - The old benchmark's `graph_grounding_score` still rewards graph vocabulary. Use only exact-answer
   scores when comparing formats.
@@ -106,9 +138,9 @@ By question type, F1 for graph / JSON / FHIR / tables / shuffled lines:
 ## Reproduce
 
 ```bash
-python context_format_benchmark.py                       # 560 calls; resumes from the cache
-python context_format_benchmark.py --models gpt-4o-mini --items 3
-python context_format_benchmark.py --summarize           # statistics only, from cached answers
+python context_format_benchmark.py --items 16 --patients 15 40 100   # resumes from the cache; failed calls are retried
+python context_format_benchmark.py --models gpt-4o-mini --items 3        # small pilot
+python context_format_benchmark.py --summarize --items 16 --patients 15 40 100   # statistics only, no API calls
 ```
 
 The script reads `OPENAI_API_KEY`. Cached answers are reused when the question and patient sample are unchanged.
