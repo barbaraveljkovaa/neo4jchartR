@@ -119,6 +119,11 @@ def mimic_dir(tmp_path):
         [S, H, ST, "2150-01-01 11:00:00", 223900, "4", "4"],
         [S, H, ST, "2150-01-01 11:00:00", 223901, "6", "6"],
         [S, H, ST, "2150-01-01 11:00:00", 220210, "26", "26"],
+        [S, H, ST, "2150-01-01 11:00:00", 220045, "124", "124"],    # heart rate (trends only)
+        [S, H, ST, "2150-01-01 12:00:00", 223761, "102.2", "102.2"],  # temperature F -> 39.0 C
+        [S, H, ST, "2150-01-01 12:00:00", 220277, "150", "150"],    # implausible SpO2 dropped
+        [S, H, ST, "2150-01-02 10:00:00", 220052, "70", "70"],      # day 2 MAP: trend yes, SOFA no
+        [S, H, ST, "2150-01-05 10:00:00", 220052, "80", "80"],      # after the 72 h window
     ])
     _write(tmp_path, "icu/inputevents", ["subject_id", "hadm_id", "stay_id", "starttime", "endtime", "itemid", "rate", "rateuom"],
            [[S, H, ST, "2150-01-01 13:00:00", "2150-01-01 20:00:00", 221906, "0.05", "mcg/kg/min"]])
@@ -153,6 +158,53 @@ def test_build_records_end_to_end(mimic_dir):
     assert "Sepsis, unspecified organism" in rec["encounter"]["notes"]
     assert {l["name"] for l in rec["labs"]} == {"Lactate", "Creatinine"}
     assert rec["drug_ids"] == [] and rec["procedure_ids"] == ["PROC1"]  # pip-tazo is not in the app catalogue
+    assert "trends" not in rec  # trends travel in their own file
+
+
+def test_build_trends_end_to_end(mimic_dir):
+    tr = conv.build_dataset(mimic_dir, "mimic_iv_demo")["trends"]["1"]
+    assert tr["window_h"] == [-6.0, 72]
+    assert tr["vitals"]["map"] == [[1.0, 58.0], [24.0, 70.0]]
+    assert tr["vitals"]["hr"] == [[1.0, 124.0]]
+    assert tr["vitals"]["temp"] == [[2.0, 39.0]]
+    assert tr["vitals"]["spo2"] == []
+    assert tr["lactate"] == [[2.0, 4.5], [50.0, 9.9]]  # day-3 lactate is in the 72 h trend
+    assert tr["vasopressors"] == [{"drug": "Norepinephrine", "start_h": 3.0, "end_h": 10.0,
+                                   "rate": 0.05, "rate_unit": "mcg/kg/min"}]
+    assert tr["antibiotics"] == [{"drug": "Piperacillin-tazobactam", "start_h": 4.0, "end_h": 72}]
+    assert tr["cultures"] == [{"h": 1.5, "specimen": "BLOOD CULTURE", "positive": True}]
+
+
+def test_trend_window_ends_with_short_icu_stay():
+    t0 = datetime(2150, 1, 1, 10)
+    tr = conv.build_trends(t0, datetime(2150, 1, 1, 22), [(datetime(2150, 1, 2, 10), 220045, 90.0)],
+                           [], [], [(datetime(2150, 1, 1, 4), None, "CeftriaXONE")], [])
+    assert tr["window_h"] == [-6.0, 12.0] and tr["vitals"]["hr"] == []
+    assert tr["antibiotics"] == [{"drug": "Ceftriaxone", "start_h": -6.0, "end_h": 12.0}]
+
+
+def test_trends_path():
+    assert conv.trends_path(Path("data/mimic_iv_full_patients.json")) == Path("data/mimic_iv_full_trends.json")
+
+
+def test_committed_trends_cover_demo_patients_and_reach_the_api(monkeypatch):
+    import icu_trends
+    if not Path(conv.DEMO_TRENDS).is_file():
+        pytest.skip("demo trends not generated")
+    recs = json.loads(Path(conv.DEMO_OUT).read_text())["records"]
+    assert all(icu_trends.get_icu_trends(r["mimic_subject_id"]) for r in recs)
+    assert icu_trends.get_icu_trends(None) is None and icu_trends.get_icu_trends("x") is None
+
+    pytest.importorskip("httpx")  # needed by FastAPI's TestClient
+    import demo_graph_store as dgs
+    monkeypatch.setattr(dgs, "_STORE", dgs.DemoGraphStore("all"))
+    import api_server
+    from fastapi.testclient import TestClient
+    monkeypatch.setattr(api_server, "get_patient_timeline_data", dgs._STORE.get_patient_timeline_data)
+    client = TestClient(api_server.app)
+    body = client.get("/patient-timeline/P21").json()
+    assert body["icu_trends"]["vitals"]["map"] and body["icu_trends"]["dataset"] == "mimic_iv_demo"
+    assert client.get("/patient-timeline/P1").json()["icu_trends"] is None  # synthetic patient
 
 
 def test_committed_demo_file_is_importable():

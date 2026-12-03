@@ -55,6 +55,23 @@ A held item is not counted as a violation. It shows as a green "Held appropriate
 
 The Patient Summary lists the top 3 alerts with a badge and the reason for their priority; the rest are folded under "N more alerts". In the graph, urgent alerts are large and red, important ones amber, and routine ones small and grey.
 
+## ICU trends (real charted data)
+
+For MIMIC-IV patients, the **Clinical Timeline** shows the first 72 hours of the ICU stay as charted, in place
+of the simulated course used for the synthetic patients:
+
+- **Vital signs:** MAP, heart rate, SpO₂ and temperature, every reading, with the alert threshold drawn as a
+  dashed line (MAP 65, HR 100, SpO₂ 92, temperature 36–38 °C). Readings past it are marked red.
+- **Lactate:** every measurement from 6 h before ICU admission, with 2 and 4 mmol/L lines and whether it is clearing.
+- **Treatments & cultures:** vasopressor infusions with peak dose, antibiotic courses and culture draws
+  (red = positive) on the same time axis, with the time to the first antibiotic.
+
+The time axis is hours from ICU admission, so the charts line up with each other and with the first-24 h
+values the alerts use. Data comes from `data/mimic_iv_demo_trends.json` (written by `mimic_iv_to_records.py`,
+loaded by `icu_trends.py`, served in `GET /patient-timeline/{id}` as `icu_trends`).
+
+![ICU trends for a MIMIC-IV patient in septic shock](docs/img/icu_trends.png)
+
 ## Setup
 
 1. **Virtual environment and dependencies:**

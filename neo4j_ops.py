@@ -910,11 +910,13 @@ def get_patient_timeline_data(patient_id: str) -> dict:
                 "date": r.get("procedure_date"),
             })
 
+    mimic_rows = run_query("MATCH (p:Patient {id: $pid}) RETURN p.mimic_subject_id AS mid", {"pid": patient_id})
     return {
         "patient_id": patient_id,
         "patient_name": patient_name or patient_id,
         "age": age,
         "sex": sex,
+        "mimic_subject_id": mimic_rows[0].get("mid") if mimic_rows else None,
         "diseases": diseases,
         "clinical_state": clinical,
         "encounters": encounters,

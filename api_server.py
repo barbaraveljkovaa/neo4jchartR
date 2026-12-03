@@ -32,6 +32,7 @@ from neo4j_ops import (
     patient_exists,
 )
 from ai_compliance import check_patient_compliance
+from icu_trends import get_icu_trends
 from neo4j_config import USE_GRAPH_DEMO
 
 
@@ -466,9 +467,13 @@ def patient_timeline_endpoint(patient_id: str):
     if cs.get("cultures_ordered"):
         events.append({"type": "treatment", "label": "Blood cultures ordered", "date": None, "ref_id": None, "ref_node_type": "LabCheck", "hour_index": 1})
 
+    icu_trends = get_icu_trends(raw.get("mimic_subject_id"))
+
     return {
         "patient_id": pid,
         "patient_name": raw.get("patient_name") or pid,
+        # real charted data (MIMIC-IV patients only); the 6-point "vitals" below are simulated
+        "icu_trends": icu_trends,
         "age": raw.get("age"),
         "sex": raw.get("sex"),
         "diseases": raw.get("diseases") or [],

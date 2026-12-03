@@ -1368,6 +1368,7 @@ class DemoGraphStore:
             "patient_name": p["name"],
             "age": p["age"],
             "sex": p["sex"],
+            "mimic_subject_id": p.get("mimic_subject_id"),
             "diseases": [{"id": d["id"], "name": d["name"]} for d in p["diseases"]],
             "symptoms": [{"id": s["id"], "name": s["name"]} for s in p.get("symptoms") or []],
             "clinical_state": self.get_patient_clinical_state(pid) or {},

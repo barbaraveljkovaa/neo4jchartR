@@ -80,6 +80,21 @@ In the dashboard's patient list they appear under **MIMIC patients**, with `sour
 On the demo, 83 of 100 patients have a first-day SOFA ≥ 2 and 50 meet Sepsis-3. Because many of those
 lack antibiotics or vasopressors in the first day, the sepsis-bundle checker finds real violations to explain.
 
+## 72-hour trends
+
+Besides the patient file, the converter writes `data/mimic_iv_demo_trends.json` (or `mimic_iv_full_trends.json`,
+git-ignored), keyed by `subject_id`. Times are hours from ICU admission, up to 72 h or the end of the ICU stay.
+
+| Trend | Source | Window |
+|---|---|---|
+| MAP, heart rate, SpO₂, temperature (°F converted to °C) | `icu.chartevents` 220052/220181/225312, 220045, 220277, 223761/223762; every reading in a plausible range | 0 to 72 h |
+| Lactate | `hosp.labevents` 50813 | −6 to 72 h |
+| Vasopressors | `icu.inputevents`, one interval per charted rate (the dashboard joins back-to-back rows) | 0 to 72 h |
+| Antibiotics | `hosp.prescriptions`, filtered as in `medication/antibiotic.sql` | −6 to 72 h |
+| Cultures | `hosp.microbiologyevents`, with whether an organism grew | −6 to 72 h |
+
+On full MIMIC-IV these rows are held in memory for every patient, so run with `--limit` until you know the size.
+
 ## Simplifications compared with mimic-code
 
 - SOFA is scored once over the first 24 h. It is not the hourly rolling window, so `sofa_delta_6h` is left empty.

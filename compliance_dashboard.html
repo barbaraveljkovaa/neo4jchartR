@@ -1051,6 +1051,19 @@
   .tl-trend.good { background: #f0fdf4; color: #16a34a; }
   .tl-trend.bad { background: #fef2f2; color: #dc2626; }
   .tl-chart-card canvas { width: 100% !important; height: 160px !important; }
+  .tl-icu { margin-bottom: 1.25rem; }
+  .tl-icu-head { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; }
+  .tl-icu-title { font-size: 0.9rem; font-weight: 700; color: #0f172a; }
+  .tl-icu-badge { font-size: 0.65rem; font-weight: 600; color: #0f172a; background: #e2e8f0; border-radius: 999px; padding: 0.1rem 0.5rem; }
+  .tl-icu-sub { font-size: 0.72rem; color: #64748b; margin: 0 0 0.6rem; }
+  .tl-icu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .tl-icu-wide { margin-bottom: 0.75rem; }
+  .tl-chart-title .tl-icu-stat { font-weight: 500; color: #475569; font-size: 0.7rem; }
+  .tl-chart-card .tl-icu-tx-wrap { position: relative; width: 100%; }
+  .tl-chart-card .tl-icu-tx-wrap canvas { height: 100% !important; }
+  .tl-icu-empty { font-size: 0.75rem; color: #64748b; margin: 0.25rem 0; }
+  .tl-icu-source { font-size: 0.65rem; color: #94a3b8; margin: 0; }
+  .tl-sim-note { font-size: 0.72rem; color: #64748b; background: #f1f5f9; border-radius: 8px; padding: 0.4rem 0.6rem; margin: 0 0 0.75rem; }
   .tl-events-section { margin-top: 0.5rem; }
   .tl-events-title { font-size: 0.8125rem; font-weight: 700; color: #0f172a; margin: 0 0 0.5rem; }
   .tl-events-list { display: flex; flex-direction: column; gap: 0.375rem; }
@@ -1288,6 +1301,29 @@
         <p class="tl-scrubber-hint">Scrub to move through time — vitals, charts, events, and graph nodes update together</p>
         <div class="tl-vitals-snapshot" id="timelineVitalsSnapshot"></div>
       </div>
+      <div class="tl-icu" id="tlIcuTrends" style="display:none;">
+        <div class="tl-icu-head">
+          <span class="tl-icu-title">ICU trends &mdash; first 72 hours</span>
+          <span class="tl-icu-badge">Charted data</span>
+        </div>
+        <p class="tl-icu-sub">Hours from ICU admission (0 = arrival). Every charted reading is plotted; dashed lines are alert
+          thresholds and readings beyond them are marked in red.</p>
+        <div class="tl-icu-grid">
+          <div class="tl-chart-card"><div class="tl-chart-title"><span>MAP (mmHg)</span><span class="tl-icu-stat" id="icuStatMap"></span></div><canvas id="icuMap"></canvas></div>
+          <div class="tl-chart-card"><div class="tl-chart-title"><span>Heart rate (bpm)</span><span class="tl-icu-stat" id="icuStatHr"></span></div><canvas id="icuHr"></canvas></div>
+          <div class="tl-chart-card"><div class="tl-chart-title"><span>SpO&#8322; (%)</span><span class="tl-icu-stat" id="icuStatSpo2"></span></div><canvas id="icuSpo2"></canvas></div>
+          <div class="tl-chart-card"><div class="tl-chart-title"><span>Temperature (&deg;C)</span><span class="tl-icu-stat" id="icuStatTemp"></span></div><canvas id="icuTemp"></canvas></div>
+        </div>
+        <div class="tl-chart-card tl-icu-wide"><div class="tl-chart-title"><span>Lactate (mmol/L)</span><span class="tl-icu-stat" id="icuStatLactate"></span></div><canvas id="icuLactate"></canvas></div>
+        <div class="tl-chart-card tl-icu-wide">
+          <div class="tl-chart-title"><span>Treatments &amp; cultures</span><span class="tl-icu-stat" id="icuStatTx"></span></div>
+          <div class="tl-icu-tx-wrap" id="icuTxWrap"><canvas id="icuTx"></canvas></div>
+          <p class="tl-icu-empty" id="icuTxEmpty" style="display:none;">No vasopressors, antibiotics or cultures in this window.</p>
+        </div>
+        <p class="tl-icu-source" id="icuSource"></p>
+      </div>
+      <div id="tlSimulated">
+      <p class="tl-sim-note" id="tlSimNote">Simulated course: illustrative values built around the recorded clinical state, not charted data.</p>
       <div class="tl-charts-grid">
         <div class="tl-chart-card">
           <div class="tl-chart-title"><span>SOFA Score</span><span class="tl-trend" id="trendSofa"></span></div>
@@ -1309,6 +1345,7 @@
       <div class="tl-chart-card" style="margin-bottom:1rem;">
         <div class="tl-chart-title"><span>Lactate (mmol/L)</span><span class="tl-trend" id="trendLactate"></span></div>
         <canvas id="chartLactate"></canvas>
+      </div>
       </div>
       <div class="tl-events-section">
         <p class="tl-events-title">Clinical Events</p>
@@ -6317,6 +6354,197 @@
     document.getElementById('timelineEvents').innerHTML = eventsHtml;
     var scrubEl = document.getElementById('timelineScrubber');
     if (scrubEl) updateTimelineAtIndex(parseInt(scrubEl.value, 10) || 0);
+    renderIcuTrends(data.icu_trends);
+  }
+
+  /* ---- Real ICU trends (MIMIC-IV charted data) ----
+     One measure per chart (no dual axes); a shared x axis in hours from ICU admission. */
+  var ICU_SERIES = '#257de0', ICU_ALERT = '#dc3c3d', ICU_VASO = '#f47230', ICU_CULT = '#00b894';
+  var ICU_VITALS = [
+    { key: 'map', canvas: 'icuMap', stat: 'icuStatMap', unit: 'mmHg', lines: [{ y: 65, label: '65' }],
+      alert: function(v) { return v < 65; }, alertText: 'below 65 mmHg', worst: 'min' },
+    { key: 'hr', canvas: 'icuHr', stat: 'icuStatHr', unit: 'bpm', lines: [{ y: 100, label: '100' }],
+      alert: function(v) { return v > 100; }, alertText: 'tachycardia > 100', worst: 'max' },
+    { key: 'spo2', canvas: 'icuSpo2', stat: 'icuStatSpo2', unit: '%', lines: [{ y: 92, label: '92' }],
+      alert: function(v) { return v < 92; }, alertText: 'below 92%', worst: 'min' },
+    { key: 'temp', canvas: 'icuTemp', stat: 'icuStatTemp', unit: '°C', lines: [{ y: 38, label: '38' }, { y: 36, label: '36' }],
+      alert: function(v) { return v >= 38 || v < 36; }, alertText: 'fever or hypothermia', worst: 'max' }
+  ];
+
+  var icuThresholdPlugin = {
+    id: 'icuThresholds',
+    afterDatasetsDraw: function(chart) {
+      var lines = (chart.options.plugins && chart.options.plugins.icuThresholds) || [];
+      var y = chart.scales.y, area = chart.chartArea, ctx = chart.ctx;
+      lines.forEach(function(l) {
+        if (l.y < y.min || l.y > y.max) return;
+        var py = y.getPixelForValue(l.y);
+        ctx.save();
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(area.left, py); ctx.lineTo(area.right, py); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = '#475569'; ctx.font = '10px sans-serif';
+        ctx.textAlign = 'right'; ctx.fillText(l.label, area.right - 2, py - 3);
+        ctx.restore();
+      });
+    }
+  };
+
+  function _icuX(win) {
+    return { type: 'linear', min: win[0], max: win[1], grid: { color: '#e2e8f0' },
+             ticks: { stepSize: 12, font: { size: 10 }, color: '#475569', callback: function(v) { return v + ' h'; } } };
+  }
+  function _icuFmtH(h) { return (h < 0 ? '' : '+') + (Math.round(h * 10) / 10) + ' h'; }
+
+  function _icuLineChart(canvasId, points, unit, lines, alertFn, alertText, win, sparse) {
+    var el = document.getElementById(canvasId);
+    if (!el) return;
+    var data = points.map(function(p) { return { x: p[0], y: p[1] }; });
+    var ys = data.map(function(p) { return p.y; }).concat(lines.map(function(l) { return l.y; }));
+    var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys), pad = Math.max((hi - lo) * 0.1, 1);
+    var step = hi - lo > 30 ? 10 : (hi - lo > 8 ? 2 : 0.5);
+    var yMin = Math.max(0, Math.floor((lo - pad) / step) * step), yMax = Math.ceil((hi + pad) / step) * step;
+    if (unit === '%') yMax = Math.min(yMax, 100);
+    var isAlert = function(c) { return c.raw && alertFn(c.raw.y); };
+    _tlCharts[canvasId] = new Chart(el, {
+      type: 'line',
+      data: { datasets: [{
+        data: data, borderColor: ICU_SERIES, borderWidth: 2, tension: 0, fill: false,
+        pointRadius: function(c) { return isAlert(c) ? 3.5 : (sparse ? 4 : 0); },
+        pointHoverRadius: 5,
+        pointBackgroundColor: function(c) { return isAlert(c) ? ICU_ALERT : ICU_SERIES; },
+        pointBorderColor: '#ffffff', pointBorderWidth: 1
+      }] },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false, parsing: false,
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        scales: { x: _icuX(win), y: { min: yMin, max: yMax, grid: { color: '#f1f5f9' },
+                                      ticks: { stepSize: step, font: { size: 10 }, color: '#475569' } } },
+        plugins: {
+          legend: { display: false }, icuThresholds: lines,
+          tooltip: { callbacks: {
+            title: function(items) { return items.length ? _icuFmtH(items[0].parsed.x) + ' from ICU admission' : ''; },
+            label: function(c) { return c.parsed.y + ' ' + unit + (alertFn(c.parsed.y) ? '  (' + alertText + ')' : ''); }
+          } }
+        }
+      },
+      plugins: [icuThresholdPlugin]
+    });
+  }
+
+  function _icuStat(points, worst, unit, alertFn) {
+    if (!points.length) return 'not charted';
+    var vals = points.map(function(p) { return p[1]; });
+    var w = worst === 'min' ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
+    var n = vals.filter(alertFn).length;
+    return (worst === 'min' ? 'lowest ' : 'highest ') + w + ' · last ' + vals[vals.length - 1] + ' ' + unit +
+      (n ? ' · ' + n + ' of ' + vals.length + ' out of range' : '');
+  }
+
+  /* MIMIC charts a new infusion row at every rate change: join back-to-back rows of one drug
+     (gap under 15 min) into one run that keeps its peak rate. */
+  function _icuMergeRuns(items) {
+    var out = [];
+    items.slice().sort(function(a, b) { return a.drug < b.drug ? -1 : a.drug > b.drug ? 1 : a.start_h - b.start_h; })
+      .forEach(function(it) {
+        var last = out.length ? out[out.length - 1] : null;
+        if (last && last.drug === it.drug && it.start_h <= last.end_h + 0.25) {
+          last.end_h = Math.max(last.end_h, it.end_h);
+          if (it.rate != null && (last.rate == null || it.rate > last.rate)) last.rate = it.rate;
+        } else {
+          out.push(Object.assign({}, it));
+        }
+      });
+    return out;
+  }
+
+  function _icuTreatments(t, win) {
+    var rows = [], vaso = [], abx = [], cult = [], peak = {};
+    var vasoRuns = _icuMergeRuns(t.vasopressors || []), abxRuns = _icuMergeRuns(t.antibiotics || []);
+    vasoRuns.forEach(function(v) {
+      if (v.rate != null && (!peak[v.drug] || v.rate > peak[v.drug].rate)) peak[v.drug] = v;
+    });
+    vasoRuns.forEach(function(v) {
+      var p = peak[v.drug];
+      var label = v.drug + (p ? ' (max ' + p.rate + ' ' + p.rate_unit + ')' : '');
+      if (rows.indexOf(label) < 0) rows.push(label);
+      vaso.push({ x: [v.start_h, v.end_h], y: label, info: v });
+    });
+    abxRuns.forEach(function(a) {
+      if (rows.indexOf(a.drug) < 0) rows.push(a.drug);
+      abx.push({ x: [a.start_h, a.end_h], y: a.drug, info: a });
+    });
+    if ((t.cultures || []).length) rows.push('Cultures');
+    (t.cultures || []).forEach(function(c) { cult.push({ x: c.h, y: 'Cultures', info: c }); });
+    var wrap = document.getElementById('icuTxWrap'), empty = document.getElementById('icuTxEmpty');
+    document.getElementById('icuStatTx').textContent =
+      Object.keys(peak).length || vaso.length ? 'on vasopressors' : 'no vasopressors';
+    if (!rows.length) { wrap.style.display = 'none'; empty.style.display = ''; return; }
+    wrap.style.display = ''; empty.style.display = 'none';
+    wrap.style.height = (rows.length * 26 + 70) + 'px';
+    var firstAbx = abx.length ? Math.min.apply(null, abx.map(function(a) { return a.x[0]; })) : null;
+    if (firstAbx != null) document.getElementById('icuStatTx').textContent += ' · first antibiotic ' + _icuFmtH(firstAbx);
+    var datasets = [];
+    if (vaso.length) datasets.push({ label: 'Vasopressor infusion', data: vaso, backgroundColor: ICU_VASO,
+      borderRadius: 4, borderSkipped: false, barThickness: 14 });
+    if (abx.length) datasets.push({ label: 'Antibiotic', data: abx, backgroundColor: ICU_SERIES,
+      borderRadius: 4, borderSkipped: false, barThickness: 14 });
+    if (cult.length) datasets.push({ type: 'scatter', label: 'Culture drawn (red = positive)', data: cult,
+      pointStyle: 'triangle', pointRadius: 7, pointHoverRadius: 8, borderColor: '#ffffff', borderWidth: 1,
+      backgroundColor: function(c) { return c.raw && c.raw.info && c.raw.info.positive ? ICU_ALERT : ICU_CULT; } });
+    _tlCharts.icuTx = new Chart(document.getElementById('icuTx'), {
+      type: 'bar',
+      data: { labels: rows, datasets: datasets },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
+        scales: { x: _icuX(win), y: { type: 'category', labels: rows, grid: { display: false },
+                                      ticks: { font: { size: 10 }, color: '#0f172a', autoSkip: false } } },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 }, color: '#475569' } },
+          tooltip: { callbacks: {
+            title: function(items) { return items.length ? items[0].raw.y : ''; },
+            label: function(c) {
+              var i = c.raw.info || {};
+              if (c.dataset.type === 'scatter') return (i.specimen || 'Culture') + ' at ' + _icuFmtH(i.h) + (i.positive ? ' — positive' : ' — no growth reported');
+              var span = _icuFmtH(i.start_h) + ' to ' + _icuFmtH(i.end_h);
+              return i.rate != null ? span + ': up to ' + i.rate + ' ' + (i.rate_unit || '') : span;
+            }
+          } }
+        }
+      }
+    });
+  }
+
+  function renderIcuTrends(t) {
+    var box = document.getElementById('tlIcuTrends');
+    var sim = document.getElementById('tlSimulated');
+    var scrubWrap = document.getElementById('timelineScrubberWrap');
+    if (!box) return;
+    if (!t || !t.vitals) {
+      box.style.display = 'none';
+      if (sim) sim.style.display = '';
+      return;
+    }
+    box.style.display = '';
+    /* charted data replaces the simulated course and its scrubber for MIMIC patients */
+    if (sim) sim.style.display = 'none';
+    if (scrubWrap) scrubWrap.style.display = 'none';
+    var win = t.window_h || [-6, 72];
+    ICU_VITALS.forEach(function(def) {
+      var pts = (t.vitals[def.key] || []);
+      document.getElementById(def.stat).textContent = _icuStat(pts, def.worst, def.unit, def.alert);
+      if (pts.length) _icuLineChart(def.canvas, pts, def.unit, def.lines, def.alert, def.alertText, win, pts.length < 12);
+    });
+    var lac = t.lactate || [];
+    var lacAlert = function(v) { return v >= 2; };
+    document.getElementById('icuStatLactate').textContent = lac.length
+      ? _icuStat(lac, 'max', 'mmol/L', lacAlert) + (lac.length > 1 ? ' · ' + (lac[lac.length - 1][1] < lac[0][1] ? 'clearing' : 'not clearing') : '')
+      : 'not measured in this window';
+    if (lac.length) _icuLineChart('icuLactate', lac, 'mmol/L', [{ y: 2, label: '2' }, { y: 4, label: '4 (shock)' }],
+                                  lacAlert, 'at or above 2 mmol/L', win, true);
+    _icuTreatments(t, win);
+    var stayEnd = win[1] < 72 ? ' The ICU stay ended at ' + _icuFmtH(win[1]) + '.' : '';
+    document.getElementById('icuSource').textContent = 'Source: ' + (t.dataset === 'mimic_iv_full' ? 'MIMIC-IV (credentialed, local)' : 'MIMIC-IV Clinical Database Demo v2.2, ODbL') +
+      '. Dates are shifted for de-identification; times are relative to ICU admission.' + stayEnd;
   }
 
   window.openTimeline = openTimeline;

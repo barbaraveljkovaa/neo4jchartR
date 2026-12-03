@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parent
 DEMO_DIR = ROOT / "data" / "mimic-iv-demo"
 DEMO_OUT = ROOT / "data" / "mimic_iv_demo_patients.json"
 FULL_OUT = ROOT / "data" / "mimic_iv_full_patients.json"
+DEMO_TRENDS = ROOT / "data" / "mimic_iv_demo_trends.json"
 DEMO_URL = "https://physionet.org/files/mimic-iv-demo/2.2"
 DEMO_TABLES = [
     "hosp/patients", "hosp/admissions", "hosp/diagnoses_icd", "hosp/d_icd_diagnoses",
@@ -47,6 +48,9 @@ DEMO_TABLES = [
 ]
 
 FIRST_DAY = timedelta(hours=24)
+TREND_HOURS = 72                               # bedside trends: first 3 ICU days
+TREND_WINDOW = timedelta(hours=TREND_HOURS)
+TREND_LAB_LEAD = timedelta(hours=6)            # labs drawn in the ED / ward just before ICU admission
 
 # ---------------------------------------------------------------- item ids (mimic-code)
 CH_MAP = {220052, 220181, 225312}            # arterial / NIBP / ART mean BP
@@ -56,6 +60,15 @@ CH_GCS_EYE, CH_GCS_VERBAL, CH_GCS_MOTOR = 220739, 223900, 223901
 CH_FIO2 = 223835
 CH_VENT_MODE = {223849, 229314}              # ventilator mode / Hamilton mode => ventilated
 CH_O2_DEVICE = 226732
+CH_HR, CH_SPO2, CH_TEMP_F, CH_TEMP_C = 220045, 220277, 223761, 223762
+# vital-sign trends: key -> (item ids, plausible range); temperature is stored in Celsius
+TREND_VITALS = {
+    "map": (CH_MAP, (10, 250)),
+    "hr": ({CH_HR}, (10, 300)),
+    "spo2": ({CH_SPO2}, (30, 100.1)),
+    "temp": ({CH_TEMP_F, CH_TEMP_C}, (25, 45)),
+}
+TREND_CHART_ITEMS = set().union(*(items for items, _ in TREND_VITALS.values()))
 CHART_ITEMS = CH_MAP | CH_SBP | CH_RESP | {CH_GCS_EYE, CH_GCS_VERBAL, CH_GCS_MOTOR, CH_FIO2, CH_O2_DEVICE} | CH_VENT_MODE
 
 LAB_CREAT, LAB_LACTATE, LAB_BILI, LAB_PLT = 50912, 50813, 50885, 51265
@@ -66,6 +79,8 @@ LAB_ITEMS = {LAB_CREAT, LAB_LACTATE, LAB_BILI, LAB_PLT, LAB_PO2, LAB_FIO2, LAB_S
 
 IN_NOREPI, IN_EPI, IN_DOPA, IN_DOBU, IN_PHENYL, IN_VASOPRESSIN = 221906, 221289, 221662, 221653, 221749, 222315
 VASO_ITEMS = {IN_NOREPI, IN_EPI, IN_DOPA, IN_DOBU, IN_PHENYL, IN_VASOPRESSIN}
+VASO_NAMES = {IN_NOREPI: "Norepinephrine", IN_EPI: "Epinephrine", IN_DOPA: "Dopamine",
+              IN_DOBU: "Dobutamine", IN_PHENYL: "Phenylephrine", IN_VASOPRESSIN: "Vasopressin"}
 
 URINE_ITEMS = {226559, 226560, 226561, 226584, 226563, 226564, 226565, 226567, 226557, 226558, 227488, 227489}
 
@@ -292,6 +307,73 @@ def suspected_infection(abx_times: list[datetime], culture_times: list[datetime]
 
 
 # ---------------------------------------------------------------- conversion
+def _hours(t: datetime, intime: datetime) -> float:
+    return round((t - intime).total_seconds() / 3600, 2)
+
+
+def _drug_label(drug: str) -> str:
+    """'CeftriaXONE' (tall-man lettering) -> 'Ceftriaxone'."""
+    d = " ".join(drug.split())
+    return d[:1].upper() + d[1:].lower()
+
+
+def build_trends(intime: datetime, outtime: datetime | None,
+                 chart_rows: list[tuple[datetime, int, float | None]],
+                 lactate_rows: list[tuple[datetime, float | None]],
+                 vaso_rows: list[tuple[datetime, datetime, int, float | None, str]],
+                 abx_rows: list[tuple[datetime, datetime | None, str]],
+                 culture_rows: list[tuple[datetime, str, bool]]) -> dict:
+    """Bedside trends for the first TREND_HOURS of the ICU stay, times in hours from ICU admission.
+
+    Every charted reading is kept (no averaging) so dips that drive alerts stay visible.
+    Infusions and antibiotics are intervals clipped to the window; cultures are time points."""
+    end_h = TREND_HOURS
+    if outtime:
+        end_h = min(end_h, max(1.0, _hours(outtime, intime)))
+    lo_h = -TREND_LAB_LEAD.total_seconds() / 3600
+
+    def clip(a: float, b: float, lo: float = 0.0) -> tuple[float, float] | None:
+        a, b = max(a, lo), min(b, end_h)
+        return (round(a, 2), round(b, 2)) if b > a else None
+
+    vitals: dict[str, list[list[float]]] = {k: [] for k in TREND_VITALS}
+    for t, item, v in sorted(chart_rows):
+        if v is None:
+            continue
+        if item == CH_TEMP_F:
+            v = (v - 32) * 5 / 9
+        h = _hours(t, intime)
+        if h > end_h:
+            continue
+        for key, (items, (lo, hi)) in TREND_VITALS.items():
+            if item in items and lo <= v < hi:
+                vitals[key].append([h, round(v, 1)])
+
+    lactate = sorted({(_hours(t, intime), round(v, 1)) for t, v in lactate_rows
+                      if v is not None and 0 < v < 30 and _hours(t, intime) <= end_h})
+
+    vasopressors = []
+    for start, stop, item, rate, uom in sorted(vaso_rows):
+        span = clip(_hours(start, intime), _hours(stop, intime))
+        if span:
+            vasopressors.append({"drug": VASO_NAMES.get(item, str(item)), "start_h": span[0], "end_h": span[1],
+                                 "rate": round(rate, 3) if rate is not None else None, "rate_unit": uom})
+
+    antibiotics = []
+    for start, stop, drug in sorted(abx_rows, key=lambda x: x[0]):
+        span = clip(_hours(start, intime), _hours(stop, intime) if stop else end_h, lo_h)
+        if span:
+            antibiotics.append({"drug": _drug_label(drug), "start_h": span[0], "end_h": span[1]})
+
+    cultures = sorted(({"h": _hours(t, intime), "specimen": spec, "positive": pos}
+                       for t, spec, pos in culture_rows if lo_h <= _hours(t, intime) <= end_h),
+                      key=lambda c: c["h"])
+
+    return {"window_h": [lo_h, end_h], "icu_admit": intime.isoformat(sep=" "),
+            "vitals": vitals, "lactate": [list(x) for x in lactate],
+            "vasopressors": vasopressors, "antibiotics": antibiotics, "cultures": cultures}
+
+
 def build_records(mimic_dir: Path, limit: int | None = None) -> list[dict]:
     patients = {r["subject_id"]: r for r in _rows(mimic_dir, "hosp/patients")}
     admissions = {r["hadm_id"]: r for r in _rows(mimic_dir, "hosp/admissions")}
@@ -323,21 +405,25 @@ def build_records(mimic_dir: Path, limit: int | None = None) -> list[dict]:
 
     # --- per-stay first-day collections
     chart: dict[str, dict[int, list[tuple[datetime, float | None, str]]]] = defaultdict(lambda: defaultdict(list))
+    trend_chart: dict[str, list[tuple[datetime, int, float | None]]] = defaultdict(list)
     for r in _rows(mimic_dir, "icu/chartevents"):
         sid = r["stay_id"]
         if sid not in stay_ids:
             continue
         item = int(r["itemid"])
-        if item not in CHART_ITEMS:
+        if item not in CHART_ITEMS and item not in TREND_CHART_ITEMS:
             continue
         st = stays[stay_ids[sid]]
         t = _ts(r["charttime"])
-        if _in(t, st["_in"], st["_in"] + FIRST_DAY):
+        if item in CHART_ITEMS and _in(t, st["_in"], st["_in"] + FIRST_DAY):
             chart[sid][item].append((t, _num(r["valuenum"]), r["value"]))
+        if item in TREND_CHART_ITEMS and _in(t, st["_in"], st["_in"] + TREND_WINDOW):
+            trend_chart[sid].append((t, item, _num(r["valuenum"])))
 
     lab_procs_by_item = {i: pid for pid, items in PROCEDURE_LAB_ITEMS.items() for i in items}
     procedures: dict[str, set[str]] = defaultdict(set)
     labs: dict[str, list[dict]] = defaultdict(list)
+    trend_lactate: dict[str, list[tuple[datetime, float | None]]] = defaultdict(list)
     for r in _rows(mimic_dir, "hosp/labevents"):
         s = r["subject_id"]
         if s not in wanted:
@@ -349,17 +435,22 @@ def build_records(mimic_dir: Path, limit: int | None = None) -> list[dict]:
             continue
         st = stays[s]
         t = _ts(r["charttime"])
+        if item == LAB_LACTATE and _in(t, st["_in"] - TREND_LAB_LEAD, st["_in"] + TREND_WINDOW):
+            trend_lactate[s].append((t, _num(r["valuenum"])))
         # mimic-code first_day_lab uses intime - 6h .. intime + 24h
         if _in(t, st["_in"] - timedelta(hours=6), st["_in"] + FIRST_DAY):
             labs[s].append({**r, "_t": t, "_v": _num(r["valuenum"]), "_item": int(r["itemid"])})
 
     vaso: dict[str, dict[int, list[float | None]]] = defaultdict(lambda: defaultdict(list))
+    trend_vaso: dict[str, list[tuple[datetime, datetime, int, float | None, str]]] = defaultdict(list)
     for r in _rows(mimic_dir, "icu/inputevents"):
         sid = r["stay_id"]
         if sid not in stay_ids or int(r["itemid"]) not in VASO_ITEMS:
             continue
         st = stays[stay_ids[sid]]
         start, end = _ts(r["starttime"]), _ts(r["endtime"])
+        if start and end and start <= st["_in"] + TREND_WINDOW and end >= st["_in"]:
+            trend_vaso[sid].append((start, end, int(r["itemid"]), _num(r["rate"]), r.get("rateuom") or ""))
         if start and end and start <= st["_in"] + FIRST_DAY and end >= st["_in"]:
             rate = _num(r["rate"]) if r.get("rateuom") == "mcg/kg/min" else None
             vaso[sid][int(r["itemid"])].append(rate)
@@ -560,12 +651,15 @@ def build_records(mimic_dir: Path, limit: int | None = None) -> list[dict]:
             "encounter": {"date": st["intime"][:10], "type": "icu", "notes": notes},
             "labs": lab_out,
             "clinical_state": clinical_state,
+            "trends": build_trends(
+                intime, st["_out"], trend_chart[sid], trend_lactate[s], trend_vaso[sid], abx[s], culture_list),
         })
     return records
 
 
 def build_dataset(mimic_dir: Path, source: str, limit: int | None = None) -> dict:
     records = build_records(mimic_dir, limit)
+    trends = {str(r["mimic_subject_id"]): r.pop("trends") for r in records}
     demo = source == "mimic_iv_demo"
     return {
         "dataset": source,
@@ -582,7 +676,15 @@ def build_dataset(mimic_dir: Path, source: str, limit: int | None = None) -> dic
             if demo else "PhysioNet Credentialed Health Data License 1.5.0"
         ),
         "records": records,
+        "trends": trends,
     }
+
+
+def trends_path(patients_path: Path) -> Path:
+    """data/mimic_iv_demo_patients.json -> data/mimic_iv_demo_trends.json (same folder, same git rules)."""
+    stem = patients_path.stem
+    stem = stem[: -len("_patients")] if stem.endswith("_patients") else stem
+    return patients_path.with_name(f"{stem}_trends.json")
 
 
 def main():
@@ -599,9 +701,16 @@ def main():
     source = "mimic_iv_full" if args.full else "mimic_iv_demo"
     out = args.out or (FULL_OUT if args.full else DEMO_OUT)
     data = build_dataset(args.mimic_dir, source, args.limit)
+    trends = data.pop("trends")
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1)
+    # trends go to a sibling file: they are large and only the timeline view needs them
+    tout = trends_path(out)
+    with open(tout, "w", encoding="utf-8") as f:
+        json.dump({"dataset": data["dataset"], "license": data["license"], "hours": TREND_HOURS,
+                   "time_unit": "hours from ICU admission", "trends": trends}, f, separators=(",", ":"))
+    print(f"wrote 72h trends to {tout}")
     recs = data["records"]
     print(f"wrote {len(recs)} patients to {out} "
           f"(Sepsis-3: {sum(r['clinical_state']['sepsis3'] for r in recs)}, "
