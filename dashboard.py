@@ -1208,12 +1208,42 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   .filter-bar #filterLabel::after { content: none !important; display: none !important; }
 
   /* ===== EXPLANATION PANEL ===== */
-  .explain-panel { position: absolute; bottom: 0; left: 0; right: 0; max-height: 200px; overflow-y: auto;
-    background: #ffffff; border-top: 1px solid var(--cv-border); padding: 0.875rem 1.25rem; font-size: 0.8125rem;
-    box-shadow: 0 -4px 16px rgba(59, 91, 219, 0.1); animation: slideUp 0.2s ease; border-radius: var(--cv-radius) var(--cv-radius) 0 0; }
+  .explain-panel { position: absolute; top: 16px; right: 60px; width: 340px; max-height: calc(100% - 32px);
+    display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06); font-size: 0.8125rem;
+    color: #334155; z-index: 20; animation: nodeCardIn 0.16s ease; overflow: hidden; }
+  @keyframes nodeCardIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  .explain-panel h4 { margin: 0 0 0.5rem; font-size: 0.875rem; font-weight: 600; color: #0f172a; }
   .explain-panel.empty { display: none; }
+  .nc-head { display: flex; align-items: flex-start; gap: 10px; padding: 14px 14px 12px 16px; border-bottom: 1px solid #f1f5f9; }
+  .nc-dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; box-shadow: 0 0 0 3px #f1f5f9; }
+  .nc-titles { flex: 1; min-width: 0; }
+  .nc-type { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748b; }
+  .nc-name { margin: 2px 0 0; font-size: 1rem; font-weight: 600; color: #0f172a; line-height: 1.3; overflow-wrap: anywhere; }
+  .nc-close { border: 0; background: transparent; color: #94a3b8; font-size: 1.25rem; line-height: 1; cursor: pointer;
+    padding: 2px 6px; border-radius: 6px; }
+  .nc-close:hover { background: #f1f5f9; color: #334155; }
+  .nc-body { padding: 12px 16px 14px; overflow-y: auto; }
+  .nc-desc { margin: 0 0 10px; color: #475569; line-height: 1.5; }
+  .nc-alert { margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; background: #fef2f2; color: #991b1b; line-height: 1.45; }
+  .nc-alert.held { background: #f0f9ff; color: #075985; }
+  .nc-kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0 0 10px; }
+  .nc-kv dt { color: #64748b; }
+  .nc-kv dd { margin: 0; color: #0f172a; font-weight: 500; overflow-wrap: anywhere; }
+  .nc-sec { margin: 12px 0 6px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748b; }
+  .nc-links { list-style: none; margin: 0; padding: 0; }
+  .nc-links li { display: flex; align-items: center; gap: 8px; padding: 5px 6px; margin: 0 -6px; border-radius: 6px; cursor: pointer; }
+  .nc-links li:hover { background: #f8fafc; }
+  .nc-links .nc-ldot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nc-links .nc-lname { flex: 1; min-width: 0; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nc-links .nc-lrel { color: #94a3b8; font-size: 0.6875rem; white-space: nowrap; }
+  .nc-proto { margin: 0; color: #475569; line-height: 1.5; }
+  .nc-refs { display: block; margin-top: 6px; color: #94a3b8; font-size: 0.6875rem; }
+  .nc-actions { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid #f1f5f9; background: #f8fafc; }
+  .nc-actions .view-timeline-btn { margin: 0; }
+  div.vis-tooltip { position: absolute; max-width: 300px; padding: 8px 10px !important; background: #0f172a !important;
+    color: #f8fafc !important; border: 0 !important; border-radius: 8px !important; font: 12px/1.45 Inter, system-ui, sans-serif !important;
+    white-space: pre-line !important; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25) !important; pointer-events: none; z-index: 30; }
 
   /* Upload Document */
   .upload-doc-btn {
@@ -2165,9 +2195,14 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       <button type="button" title="Fit graph to view" onclick="graphFitView()">⊡</button>
     </div>
     MYNETWORK_PLACEHOLDER
-    <div class="explain-panel empty" id="explainPanel">
-      <h4 id="explainTitle">Protocol explanation</h4>
-      <div id="explainContent"></div>
+    <div class="explain-panel empty" id="explainPanel" role="dialog" aria-labelledby="explainTitle">
+      <div class="nc-head">
+        <span class="nc-dot" id="explainDot"></span>
+        <div class="nc-titles"><div class="nc-type" id="explainType"></div><h4 class="nc-name" id="explainTitle"></h4></div>
+        <button type="button" class="nc-close" aria-label="Close" onclick="closeNodeCard()">&times;</button>
+      </div>
+      <div class="nc-body" id="explainContent"></div>
+      <div class="nc-actions" id="explainActions" style="display:none;"></div>
     </div>
     <div class="compare-results-panel" id="compareResults" style="display:none;">
       <div class="compare-results-header">
@@ -2207,10 +2242,11 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   }
   function graphEdgeOptions() {
     return {
-      smooth: { type: 'cubicBezier', forceDirection: 'none', roundness: 0.45 },
-      arrows: { to: { enabled: true, scaleFactor: 0.72 } },
-      width: 1.35,
-      selectionWidth: 2,
+      smooth: false,
+      arrows: { to: { enabled: true, scaleFactor: 0.42 } },
+      width: 1.2,
+      selectionWidth: 1.5,
+      hoverWidth: 0.6,
       font: { size: 0, face: 'Inter, system-ui, sans-serif', color: '#64748b', strokeWidth: 0, align: 'middle' }
     };
   }
@@ -2302,8 +2338,8 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       net.body.data.edges.update({
         id: e.id,
         opacity: 1,
-        width: e.is_violation ? 2.6 : (rel && ['HAS_DISEASE', 'HAS_SYMPTOM', 'HAD_PROCEDURE'].indexOf(rel) >= 0 ? 1.75 : 1.35),
-        color: edgeColorForRel(rel, !!e.is_violation)
+        width: e.is_violation ? 2 : 1.2,
+        color: (rel === 'HAS_VIOLATION' && e.color && typeof e.color === 'object') ? e.color : edgeColorForRel(rel, !!e.is_violation)
       });
     });
     window._violationPathActive = false;
@@ -2361,8 +2397,8 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       net.body.data.edges.update({
         id: e.id,
         opacity: 1,
-        width: e.is_violation ? 2.6 : (rel && ['HAS_DISEASE', 'HAS_SYMPTOM', 'HAD_PROCEDURE'].indexOf(rel) >= 0 ? 1.75 : 1.35),
-        color: edgeColorForRel(rel, !!e.is_violation)
+        width: e.is_violation ? 2 : 1.2,
+        color: (rel === 'HAS_VIOLATION' && e.color && typeof e.color === 'object') ? e.color : edgeColorForRel(rel, !!e.is_violation)
       });
     });
     window._violationPathActive = false;
@@ -2651,6 +2687,20 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       net.body.data.edges.update({ id: e.id, opacity: lit ? 0.95 : 0.18 });
     });
   }
+  /* Short on-canvas label; the full text stays in full_label (detail card, tooltip). */
+  function graphNodeLabel(n) {
+    var full = String(n.full_label || n.label || '');
+    if (n.node_type === 'ClinicalState') return 'Clinical state';
+    if ((n.node_type === 'Encounter' || n.node_type === 'PatientNote') && full.indexOf(' ') < 0) return n.node_type === 'Encounter' ? 'Encounter' : 'Clinical note';
+    if (n.node_type === 'Violation') {
+      var q = full.match(/'([^']+)'/);
+      var held = /^held/i.test(full) || n.violation_severity === 'held';
+      var kind = /procedure/i.test(full) ? 'procedure' : 'drug';
+      if (q) return (held ? 'Held: ' : 'Missing ' + kind + ': ') + q[1];
+      return full.length > 34 ? full.slice(0, 32) + '…' : full;
+    }
+    return full;
+  }
   function normalizeGraphNodes(nodes) {
     return (nodes || []).map(function(n) {
       var c = Object.assign({}, n);
@@ -2660,18 +2710,29 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       if (c.full_label == null) c.full_label = c.label;
       if (c.short_label == null) c.short_label = c.label;
       c.shape = 'dot';
-      var fs = c.node_type === 'Patient' ? 18 : 17;
-      c.font = Object.assign({}, c.font || {}, {
-        size: fs, face: 'Inter, system-ui, sans-serif', color: '#0f172a',
-        background: 'rgba(255,255,255,0.92)', strokeWidth: 2, strokeColor: '#ffffff'
-      });
+      var t = c.node_type, isPt = t === 'Patient';
+      var col = c.glow_color || bg || '#94a3b8';
+      c.size = isPt ? 26 : (t === 'Violation' ? 13 : 12);
+      c.base_size = c.size;
+      c.borderWidth = isPt ? 4 : 3;
+      c.color = { background: col, border: '#ffffff',
+                  highlight: { background: col, border: '#0f172a' }, hover: { background: col, border: '#0f172a' } };
+      c.shadow = { enabled: true, size: 6, x: 0, y: 1, color: 'rgba(15,23,42,0.22)' };
+      c.graph_label = graphNodeLabel(c);
+      c.label = c.graph_label;
+      c.short_label = c.label;
+      c.widthConstraint = { maximum: isPt ? 180 : 120 };
+      c.font = {
+        size: isPt ? 14 : 12, face: 'Inter, system-ui, sans-serif', color: isPt ? '#0f172a' : '#334155',
+        background: 'rgba(248,250,252,0.85)', strokeWidth: 0, vadjust: 2
+      };
       return c;
     });
   }
   var ZOOM_FULL_LABEL_THRESHOLD = 1.2;
   var _graphHoveredNodeId = null;
   var ADMIN_NODE_TYPES = { Hospital: 1, Appointment: 1, FollowUp: 1 };
-  var ADMIN_ONLY_REL_TYPES = { HAS_APPOINTMENT: 1, AT_HOSPITAL: 1, VISITS: 1, FOLLOW_UP: 1 };
+  var ADMIN_ONLY_REL_TYPES = { HAS_APPOINTMENT: 1, AT_HOSPITAL: 1, FOLLOW_UP: 1 };
   var FOCUS_NEIGHBOR_TYPES = { Disease: 1, Doctor: 1, Violation: 1, Symptom: 1, ClinicalState: 1 };
   function buildNodeMap(nodes) {
     var m = {};
@@ -2801,9 +2862,12 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   window.applyGraphViewModes = applyGraphViewModes;
   function graphFitWithPadding(net, zoomBoost) {
     if (!net || !net.fit) return;
+    window._ncShift = 0;
+    var ncPanel = document.getElementById('explainPanel');
+    if (ncPanel) ncPanel.classList.add('empty');
     var boost = zoomBoost == null ? 1.35 : zoomBoost;
     try {
-      net.fit({ animation: { duration: 320, easingFunction: 'easeInOutQuad' }, padding: 28 });
+      net.fit({ animation: { duration: 320, easingFunction: 'easeInOutQuad' }, padding: 48 });
       if (boost !== 1) {
         setTimeout(function() {
           try {
@@ -2820,11 +2884,10 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     } catch (e) {}
   }
   function edgeColorForRel(rel, isViolation) {
-    if (rel === 'HAS_VIOLATION' || isViolation) return { color: '#dc2626', highlight: '#991b1b' };
-    if (['HAS_DISEASE', 'HAS_SYMPTOM', 'HAD_PROCEDURE'].indexOf(rel) >= 0) return { color: 'rgba(59,130,246,0.72)', highlight: '#2563eb' };
-    if (['HAS_APPOINTMENT', 'AT_HOSPITAL', 'VISITS', 'FOLLOW_UP', 'RECOMMENDED_DRUG', 'RECOMMENDED_PROCEDURE', 'TREATED_WITH', 'ORDERED_LAB'].indexOf(rel) >= 0)
-      return { color: 'rgba(148,163,184,0.65)', highlight: '#64748b' };
-    return { color: 'rgba(148,163,184,0.42)', highlight: '#64748b' };
+    if (rel === 'HAS_VIOLATION' || isViolation) return { color: 'rgba(220,60,61,0.85)', highlight: '#b91c1c', hover: '#b91c1c' };
+    if (['RECOMMENDED_DRUG', 'RECOMMENDED_PROCEDURE', 'FOLLOW_UP'].indexOf(rel) >= 0)
+      return { color: 'rgba(148,163,184,0.45)', highlight: '#64748b', hover: '#64748b' };
+    return { color: 'rgba(100,116,139,0.38)', highlight: '#64748b', hover: '#64748b' };
   }
   function normalizeGraphEdges(edges) {
     return (edges || []).map(function(e) {
@@ -2832,14 +2895,94 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       var rel = c.rel_type || c.label || '';
       c.label = '';
       if (!c.title && rel) c.title = rel;
-      if (!c.color || typeof c.color === 'string') {
+      if (!c.color || typeof c.color === 'string' || (rel !== 'HAS_VIOLATION' && !c.is_violation)) {
         c.color = edgeColorForRel(rel, !!c.is_violation);
       }
+      if (rel === 'RECOMMENDED_DRUG' || rel === 'RECOMMENDED_PROCEDURE') c.dashes = [4, 4];
+      c.width = c.is_violation || rel === 'HAS_VIOLATION' ? 2 : 1.2;
       return c;
     });
   }
+  var GRAPH_TYPE_ORDER = ['Violation', 'Disease', 'Symptom', 'ClinicalState', 'Lab', 'Drug', 'Procedure',
+    'Doctor', 'Encounter', 'PatientNote', 'Appointment', 'FollowUp', 'Hospital'];
+  function _graphTypeRank(t) { var i = GRAPH_TYPE_ORDER.indexOf(t); return i < 0 ? GRAPH_TYPE_ORDER.length : i; }
+  function _graphName(n) { return String(n.full_label || n.label || ''); }
+  function graphLayoutCentreId(net) {
+    if (window._compareActive || !net || !net.body) return null;
+    var pid = getEffectiveIsolationPatientId(), pts = [], hit = null;
+    net.body.data.nodes.get().forEach(function(n) {
+      if (n.node_type !== 'Patient') return;
+      pts.push(n.id);
+      if (pid && String(n.id_prop) === String(pid)) hit = n.id;
+    });
+    return hit != null ? hit : (pts.length === 1 ? pts[0] : null);
+  }
+  /* Patient in the centre; its direct neighbours on a ring, grouped by type (gap between groups);
+     everything else on an outer ring, next to the neighbour it hangs off. Deterministic: the
+     same patient always draws the same way. Returns [{id, x, y}]. */
+  function radialGraphPositions(nodes, edges, centreId) {
+    var byId = {}, adj = {}, out = [], ang = {};
+    nodes.forEach(function(n) { byId[n.id] = n; });
+    edges.forEach(function(e) {
+      if (!byId[e.from] || !byId[e.to]) return;
+      (adj[e.from] = adj[e.from] || []).push(e.to);
+      (adj[e.to] = adj[e.to] || []).push(e.from);
+    });
+    var order = function(a, b) {
+      var A = byId[a], B = byId[b];
+      return _graphTypeRank(A.node_type) - _graphTypeRank(B.node_type) || _graphName(A).localeCompare(_graphName(B));
+    };
+    var ring1 = (adj[centreId] || []).filter(function(id, i, a) { return id !== centreId && a.indexOf(id) === i; }).sort(order);
+    var slots = [], prev = null;
+    ring1.forEach(function(id) {
+      var t = byId[id].node_type;
+      if (prev !== null && t !== prev) slots.push(null);
+      slots.push(id); prev = t;
+    });
+    if (ring1.length > 2 && byId[ring1[0]].node_type !== prev) slots.push(null);
+    var n1 = Math.max(slots.length, 1);
+    var gap = 118;
+    var r1 = Math.max(200, n1 * gap / (2 * Math.PI));
+    out.push({ id: centreId, x: 0, y: 0 });
+    slots.forEach(function(id, i) {
+      if (id == null) return;
+      var a = -Math.PI / 2 + 2 * Math.PI * i / n1;
+      ang[id] = a;
+      out.push({ id: id, x: r1 * Math.cos(a), y: r1 * Math.sin(a) });
+    });
+    var rest = nodes.map(function(n) { return n.id; }).filter(function(id) { return id !== centreId && ang[id] == null; }).sort(order);
+    var r2 = r1 + 190, step = gap / r2, used = {};
+    var placeOuter = function(id, a) {
+      var base = Math.round(a / step), k = 0, tries = 0, key = base;
+      while (used[key] && tries < 400) { tries++; k = k > 0 ? -k : -k + 1; key = base + k; }
+      used[key] = true;
+      ang[id] = key * step;
+      out.push({ id: id, x: r2 * Math.cos(ang[id]), y: r2 * Math.sin(ang[id]) });
+    };
+    for (var pass = 0; pass < 4 && rest.length; pass++) {
+      rest = rest.filter(function(id) {
+        var anchor = (adj[id] || []).filter(function(o) { return ang[o] != null; })[0];
+        if (anchor == null && pass < 3) return true;
+        placeOuter(id, anchor != null ? ang[anchor] : -Math.PI / 2);
+        return false;
+      });
+    }
+    return out;
+  }
   function runGraphLayout(net, done) {
     if (!net) { if (done) done(); return; }
+    var centre = null;
+    try { centre = graphLayoutCentreId(net); } catch (eC) { centre = null; }
+    if (centre != null) {
+      try {
+        unfreezeGraphLayout(net);
+        net.setOptions({ physics: { enabled: false } });
+        net.body.data.nodes.update(radialGraphPositions(net.body.data.nodes.get(), net.body.data.edges.get(), centre));
+        finishGraphViewport(net, { patientCenter: false, zoomBoost: 1 });
+        if (done) done();
+        return;
+      } catch (eR) { console.warn('radial layout failed, using physics', eR); }
+    }
     var finished = false;
     function finish() {
       if (finished) return;
@@ -2902,32 +3045,145 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     var n = (typeof window !== 'undefined' && window.network && window.network.body) ? window.network : (typeof network !== 'undefined' && network && network.body ? network : null);
     return n || null;
   }
+  var NODE_TYPE_NAMES = { ClinicalState: 'Clinical state', FollowUp: 'Follow-up', PatientNote: 'Patient note', Violation: 'Alert' };
+  var REL_NAMES = { HAS_DISEASE: 'diagnosis', HAS_SYMPTOM: 'symptom', TREATED_WITH: 'treated with', HAD_PROCEDURE: 'procedure',
+    VISITS: 'doctor', HAS_VIOLATION: 'alert', HAS_CLINICAL_STATE: 'clinical state', ORDERED_LAB: 'lab', HAS_ENCOUNTER: 'encounter',
+    RECOMMENDED_DRUG: 'recommended drug', RECOMMENDED_PROCEDURE: 'recommended procedure', HAS_APPOINTMENT: 'appointment',
+    AT_HOSPITAL: 'hospital', FOLLOW_UP: 'follow-up', HAS_NOTE: 'note' };
+  function _ncEsc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function(ch) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  /* Node titles are "Type — Name", a blank line, a description, then optional "Key: value" lines. */
+  function _ncParseTitle(title, name, type) {
+    var NL = String.fromCharCode(10);
+    var lines = String(title || '').split(NL).map(function(l) { return l.trim(); });
+    var desc = [], kv = [], severity = null;
+    lines.slice(1).forEach(function(l) {
+      if (!l || l === name) return;
+      var head = l.match(/^([A-Za-z -]+) — (.+)$/);
+      if (head && head[1].replace(/[ -]/g, '').toLowerCase() === String(type).toLowerCase()) {
+        if (head[2] !== name) severity = head[2];
+        return;
+      }
+      var m = l.match(/^([A-Za-z][A-Za-z0-9 ()/%._-]{0,28}):[ ](.+)$/);
+      if (m) kv.push([m[1], m[2]]); else desc.push(l);
+    });
+    return { desc: desc.join(' '), kv: kv, severity: severity };
+  }
+  window._ncShift = 0;
+  function _ncShiftView(on) {
+    var net = getNet(), panel = document.getElementById('explainPanel');
+    if (!net || !panel) return;
+    try {
+      var sc = net.getScale(), pos = net.getViewPosition();
+      var want = on ? (panel.offsetWidth + 76) / 2 / sc : 0;
+      var dx = want - window._ncShift;
+      if (Math.abs(dx) < 1) return;
+      window._ncShift = want;
+      net.moveTo({ position: { x: pos.x + dx, y: pos.y }, scale: sc, animation: { duration: 260, easingFunction: 'easeInOutQuad' } });
+    } catch (e) {}
+  }
+  function closeNodeCard() {
+    var panel = document.getElementById('explainPanel');
+    if (!panel || panel.classList.contains('empty')) return;
+    panel.classList.add('empty');
+    _ncShiftView(false);
+  }
+  window.closeNodeCard = closeNodeCard;
+  function _ncFocusNode(id) {
+    var net = getNet(); if (!net) return;
+    try { net.selectNodes([id]); } catch (e) {}
+    applyEgoHighlight(id);
+    showExplanation(id);
+  }
+  window._ncFocusNode = _ncFocusNode;
   function showExplanation(nodeId) {
     var net = getNet(); if (!net) return;
     var nodeData = net.body.data.nodes.get(nodeId);
-    if (!nodeData) { document.getElementById('explainPanel').classList.add('empty'); return; }
-    var displayName = nodeData.full_label || nodeData.label;
-    var expl = nodeData.id_prop ? EXPLANATIONS[nodeData.id_prop] : null;
     var panel = document.getElementById('explainPanel');
-    var title = document.getElementById('explainTitle');
-    var content = document.getElementById('explainContent');
-    panel.classList.remove('empty');
-    if (expl && (expl.text || expl.name)) {
-      title.textContent = (expl.name || displayName) + ' — Protocol explanation';
-      var html = (expl.text || '').replace(/\\n/g, '<br>');
-      if (expl.references) html += '<br><small>Refs: ' + expl.references + '</small>';
-      content.innerHTML = html || 'No explanation available.';
-    } else {
-      title.textContent = displayName + ' — Info';
-      content.innerHTML = 'Node type: <strong>' + (nodeData.node_type || '') + '</strong>. Click a Disease, Drug, or Procedure node for protocol explanation (why recommended).';
+    if (!nodeData) { panel.classList.add('empty'); return; }
+    var type = nodeData.node_type || 'Node';
+    var displayName = String(nodeData.full_label || nodeData.label || '').replace(/^[*]|[*]$/g, '');
+    var expl = nodeData.id_prop ? EXPLANATIONS[nodeData.id_prop] : null;
+    var parsed = _ncParseTitle(nodeData.title, displayName, type);
+    try { var tip = document.querySelector('div.vis-tooltip'); if (tip) tip.style.visibility = 'hidden'; } catch (eTip) {}
+    document.getElementById('explainDot').style.background = nodeData.glow_color || '#94a3b8';
+    document.getElementById('explainType').textContent = NODE_TYPE_NAMES[type] || type;
+    document.getElementById('explainTitle').textContent = displayName;
+    var html = '';
+    if (type === 'Patient') {
+      var bits = [];
+      if (nodeData.id_prop) bits.push(['Patient ID', nodeData.id_prop]);
+      if (nodeData.patient_age != null) bits.push(['Age', nodeData.patient_age]);
+      if (nodeData.patient_sex) bits.push(['Sex', nodeData.patient_sex]);
+      var seenKeys = {};
+      parsed.kv = bits.concat(parsed.kv).filter(function(p) {
+        var k = String(p[0]).toLowerCase().replace('patient identifier', 'patient id');
+        if (seenKeys[k]) return false;
+        seenKeys[k] = true;
+        return true;
+      });
+      parsed.desc = '';
     }
-    if (nodeData.node_type === 'Patient' && nodeData.id_prop) {
-      content.innerHTML += '<button type="button" class="view-timeline-btn" onclick="openTimeline(\\'' + nodeData.id_prop + '\\')">'
-        + '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>'
-        + 'View Timeline</button>';
+    if (type === 'Violation') {
+      var held = nodeData.violation_severity === 'held';
+      var sev = String(parsed.severity || nodeData.violation_severity || 'alert');
+      html += '<p class="nc-alert' + (held ? ' held' : '') + '"><b>' + (held ? 'Appropriately held' : _ncEsc(sev.charAt(0).toUpperCase() + sev.slice(1).toLowerCase()) + ' alert') +
+        '</b> — ' + (held ? 'the protocol recommendation was deliberately not given; no action needed.' : 'documented care differs from the protocol for this patient.') + '</p>';
+    } else if (parsed.desc) {
+      html += '<p class="nc-desc">' + _ncEsc(parsed.desc) + '</p>';
+    }
+    if (parsed.kv.length) {
+      html += '<dl class="nc-kv">' + parsed.kv.map(function(p) { return '<dt>' + _ncEsc(p[0]) + '</dt><dd>' + _ncEsc(p[1]) + '</dd>'; }).join('') + '</dl>';
+    }
+    if (expl && expl.text) {
+      html += '<div class="nc-sec">Why the protocol recommends it</div><p class="nc-proto">' +
+        String(expl.text).split(String.fromCharCode(10)).join('<br>') +
+        (expl.references ? '<span class="nc-refs">' + _ncEsc(expl.references) + '</span>' : '') + '</p>';
+    }
+    var links = [];
+    net.body.data.edges.get().forEach(function(e) {
+      var other = e.from === nodeId ? e.to : (e.to === nodeId ? e.from : null);
+      if (other == null) return;
+      var o = net.body.data.nodes.get(other);
+      if (!o) return;
+      var rel = e.rel_type || e.title || '';
+      links.push({ id: other, name: String(o.full_label || o.label || '').replace(/^[*]|[*]$/g, ''), type: o.node_type,
+                   color: o.glow_color || '#94a3b8', rel: REL_NAMES[rel] || String(rel).toLowerCase().replace(/_/g, ' ') });
+    });
+    links.sort(function(a, b) { return _graphTypeRank(a.type) - _graphTypeRank(b.type) || a.name.localeCompare(b.name); });
+    if (links.length) {
+      html += '<div class="nc-sec">Connected (' + links.length + ')</div><ul class="nc-links">' + links.map(function(l) {
+        return '<li data-node="' + _ncEsc(l.id) + '" title="Show ' + _ncEsc(l.name) + '"><span class="nc-ldot" style="background:' + l.color + '"></span>' +
+          '<span class="nc-lname">' + _ncEsc(l.name) + '</span><span class="nc-lrel">' + _ncEsc(l.rel) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    var content = document.getElementById('explainContent');
+    content.innerHTML = html || '<p class="nc-desc">No further details for this node.</p>';
+    content.querySelectorAll('.nc-links li').forEach(function(li) {
+      li.addEventListener('click', function() {
+        var id = li.getAttribute('data-node');
+        var hit = links.filter(function(l) { return String(l.id) === id; })[0];
+        if (hit) _ncFocusNode(hit.id);
+      });
+    });
+    var actions = document.getElementById('explainActions');
+    actions.innerHTML = '';
+    actions.style.display = 'none';
+    if (type === 'Patient' && nodeData.id_prop) {
+      actions.style.display = '';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'view-timeline-btn';
+      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>View timeline';
+      btn.addEventListener('click', function() { openTimeline(nodeData.id_prop); });
+      actions.appendChild(btn);
       renderPatientSummary(nodeData.id_prop);
       renderInsightPanel(nodeData.id_prop);
     }
+    var wasOpen = !panel.classList.contains('empty');
+    panel.classList.remove('empty');
+    if (!wasOpen) { panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = ''; }
+    _ncShiftView(true);
   }
   function getConnectedNodeIds(startId) {
     var net = getNet(); if (!net) return [];
@@ -2998,19 +3254,8 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     net.body.data.nodes.get().forEach(function(nd) {
       var short = nd.short_label != null ? nd.short_label : nd.label;
       var full = nd.full_label || nd.label || short;
-      var useFull = showFull || nd.id === _graphHoveredNodeId || selectedIds[nd.id];
-      var label = useFull ? full : short;
-      var fs = nd.node_type === 'Patient' ? 18 : 17;
-      if (nd.label !== label || !(nd.font && nd.font.size === fs)) {
-        net.body.data.nodes.update({
-          id: nd.id,
-          label: label,
-          font: Object.assign({}, nd.font || {}, {
-            size: fs, face: 'Inter, system-ui, sans-serif',
-            background: 'rgba(255,255,255,0.92)', strokeWidth: 2, strokeColor: '#ffffff', color: '#0f172a'
-          })
-        });
-      }
+      var lab = nd.graph_label || full;
+      if (nd.label !== lab) net.body.data.nodes.update({ id: nd.id, label: lab });
     });
   }
   function onGraphZoom(params) {
@@ -5828,6 +6073,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   }
 
   function runComparison() {
+    try { closeNodeCard(); } catch (eNc) {}
     var cbs = document.querySelectorAll('#comparePatientList input[type="checkbox"]:checked');
     var ids = [];
     cbs.forEach(function(c) { ids.push(c.value); });
@@ -8132,6 +8378,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
               showExplanation(clickedId);
             } else {
               clearEgoHighlight();
+              closeNodeCard();
             }
           });
           net.on('zoom', function(p) { onGraphZoom(p); });

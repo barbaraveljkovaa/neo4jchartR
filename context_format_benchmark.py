@@ -575,7 +575,7 @@ def run(models: list[str], per_type: int, sizes: list[int] | None = None, worker
             got = PARSERS[fmt](context_for(it, facts, fmt))
             if got != ref:
                 raise AssertionError(f"{fmt} does not carry the same facts for {it['id']}: {sorted(got ^ ref)[:5]}")
-    done = load_runs()
+    done = {k for k, r in load_runs().items() if not r["raw"].startswith("ERROR")}  # failed calls are retried
     todo = [(m, it, f) for m in models for it in items for f in FORMATS if _key(m, it, f) not in done]
     print(f"{len(items)} items ({'/'.join(map(str, sizes))} patients) x {len(FORMATS)} formats x {len(models)} models; "
           f"{len(todo)} calls to make")
@@ -670,6 +670,8 @@ def summarize(models: list[str] | None = None, per_type: int = 8, sizes: list[in
     for it in items:
         h = _key("", it, "").rsplit("|", 1)[1]
         for r in by_key.get((it["id"], h), []):
+            if r["raw"].startswith("ERROR"):  # a failed call (e.g. rate limit) is not an answer
+                continue
             pred = normalize_answer(r["answer"], it["answer_kind"], facts)
             rows.append({"model": r["model"], "item": it["id"], "qtype": it["qtype"], "format": r["format"],
                          "n_patients": it["n_patients"],
