@@ -310,7 +310,7 @@ def _build_flat_context_text(selected_patients: list[str]) -> str:
         try:
             from ai_compliance import run_compliance_check
 
-            compliance = run_compliance_check()
+            compliance = run_compliance_check(apply_clinical_holds=False)
             for row in (compliance.get("patients_with_violations") or [])[:15]:
                 pid = row.get("patient_id") or row.get("id") or row.get("patient")
                 if pid:
@@ -567,7 +567,7 @@ def _compute_multi_hop_ground_truth(patient_ids: list[str]) -> dict[tuple[str, s
             if not did or not dname:
                 continue
             try:
-                result = check_patient_compliance(pid, pname, did, dname)
+                result = check_patient_compliance(pid, pname, did, dname, apply_clinical_holds=False)
             except Exception:
                 continue
             compliant = result.get("compliant")
@@ -954,7 +954,7 @@ def _resolve_case_facts(case: dict[str, Any]) -> dict[str, Any]:
         try:
             from ai_compliance import run_compliance_check
 
-            compliance = run_compliance_check()
+            compliance = run_compliance_check(apply_clinical_holds=False)
             pids = []
             for row in compliance.get("patients_with_violations") or []:
                 pid = row.get("patient_id") or row.get("id") or row.get("patient")

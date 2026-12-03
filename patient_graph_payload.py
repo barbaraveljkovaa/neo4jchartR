@@ -33,6 +33,7 @@ VIOLATION_SEVERITY_COLORS = {
     "critical": "#dc2626",
     "warning": "#f59e0b",
     "normal": "#10b981",
+    "held": "#10b981",  # recommendation appropriately withheld (clinical_holds.py)
 }
 DEFAULT_NODE_COLOR = "#94a3b8"
 EDGE_COLOR_VIOLATION = "#dc2626"
@@ -214,6 +215,7 @@ def rows_to_vis_payload(rows: list[dict], patient_id: str) -> dict[str, Any]:
         size = NODE_SIZE_BY_TYPE.get(label, 34)
         canvas_label = _short_display_label(raw_name, label)
         clinical_metrics: dict[str, Any] | None = None
+        is_held = label == "Violation" and str(props.get("severity") or "").lower() == "held"
 
         if label == "ClinicalState":
             p = props
@@ -233,6 +235,8 @@ def rows_to_vis_payload(rows: list[dict], patient_id: str) -> dict[str, Any]:
         elif label == "Violation":
             sev = (props.get("severity") or "warning").lower()
             bg = VIOLATION_SEVERITY_COLORS.get(sev, "#f59e0b")
+            if is_held:
+                border = "#047857"
             desc = props.get("description") or raw_name
             raw_name = str(desc)
             canvas_label = _short_display_label(desc, "Violation")
@@ -251,10 +255,10 @@ def rows_to_vis_payload(rows: list[dict], patient_id: str) -> dict[str, Any]:
             "glow_color": bg,
             "patient_id": patient_id if label == "Patient" and id_prop == patient_id else None,
             "size": size,
-            "borderWidth": 4 if label == "Violation" else 2,
+            "borderWidth": 4 if label == "Violation" and not is_held else 2,
             "shadow": (
                 {"enabled": True, "size": 22, "x": 0, "y": 0, "color": "rgba(220,38,38,0.55)"}
-                if label == "Violation"
+                if label == "Violation" and not is_held
                 else {"enabled": True, "size": 12, "x": 0, "y": 3, "color": "rgba(15,23,42,0.07)"}
             ),
             "color": {
@@ -320,6 +324,18 @@ def rows_to_vis_payload(rows: list[dict], patient_id: str) -> dict[str, Any]:
                 "is_violation": True,
                 "width": 2.6,
                 "color": _edge_color(rt, is_protocol_violation=True),
+                "arrows": "to",
+            }
+        elif tl == "Violation" and (nodes_dict.get(tid) or {}).get("violation_severity") == "held":
+            edge_obj = {
+                "id": "e_" + str(ei),
+                "from": sid,
+                "to": tid,
+                "label": "",
+                "title": "Recommendation appropriately held for the patient's clinical state",
+                "rel_type": rt,
+                "width": 1.6,
+                "color": {"color": "rgba(16,185,129,0.6)", "highlight": "#047857"},
                 "arrows": "to",
             }
         else:

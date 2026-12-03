@@ -39,6 +39,12 @@ python import_mimic_sample_patients.py --file data/mimic_iv_demo_patients.json
 
 Without Neo4j configured, the dashboard shows these real patients by default. See [docs/MIMIC_IV.md](docs/MIMIC_IV.md) to regenerate them or to use your own credentialed MIMIC-IV.
 
+## Clinical holds (context-aware protocols)
+
+The disease protocols are outpatient standards, so `clinical_holds.py` lists when a recommendation must be withheld because of the patient's current clinical state. For example: an ACE inhibitor with MAP < 65, on vasopressors or in kidney injury; metformin in shock, sepsis, with lactate ≥ 2 or creatinine ≥ 1.5; NSAIDs in kidney injury or with low platelets; iron during infection; spirometry during critical illness.
+
+A held item is not counted as a violation. It shows as a green "Held appropriately" node, and in the Patient Summary, with its evidence and reason. `check_patient_compliance(..., apply_clinical_holds=False)` gives the plain protocol check; the benchmark uses it so its answer key is unchanged.
+
 ## Setup
 
 1. **Virtual environment and dependencies:**

@@ -261,4 +261,22 @@ def sync_violations_to_neo4j() -> int:
                 },
             )
             count += 1
+    # Recommendations appropriately withheld for the clinical state (shown, not counted as violations)
+    for h in compliance.get("held_items") or []:
+        run_query(
+            """
+            MATCH (p:Patient {id: $pid})
+            CREATE (v:Violation {id: $vid, description: $description, source: 'protocol_hold',
+                    disease_id: $did, disease_name: $dname, severity: 'held', reason: $reason})
+            CREATE (p)-[:HAS_VIOLATION]->(v)
+            RETURN v.id
+            """,
+            {
+                "pid": h.get("patient_id"),
+                "vid": f"H_{h.get('patient_id')}_{h.get('disease_id')}_{h.get('item_id')}",
+                "description": (h.get("text") or "")[:500],
+                "did": h.get("disease_id"), "dname": h.get("disease_name"),
+                "reason": (h.get("reason") or "")[:500],
+            },
+        )
     return count

@@ -915,6 +915,21 @@ class DemoGraphStore:
                     }
                 )
                 count += 1
+        for i, h in enumerate(compliance.get("held_items") or []):
+            pid = h.get("patient_id")
+            if not pid:
+                continue
+            self.violations.setdefault(pid, []).append(
+                {
+                    "id": f"H_{pid}_{h.get('disease_id')}_{h.get('item_id')}",
+                    "description": (h.get("text") or "")[:500],
+                    "source": "protocol_hold",
+                    "disease_id": h.get("disease_id"),
+                    "disease_name": h.get("disease_name"),
+                    "severity": "held",
+                    "reason": (h.get("reason") or "")[:500],
+                }
+            )
         return count
 
     def _ensure_violations_synced(self) -> None:

@@ -927,6 +927,9 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   .psc-name .psc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cv-primary); flex-shrink: 0; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
   .psc-meta { font-size: 0.75rem; color: #64748B; margin: 0 0 0.75rem; font-weight: 400; }
   .psc-section { margin-bottom: 0.5rem; }
+  .psc-hold { margin: 0 0 0.35rem; padding: 0.35rem 0.5rem; border-left: 3px solid #10b981; background: rgba(16,185,129,0.08); border-radius: 4px; font-size: 0.8rem; line-height: 1.35; }
+  .psc-hold-item { display: block; font-weight: 600; color: #065f46; }
+  .psc-hold-reason { display: block; color: #475569; }
   .psc-section:last-child { margin-bottom: 0; }
   .psc-section-label {
     font-family: var(--cv-font-section); font-size: 0.625rem; font-weight: 600; color: #64748B;
@@ -2121,7 +2124,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     net.body.data.nodes.getIds().forEach(function(id) {
       var n = net.body.data.nodes.get(id);
       var onPath = !!pathNodes[id];
-      var isViolationNode = n && n.node_type === 'Violation';
+      var isViolationNode = n && n.node_type === 'Violation' && n.violation_severity !== 'held';
       var upd = { id: id, opacity: 1 };
       if (isViolationNode) {
         upd.borderWidth = 4;
@@ -6802,7 +6805,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       if (n.node_type === 'Patient' && n.id_prop != null && String(n.id_prop) === String(pid)) visId = n.id;
     });
     var empty = {
-      diseases: [], symptoms: [], violations: [], drugs: [], clinical: null,
+      diseases: [], symptoms: [], violations: [], holds: [], drugs: [], clinical: null,
       doctors: [], procedures: [], hospitals: [], notes: [], appointments: [], labs: [],
       name: pid || '', age: '', sex: ''
     };
@@ -6827,7 +6830,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
         if (connIds.hasOwnProperty(e.from)) summaryConn[e.to] = summaryConn[e.to] || '';
       }
     });
-    var diseases = [], symptoms = [], violations = [], drugs = [], clinical = null;
+    var diseases = [], symptoms = [], violations = [], holds = [], drugs = [], clinical = null;
     var doctors = [], procedures = [], hospitals = [], notes = [], appointments = [], labs = [];
     var procSeen = {}, hospSeen = {}, labSeen = {};
     allN.forEach(function(n) {
@@ -6835,7 +6838,8 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       if (n.node_type === 'Disease') diseases.push(_pscNodeName(n));
       else if (n.node_type === 'Symptom') symptoms.push(_pscNodeName(n));
       else if (n.node_type === 'Violation') {
-        violations.push(_extractViolationFromNode(n));
+        var vx = _extractViolationFromNode(n);
+        if (vx.severity === 'held') holds.push(vx); else violations.push(vx);
       }
       else if (n.node_type === 'Drug') drugs.push(_pscNodeName(n));
       else if (n.node_type === 'ClinicalState') {
@@ -6881,7 +6885,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
       if (!sexStr && sexM) sexStr = sexM[1].trim();
     }
     return {
-      diseases: diseases, symptoms: symptoms, violations: violations, drugs: drugs, clinical: clinical,
+      diseases: diseases, symptoms: symptoms, violations: violations, holds: holds, drugs: drugs, clinical: clinical,
       doctors: doctors, procedures: procedures, hospitals: hospitals, notes: notes, appointments: appointments, labs: labs,
       name: pname,
       age: ageStr,
@@ -6901,9 +6905,9 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
   }
   function _extractViolationFromNode(n) {
     var sev = (n.violation_severity || 'warning').toLowerCase();
-    if (sev !== 'critical' && sev !== 'warning' && sev !== 'normal') sev = 'warning';
+    if (sev !== 'critical' && sev !== 'warning' && sev !== 'normal' && sev !== 'held') sev = 'warning';
     var t = n.title || '';
-    if (t.indexOf('CRITICAL') >= 0) sev = 'critical';
+    if (sev !== 'held' && t.indexOf('CRITICAL') >= 0) sev = 'critical';
     else if (t.indexOf('WARNING') >= 0 && sev === 'normal') sev = 'warning';
     var reason = (n.violation_reason || '').trim();
     if (!reason && t) {
@@ -6950,6 +6954,7 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     if (c && c.lactate != null && c.lactate > 4) summaryParts.push('high lactate (' + c.lactate + ')');
     if (hasFever && !hasSepsis && c && c.sofa != null && c.sofa >= 2) summaryParts.push('possible early sepsis pattern');
     if (critCount) summaryParts.push(critCount + ' critical protocol violation' + (critCount > 1 ? 's' : ''));
+    if (d.holds && d.holds.length) summaryParts.push(d.holds.length + ' recommendation' + (d.holds.length > 1 ? 's' : '') + ' appropriately held');
     else if (!d.violations.length && d.diseases.length) summaryParts.push('protocol-compliant');
     var summaryText = '';
     if (summaryParts.length) {
@@ -6988,6 +6993,15 @@ def _sidebar_and_script(stats: dict, explanations: dict) -> str:
     if (d.procedures && d.procedures.length) d.procedures.forEach(function(x) { html += '<span class="psc-tag procedure">' + x + '</span>'; });
     else html += '<span class="psc-none">None</span>';
     html += '</div></div>';
+    if (d.holds && d.holds.length) {
+      html += '<div class="psc-section"><p class="psc-section-label">Held appropriately</p>';
+      d.holds.forEach(function(h) {
+        var t = String(h.text || '').replace(/^(Held|Deferred) appropriately:\s*/, '');
+        html += '<p class="psc-hold"><span class="psc-hold-item">' + _escHtml(t) + '</span>' +
+          (h.reason ? '<span class="psc-hold-reason">' + _escHtml(h.reason) + '</span>' : '') + '</p>';
+      });
+      html += '</div>';
+    }
     html += '<div class="psc-section"><p class="psc-section-label">Facilities</p><div class="psc-tags">';
     if (d.hospitals && d.hospitals.length) d.hospitals.forEach(function(x) { html += '<span class="psc-tag facility">' + x + '</span>'; });
     else html += '<span class="psc-none">None</span>';

@@ -468,7 +468,11 @@ def get_patient_clinical_state(patient_id: str):
            c.antibiotics_active AS antibiotics_active,
            c.cultures_ordered AS cultures_ordered,
            c.qsofa AS qsofa,
-           c.esofa AS esofa
+           c.esofa AS esofa,
+           c.sofa_coagulation AS sofa_coagulation,
+           c.sofa_renal AS sofa_renal,
+           c.suspected_infection AS suspected_infection,
+           c.sepsis3 AS sepsis3
     """
     rows = run_query(cypher, {"patient_id": patient_id})
     return rows[0] if rows else None
